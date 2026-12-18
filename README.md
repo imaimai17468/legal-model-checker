@@ -6,6 +6,8 @@
 
 最初の対象は、**2021年3月施行の児童扶養手当と障害基礎年金の併給調整の見直し**である。
 
+一般向けの説明ページ: https://imaimai17468.github.io/legal-model-checker/ （`tools/build_site.py` がモデルと `reports/golden/` から生成し、main への push のたびに `.github/workflows/pages.yml` が公開する）
+
 ## できること
 
 - 法令の要件・例外・金額計算・経過措置を、JSON の型付き式 AST として書く（`models/`）。エンジン本体には法令固有の処理を置かない。
@@ -117,7 +119,7 @@ checks/          検証仮説（モデルとは別ファイル）
 examples/        合成の入力事例（実在の人物ではない）
 tests/           unit / integration / differential / regression / mutation
 reports/golden/  再現可能な検証結果
-tools/           モデル・仮説の生成、golden とミューテーション解析の実行
+tools/           モデル・仮説・説明ページの生成、golden とミューテーション解析の実行
 docs/            意味論、法的スコープ、形式化の方法、限界、資料、未解決事項、結果
 ```
 

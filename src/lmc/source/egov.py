@@ -129,7 +129,7 @@ def fetch_into_snapshot(
         "as_of": as_of.isoformat() if as_of else None,
         "same_date_revisions_not_chosen": ties,
         "url": f"{API_BASE}/law_file/xml/{rev['law_revision_id']}",
-        "html_url": f"https://laws.e-gov.go.jp/law/{rev['law_revision_id']}",
+        "html_url": "https://laws.e-gov.go.jp/law/" + rev["law_revision_id"].replace("_", "/", 1),
         "path": rel.as_posix(),
         "sha256": digest,
         "retrieved_at": datetime.now(UTC).isoformat(timespec="seconds"),
