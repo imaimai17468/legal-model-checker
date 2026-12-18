@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "set_id": "child-rearing-allowance",
+  "description": "児童扶養手当モデルの法令版の集合（historical な版のみ。反実仮想モデルは含めない）",
+  "versions": [
+    {
+      "version_id": "before-2021-03",
+      "model": "before-2021-03.json"
+    },
+    {
+      "version_id": "after-2021-03",
+      "model": "after-2021-03.json"
+    }
+  ]
+}

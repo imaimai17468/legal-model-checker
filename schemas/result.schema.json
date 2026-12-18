@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/legal-model-checker/schemas/result.schema.json",
+  "title": "Legal Model Checker results (schema_version 1)",
+  "type": "object",
+  "required": [
+    "results"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "PROPERTY_HOLDS",
+        "COUNTEREXAMPLE",
+        "WITNESS",
+        "NO_WITNESS",
+        "VACUOUS",
+        "INCONCLUSIVE",
+        "UNSUPPORTED",
+        "BLOCKED",
+        "ENGINE_MISMATCH"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "check_id",
+        "check_type",
+        "status",
+        "model_versions"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "check_id": {
+          "type": "string"
+        },
+        "check_type": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "hypothesis": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "solver_result": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "elapsed_ms": {
+          "type": "number"
+        },
+        "solver": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "timeout_ms": {
+              "type": "integer"
+            },
+            "random_seed": {
+              "type": "integer"
+            }
+          }
+        },
+        "model_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string"
+              },
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "suite": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "comparison_mode": {
+          "enum": [
+            "historical",
+            "controlled",
+            null
+          ]
+        },
+        "domain": {
+          "type": "object"
+        },
+        "assumptions": {
+          "type": "object"
+        },
+        "unsupported_cases": {
+          "type": "object"
+        },
+        "case": {
+          "type": "object"
+        },
+        "replay": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "REPRODUCED",
+                "ENGINE_MISMATCH"
+              ]
+            }
+          }
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_status": {
+          "$ref": "#/$defs/status"
+        },
+        "expectation_met": {
+          "type": "boolean"
+        },
+        "smt2_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

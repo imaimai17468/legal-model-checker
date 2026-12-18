@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "suite_id": "child-support-structural",
+  "description": "児童扶養手当モデル（改正前・改正後の双方）に対する構造的性質と金額の健全性。性質はモデルの入出力だけを参照する。",
+  "checks": [
+    {
+      "id": "struct.domain-nonempty",
+      "kind": "structural",
+      "check_type": "domain_nonempty",
+      "hypothesis": "ドメイン制約を満たす入力が存在する（空虚な成立の排除）",
+      "expect": "WITNESS"
+    },
+    {
+      "id": "struct.domain-nonempty-eligible-dbp",
+      "kind": "structural",
+      "check_type": "domain_nonempty",
+      "hypothesis": "受給資格があり障害基礎年金を受けることができる入力が存在する（改正の対象者を含む領域であること）",
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "dbp_receivable"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_fully_suspended"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    },
+    {
+      "id": "struct.coverage",
+      "kind": "structural",
+      "check_type": "coverage",
+      "hypothesis": "対象領域の各入力について、各判定レイヤーで有効な規則が少なくとも1つある",
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "struct.exclusive",
+      "kind": "structural",
+      "check_type": "exclusive",
+      "hypothesis": "同じ判定レイヤーで異なる値を与える規則が同時に有効にならない",
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "struct.reachability",
+      "kind": "structural",
+      "check_type": "reachability",
+      "hypothesis": "すべての規則（例外を含む）が有効に適用される入力が存在する",
+      "rationale": "改正前モデルでは、MVP領域（本人の公的年金は障害基礎年金のみ）において年金月額相当が常に手当額を上回るため、施行令第6条の4の一部制限（P.reduced）は到達不能となることが判明した。これは公式Q&Aの『これまでは…支給されませんでした』と整合する。版ごとの期待値として記録する。",
+      "expect": {
+        "before-2021-03": "COUNTEREXAMPLE",
+        "default": "PROPERTY_HOLDS"
+      }
+    },
+    {
+      "id": "struct.contract",
+      "kind": "structural",
+      "check_type": "contract",
+      "hypothesis": "児童扶養手当モデルの入力領域は、importした国民年金法モデルの入力条件（契約）を満たす",
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.nonnegative",
+      "kind": "structural",
+      "check_type": "universal",
+      "hypothesis": "最終支給額（手当月額・対象月の支給額）は負にならない",
+      "property": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "payment_for_target_month"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.no-unsupported-payment",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "受給資格がなければ手当月額は0（遡及等の別レイヤーを除く）",
+      "sources": [
+        "児童扶養手当法第4条"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility"
+          },
+          {
+            "op": "const",
+            "value": "ineligible"
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "monthly_amount"
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.income-stop-zero",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "第9条・第10条で全部支給停止なら手当月額は0",
+      "assume": {
+        "op": "or",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "income_restriction"
+              },
+              {
+                "op": "const",
+                "value": "stopped"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "obligor_restriction"
+              },
+              {
+                "op": "const",
+                "value": "stopped"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "monthly_amount"
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.adjustment-bounds",
+      "kind": "structural",
+      "check_type": "universal",
+      "hypothesis": "併給調整後の手当月額は、調整前（所得制限後）の額を超えない",
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "amount_after_income"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.upper-bound",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "児童1人の手当月額は、施行令第2条の2で読み替えた手当額 43,160円 を超えない",
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "monthly_amount"
+          },
+          {
+            "op": "const",
+            "value": 43160,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.partial-positive",
+      "kind": "exploratory",
+      "check_type": "universal",
+      "hypothesis": "所得による一部支給停止の場合、所得制限後の額は正（一部支給が実質的な全部停止にならない）",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "income_restriction"
+          },
+          {
+            "op": "const",
+            "value": "partial"
+          }
+        ]
+      },
+      "property": {
+        "op": "gt",
+        "args": [
+          {
+            "op": "var",
+            "name": "amount_after_income"
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.partial-min",
+      "kind": "exploratory",
+      "check_type": "existential",
+      "hypothesis": "一部支給の最小額（10,180円）となる事例があるか（公式の令和2年度一部支給額の下限との照合）",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "income_restriction"
+          },
+          {
+            "op": "const",
+            "value": "partial"
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "amount_after_income"
+          },
+          {
+            "op": "const",
+            "value": 10180,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    },
+    {
+      "id": "payment.partial-below-official-min",
+      "kind": "exploratory",
+      "check_type": "existential",
+      "hypothesis": "一部支給で 10,180円 未満になる事例があるか",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "income_restriction"
+          },
+          {
+            "op": "const",
+            "value": "partial"
+          }
+        ]
+      },
+      "property": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "var",
+            "name": "amount_after_income"
+          },
+          {
+            "op": "const",
+            "value": 10180,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "NO_WITNESS"
+    },
+    {
+      "id": "monotonic.income",
+      "kind": "policy",
+      "check_type": "monotonic",
+      "hypothesis": "他の事実を固定して本人の総所得金額等合計額が増えると、手当月額は増加しない",
+      "vary": [
+        "claimant_total_income_2019"
+      ],
+      "assume": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.claimant_total_income_2019"
+          },
+          {
+            "op": "var",
+            "name": "b.claimant_total_income_2019"
+          }
+        ]
+      },
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "b.monthly_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.support",
+      "kind": "policy",
+      "check_type": "monotonic",
+      "hypothesis": "他の事実を固定して養育費等の額が増えると、手当月額は増加しない",
+      "vary": [
+        "support_received_2019"
+      ],
+      "assume": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.support_received_2019"
+          },
+          {
+            "op": "var",
+            "name": "b.support_received_2019"
+          }
+        ]
+      },
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "b.monthly_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.nontaxable-pension",
+      "kind": "policy",
+      "check_type": "monotonic",
+      "hypothesis": "他の事実を固定して非課税公的年金給付等に係る雑所得の額が増えると、手当月額は増加しない",
+      "vary": [
+        "nontaxable_pension_misc_income_2019"
+      ],
+      "assume": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.nontaxable_pension_misc_income_2019"
+          },
+          {
+            "op": "var",
+            "name": "b.nontaxable_pension_misc_income_2019"
+          }
+        ]
+      },
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "b.monthly_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.dependents",
+      "kind": "policy",
+      "check_type": "monotonic",
+      "hypothesis": "他の事実を固定して扶養親族等の数が増えると、手当月額は減少しない",
+      "vary": [
+        "n_dependents"
+      ],
+      "assume": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.n_dependents"
+          },
+          {
+            "op": "var",
+            "name": "b.n_dependents"
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "b.monthly_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "suite_id": "child-support-temporal",
+  "description": "法令版の選択と、令和2年法律第40号附則第13条（経過措置）の時間的性質。改正後モデルに対して実行する。",
+  "checks": [
+    {
+      "id": "temporal.unique-version",
+      "kind": "structural",
+      "check_type": "version_unique",
+      "hypothesis": "2021-01-01〜2021-03-31 の各日に適用される児童扶養手当モデルの版が一意に定まる",
+      "version_set": "../../models/child-support/versions.json",
+      "range": {
+        "from": "2021-01-01",
+        "to": "2021-03-31"
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "temporal.transition-deadline-in",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "施行日前から要件に該当し障害基礎年金を受けている者が令和3年6月30日までに請求すれば、支給開始月は令和3年3月",
+      "sources": [
+        "令和2年法律第40号附則第13条第1項第1号",
+        "こども家庭庁 Q&A Q4"
+      ],
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "eligibility"
+                  },
+                  {
+                    "op": "const",
+                    "value": "eligible"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_receivable"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "dbp_fully_suspended"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "eligibility_start_date"
+                  },
+                  {
+                    "op": "const",
+                    "value": 20210301,
+                    "unit": "YYYYMMDD"
+                  }
+                ]
+              },
+              {
+                "op": "le",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_right_date"
+                  },
+                  {
+                    "op": "const",
+                    "value": 20210301,
+                    "unit": "YYYYMMDD"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "claim_date"
+              },
+              {
+                "op": "const",
+                "value": 20210301,
+                "unit": "YYYYMMDD"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "claim_date"
+              },
+              {
+                "op": "const",
+                "value": 20210630,
+                "unit": "YYYYMMDD"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "start_month"
+          },
+          {
+            "op": "const",
+            "value": 202103,
+            "unit": "YYYYMM"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "temporal.transition-deadline-out",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "同じ者が令和3年7月1日以後に請求した場合は、請求日の属する月の翌月から（第7条第1項）",
+      "sources": [
+        "児童扶養手当法第7条第1項",
+        "こども家庭庁 Q&A Q4"
+      ],
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "eligibility"
+                  },
+                  {
+                    "op": "const",
+                    "value": "eligible"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_receivable"
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "dbp_fully_suspended"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "eligibility_start_date"
+                  },
+                  {
+                    "op": "const",
+                    "value": 20210301,
+                    "unit": "YYYYMMDD"
+                  }
+                ]
+              },
+              {
+                "op": "le",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_right_date"
+                  },
+                  {
+                    "op": "const",
+                    "value": 20210301,
+                    "unit": "YYYYMMDD"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "gt",
+            "args": [
+              {
+                "op": "var",
+                "name": "claim_date"
+              },
+              {
+                "op": "const",
+                "value": 20210630,
+                "unit": "YYYYMMDD"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "start_month"
+          },
+          {
+            "op": "var",
+            "name": "regular_start_month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "temporal.transition-boundary-witness",
+      "kind": "exploratory",
+      "check_type": "existential",
+      "hypothesis": "請求期限当日（令和3年6月30日）の請求で令和3年3月分が支給される事例",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "claim_date"
+          },
+          {
+            "op": "const",
+            "value": 20210630,
+            "unit": "YYYYMMDD"
+          }
+        ]
+      },
+      "property": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "target_month"
+              },
+              {
+                "op": "const",
+                "value": 202103,
+                "unit": "YYYYMM"
+              }
+            ]
+          },
+          {
+            "op": "gt",
+            "args": [
+              {
+                "op": "var",
+                "name": "payment_for_target_month"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    },
+    {
+      "id": "temporal.transition-2-start",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "令和3年3月1日に新たに要件に該当した者は、期限内の請求で令和3年4月分から（Q&A p.3 の例）",
+      "sources": [
+        "令和2年法律第40号附則第13条第1項第2号",
+        "こども家庭庁 Q&A p.3"
+      ],
+      "rationale": "当初は受給権取得日の前提を置かずに記述し、受給権取得日が要件該当日より後の反例（附則第2号の『いずれか遅い日』により開始月が遅れる）が得られた。Q&Aの例は既に年金を受けている者を想定しているため、前提を明示した。",
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_receivable"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_fully_suspended"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility_start_date"
+              },
+              {
+                "op": "const",
+                "value": 20210301,
+                "unit": "YYYYMMDD"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_right_date"
+              },
+              {
+                "op": "const",
+                "value": 20210301,
+                "unit": "YYYYMMDD"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "claim_date"
+              },
+              {
+                "op": "const",
+                "value": 20210630,
+                "unit": "YYYYMMDD"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "start_month"
+          },
+          {
+            "op": "const",
+            "value": 202104,
+            "unit": "YYYYMM"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "temporal.transition-not-later",
+      "kind": "policy",
+      "check_type": "universal",
+      "hypothesis": "経過措置による支給開始月は、第7条第1項による支給開始月より遅くならない（仮定 A-5 の下で）",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility"
+          },
+          {
+            "op": "const",
+            "value": "eligible"
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "start_month"
+          },
+          {
+            "op": "var",
+            "name": "regular_start_month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "temporal.transition-not-before-enforcement",
+      "kind": "policy",
+      "check_type": "universal",
+      "hypothesis": "経過措置により施行日（令和3年3月）より前の月から支給が始まることはない",
+      "assume": {
+        "op": "in",
+        "args": [
+          {
+            "op": "var",
+            "name": "start_rule"
+          }
+        ],
+        "values": [
+          "transition_1",
+          "transition_2"
+        ]
+      },
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "start_month"
+          },
+          {
+            "op": "const",
+            "value": 202103,
+            "unit": "YYYYMM"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    }
+  ]
+}

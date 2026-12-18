@@ -1,0 +1,221 @@
+{
+  "baseline": {
+    "structural:struct.domain-nonempty": "WITNESS",
+    "structural:struct.domain-nonempty-eligible-dbp": "WITNESS",
+    "structural:struct.coverage": "PROPERTY_HOLDS",
+    "structural:struct.exclusive": "PROPERTY_HOLDS",
+    "structural:struct.reachability": "PROPERTY_HOLDS",
+    "structural:struct.contract": "PROPERTY_HOLDS",
+    "structural:payment.nonnegative": "PROPERTY_HOLDS",
+    "structural:payment.no-unsupported-payment": "PROPERTY_HOLDS",
+    "structural:payment.income-stop-zero": "PROPERTY_HOLDS",
+    "structural:payment.adjustment-bounds": "PROPERTY_HOLDS",
+    "structural:payment.upper-bound": "PROPERTY_HOLDS",
+    "structural:payment.partial-positive": "PROPERTY_HOLDS",
+    "structural:payment.partial-min": "WITNESS",
+    "structural:payment.partial-below-official-min": "NO_WITNESS",
+    "structural:monotonic.income": "PROPERTY_HOLDS",
+    "structural:monotonic.support": "PROPERTY_HOLDS",
+    "structural:monotonic.nontaxable-pension": "PROPERTY_HOLDS",
+    "structural:monotonic.dependents": "PROPERTY_HOLDS",
+    "temporal:temporal.transition-deadline-in": "PROPERTY_HOLDS",
+    "temporal:temporal.transition-deadline-out": "PROPERTY_HOLDS",
+    "temporal:temporal.transition-boundary-witness": "WITNESS",
+    "temporal:temporal.transition-2-start": "PROPERTY_HOLDS",
+    "temporal:temporal.transition-not-later": "PROPERTY_HOLDS",
+    "temporal:temporal.transition-not-before-enforcement": "PROPERTY_HOLDS",
+    "amendment:amendment.domain": "PROPERTY_HOLDS",
+    "amendment:amendment.new-eligible": "WITNESS",
+    "amendment:amendment.official-difference": "PROPERTY_HOLDS",
+    "amendment:amendment.decreased": "NO_WITNESS",
+    "amendment:amendment.unaffected": "PROPERTY_HOLDS",
+    "amendment:amendment.income-only-for-dbp": "PROPERTY_HOLDS",
+    "amendment:amendment.income-includes-nontaxable": "PROPERTY_HOLDS"
+  },
+  "mutants": {
+    "rate": {
+      "description": "施行令第2条の4第3項の率を 0.0230560 に誤る",
+      "detected_by": {
+        "amendment:amendment.decreased": {
+          "baseline": "NO_WITNESS",
+          "mutant": "WITNESS"
+        },
+        "amendment:amendment.unaffected": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "full-boundary": {
+      "description": "全部支給の所得限度の比較 < を <= に誤る",
+      "detected_by": {
+        "structural:struct.exclusive": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "structural:payment.nonnegative": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "structural:monotonic.income": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "structural:monotonic.support": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "structural:monotonic.nontaxable-pension": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "structural:monotonic.dependents": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "amendment:amendment.decreased": {
+          "baseline": "NO_WITNESS",
+          "mutant": "WITNESS"
+        },
+        "amendment:amendment.unaffected": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "stop-limit": {
+      "description": "全部停止の所得限度 192万円 を 190万円 に誤る",
+      "detected_by": {
+        "structural:payment.partial-min": {
+          "baseline": "WITNESS",
+          "mutant": "NO_WITNESS"
+        },
+        "amendment:amendment.decreased": {
+          "baseline": "NO_WITNESS",
+          "mutant": "WITNESS"
+        },
+        "amendment:amendment.unaffected": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "adjust-whole-pension": {
+      "description": "改正後も年金全体額で併給調整する",
+      "detected_by": {
+        "structural:struct.reachability": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "temporal:temporal.transition-boundary-witness": {
+          "baseline": "WITNESS",
+          "mutant": "NO_WITNESS"
+        },
+        "amendment:amendment.new-eligible": {
+          "baseline": "WITNESS",
+          "mutant": "NO_WITNESS"
+        },
+        "amendment:amendment.official-difference": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "drop-foster-override": {
+      "description": "里親委託の除外が支給要件を上書きしない",
+      "detected_by": {
+        "structural:struct.coverage": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "structural:struct.exclusive": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "deadline": {
+      "description": "経過措置の請求期限を 7月31日 に誤る",
+      "detected_by": {
+        "temporal:temporal.transition-deadline-out": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "transition-month": {
+      "description": "経過措置の支給開始月を 令和3年2月 に誤る",
+      "detected_by": {
+        "temporal:temporal.transition-deadline-in": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "temporal:temporal.transition-not-before-enforcement": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "income-for-all": {
+      "description": "非課税年金を第13条の2第3項の適用の有無にかかわらず所得に算入",
+      "detected_by": {
+        "amendment:amendment.decreased": {
+          "baseline": "NO_WITNESS",
+          "mutant": "WITNESS"
+        },
+        "amendment:amendment.unaffected": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "amendment:amendment.income-only-for-dbp": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "no-income-inclusion": {
+      "description": "非課税年金を所得に算入しない（第6条の7の漏れ）",
+      "detected_by": {
+        "amendment:amendment.income-includes-nontaxable": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "father-livelihood": {
+      "description": "父の生計同一要件を落とす",
+      "detected_by": {
+        "amendment:amendment.unaffected": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    },
+    "pension-round-floor": {
+      "description": "年金月額相当の端数処理を切り捨てに変える",
+      "detected_by": {},
+      "detected": false
+    },
+    "eligibility-gap": {
+      "description": "監護していない場合の不支給規則を削除",
+      "detected_by": {
+        "structural:struct.coverage": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        }
+      },
+      "detected": true
+    }
+  },
+  "note": "Mutated models are deliberately wrong. These results describe the sensitivity of the check suites, not findings about the statute."
+}

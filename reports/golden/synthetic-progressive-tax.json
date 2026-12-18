@@ -1,0 +1,728 @@
+{
+  "results": [
+    {
+      "schema_version": 1,
+      "check_id": "struct.coverage",
+      "check_type": "coverage",
+      "kind": "structural",
+      "hypothesis": "",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-progressive-tax",
+          "version_id": "v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/progressive-tax.json",
+          "sha256": "33dd8a20344bfdd99335a5902c7cf75cd0325832d2b0766eef14c81dedce21f7",
+          "effective_period": {
+            "from": "2030-01-01",
+            "to": "2030-12-31"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "v1: model kind is 'synthetic' (not a historical statute model)",
+        "v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:tax_date",
+          "range:tax_date",
+          "range:gross",
+          "range:gross",
+          "range:dependents",
+          "range:dependents",
+          "enum:status"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "status": "PROPERTY_HOLDS",
+      "solver_result": "per-layer",
+      "elapsed_ms": 2.14,
+      "layers": [
+        {
+          "layer": "bracket",
+          "solver_result": "unsat",
+          "smt2_path": null,
+          "status": "PROPERTY_HOLDS"
+        }
+      ],
+      "suite": {
+        "suite_id": "synthetic-progressive-tax",
+        "path": "checks/synthetic/progressive-tax.json",
+        "sha256": "566b5ea72281087b4d6dcbccb69cbcea18830e5c1c93dcddf35f5b02070b7422"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "struct.exclusive",
+      "check_type": "exclusive",
+      "kind": "structural",
+      "hypothesis": "",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-progressive-tax",
+          "version_id": "v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/progressive-tax.json",
+          "sha256": "33dd8a20344bfdd99335a5902c7cf75cd0325832d2b0766eef14c81dedce21f7",
+          "effective_period": {
+            "from": "2030-01-01",
+            "to": "2030-12-31"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "v1: model kind is 'synthetic' (not a historical statute model)",
+        "v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:tax_date",
+          "range:tax_date",
+          "range:gross",
+          "range:gross",
+          "range:dependents",
+          "range:dependents",
+          "enum:status"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "status": "PROPERTY_HOLDS",
+      "solver_result": "per-layer",
+      "elapsed_ms": 1.76,
+      "layers": [
+        {
+          "layer": "bracket",
+          "solver_result": "unsat",
+          "smt2_path": null,
+          "status": "PROPERTY_HOLDS"
+        }
+      ],
+      "suite": {
+        "suite_id": "synthetic-progressive-tax",
+        "path": "checks/synthetic/progressive-tax.json",
+        "sha256": "566b5ea72281087b4d6dcbccb69cbcea18830e5c1c93dcddf35f5b02070b7422"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "struct.reachability",
+      "check_type": "reachability",
+      "kind": "structural",
+      "hypothesis": "",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-progressive-tax",
+          "version_id": "v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/progressive-tax.json",
+          "sha256": "33dd8a20344bfdd99335a5902c7cf75cd0325832d2b0766eef14c81dedce21f7",
+          "effective_period": {
+            "from": "2030-01-01",
+            "to": "2030-12-31"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "v1: model kind is 'synthetic' (not a historical statute model)",
+        "v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:tax_date",
+          "range:tax_date",
+          "range:gross",
+          "range:gross",
+          "range:dependents",
+          "range:dependents",
+          "enum:status"
+        ],
+        "assumption": false
+      },
+      "status": "PROPERTY_HOLDS",
+      "solver_result": "per-rule",
+      "elapsed_ms": 2.32,
+      "rules": [
+        {
+          "rule": "B.low",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "tax_date": 20300101,
+            "gross": 1,
+            "dependents": 0,
+            "status": "resident"
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "B.mid",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "tax_date": 20300101,
+            "gross": 1950000,
+            "dependents": 0,
+            "status": "resident"
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "B.high",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "tax_date": 20300101,
+            "gross": 6950000,
+            "dependents": 0,
+            "status": "resident"
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "B.nr",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "tax_date": 20300101,
+            "gross": 0,
+            "dependents": 0,
+            "status": "non_resident"
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        }
+      ],
+      "unreachable_rules": [],
+      "suite": {
+        "suite_id": "synthetic-progressive-tax",
+        "path": "checks/synthetic/progressive-tax.json",
+        "sha256": "566b5ea72281087b4d6dcbccb69cbcea18830e5c1c93dcddf35f5b02070b7422"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "tax.nonnegative",
+      "check_type": "universal",
+      "kind": "structural",
+      "hypothesis": "",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-progressive-tax",
+          "version_id": "v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/progressive-tax.json",
+          "sha256": "33dd8a20344bfdd99335a5902c7cf75cd0325832d2b0766eef14c81dedce21f7",
+          "effective_period": {
+            "from": "2030-01-01",
+            "to": "2030-12-31"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "v1: model kind is 'synthetic' (not a historical statute model)",
+        "v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:tax_date",
+          "range:tax_date",
+          "range:gross",
+          "range:gross",
+          "range:dependents",
+          "range:dependents",
+          "enum:status"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 2.4,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "suite": {
+        "suite_id": "synthetic-progressive-tax",
+        "path": "checks/synthetic/progressive-tax.json",
+        "sha256": "566b5ea72281087b4d6dcbccb69cbcea18830e5c1c93dcddf35f5b02070b7422"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "tax.net-monotonic",
+      "check_type": "monotonic",
+      "kind": "policy",
+      "hypothesis": "居住者の総収入が増えると手取りは減らない",
+      "rationale": "税額を100円単位で切り捨てるため、総収入が1円増えたとき税額が100円増えて手取りが減る事例がある（丸めによる逆転）。合成モデルの性質として記録する。",
+      "check_sources": [],
+      "model_versions": [
+        "v1",
+        "v1"
+      ],
+      "models": [
+        {
+          "alias": "a",
+          "model_id": "synthetic-progressive-tax",
+          "version_id": "v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/progressive-tax.json",
+          "sha256": "33dd8a20344bfdd99335a5902c7cf75cd0325832d2b0766eef14c81dedce21f7",
+          "effective_period": {
+            "from": "2030-01-01",
+            "to": "2030-12-31"
+          }
+        },
+        {
+          "alias": "b",
+          "model_id": "synthetic-progressive-tax",
+          "version_id": "v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/progressive-tax.json",
+          "sha256": "33dd8a20344bfdd99335a5902c7cf75cd0325832d2b0766eef14c81dedce21f7",
+          "effective_period": {
+            "from": "2030-01-01",
+            "to": "2030-12-31"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "a": [],
+        "b": []
+      },
+      "unsupported_cases": {
+        "a": [],
+        "b": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "a: model kind is 'synthetic' (not a historical statute model)",
+        "a: sources not expert reviewed (['draft'])",
+        "b: model kind is 'synthetic' (not a historical statute model)",
+        "b: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "a:range:tax_date",
+          "a:range:tax_date",
+          "a:range:gross",
+          "a:range:gross",
+          "a:range:dependents",
+          "a:range:dependents",
+          "a:enum:status",
+          "b:range:tax_date",
+          "b:range:tax_date",
+          "b:range:gross",
+          "b:range:gross",
+          "b:range:dependents",
+          "b:range:dependents",
+          "b:enum:status"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "sat",
+      "elapsed_ms": 4.66,
+      "smt2_path": null,
+      "case": {
+        "instances": {
+          "a": {
+            "inputs": {
+              "tax_date": 20300101,
+              "gross": 1947999,
+              "dependents": 0,
+              "status": "resident"
+            },
+            "outputs": {
+              "bracket": "low",
+              "taxable": 1947999,
+              "tax": 97300,
+              "net": 1850699
+            },
+            "domain_ok": true,
+            "domain_violations": [],
+            "diagnostics": [],
+            "trace": [
+              {
+                "name": "taxable",
+                "kind": "derived",
+                "value": 1947999,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "bracket",
+                "kind": "layer",
+                "value": "low",
+                "applicable_rules": [
+                  "B.low"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "B.low",
+                    "value": "low",
+                    "description": "",
+                    "sources": []
+                  }
+                ]
+              },
+              {
+                "name": "tax",
+                "kind": "derived",
+                "value": 97300,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "net",
+                "kind": "derived",
+                "value": 1850699,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              }
+            ]
+          },
+          "b": {
+            "inputs": {
+              "tax_date": 20300101,
+              "gross": 1948000,
+              "dependents": 0,
+              "status": "resident"
+            },
+            "outputs": {
+              "bracket": "low",
+              "taxable": 1948000,
+              "tax": 97400,
+              "net": 1850600
+            },
+            "domain_ok": true,
+            "domain_violations": [],
+            "diagnostics": [],
+            "trace": [
+              {
+                "name": "taxable",
+                "kind": "derived",
+                "value": 1948000,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "bracket",
+                "kind": "layer",
+                "value": "low",
+                "applicable_rules": [
+                  "B.low"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "B.low",
+                    "value": "low",
+                    "description": "",
+                    "sources": []
+                  }
+                ]
+              },
+              {
+                "name": "tax",
+                "kind": "derived",
+                "value": 97400,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "net",
+                "kind": "derived",
+                "value": 1850600,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "shared_inputs": [
+          "dependents",
+          "status",
+          "tax_date"
+        ]
+      },
+      "replay": {
+        "status": "REPRODUCED",
+        "mismatches": []
+      },
+      "status": "COUNTEREXAMPLE",
+      "note": "One input violating the property under the model's assumptions (not necessarily minimal). Investigate whether the cause is the statute, an intended policy exception, the model, or the data.",
+      "vary": [
+        "gross"
+      ],
+      "fixed_inputs": [
+        "dependents",
+        "status",
+        "tax_date"
+      ],
+      "suite": {
+        "suite_id": "synthetic-progressive-tax",
+        "path": "checks/synthetic/progressive-tax.json",
+        "sha256": "566b5ea72281087b4d6dcbccb69cbcea18830e5c1c93dcddf35f5b02070b7422"
+      },
+      "expected_status": "COUNTEREXAMPLE",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "tax.nr-vs-resident",
+      "check_type": "existential",
+      "kind": "exploratory",
+      "hypothesis": "税額が総収入の20%を超える事例はあるか",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-progressive-tax",
+          "version_id": "v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/progressive-tax.json",
+          "sha256": "33dd8a20344bfdd99335a5902c7cf75cd0325832d2b0766eef14c81dedce21f7",
+          "effective_period": {
+            "from": "2030-01-01",
+            "to": "2030-12-31"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "v1: model kind is 'synthetic' (not a historical statute model)",
+        "v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:tax_date",
+          "range:tax_date",
+          "range:gross",
+          "range:gross",
+          "range:dependents",
+          "range:dependents",
+          "enum:status"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "solver_result": "sat",
+      "elapsed_ms": 2.26,
+      "smt2_path": null,
+      "case": {
+        "instances": {
+          "model": {
+            "inputs": {
+              "tax_date": 20300101,
+              "gross": 490,
+              "dependents": 1,
+              "status": "non_resident"
+            },
+            "outputs": {
+              "bracket": "nr",
+              "taxable": 0,
+              "tax": 100,
+              "net": 390
+            },
+            "domain_ok": true,
+            "domain_violations": [],
+            "diagnostics": [],
+            "trace": [
+              {
+                "name": "taxable",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "bracket",
+                "kind": "layer",
+                "value": "nr",
+                "applicable_rules": [
+                  "B.nr"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "B.nr",
+                    "value": "nr",
+                    "description": "",
+                    "sources": []
+                  }
+                ]
+              },
+              {
+                "name": "tax",
+                "kind": "derived",
+                "value": 100,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "net",
+                "kind": "derived",
+                "value": 390,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "shared_inputs": []
+      },
+      "replay": {
+        "status": "REPRODUCED",
+        "mismatches": []
+      },
+      "status": "WITNESS",
+      "note": "One example satisfying the stated conditions under the model's assumptions (not necessarily minimal).",
+      "suite": {
+        "suite_id": "synthetic-progressive-tax",
+        "path": "checks/synthetic/progressive-tax.json",
+        "sha256": "566b5ea72281087b4d6dcbccb69cbcea18830e5c1c93dcddf35f5b02070b7422"
+      },
+      "expected_status": "WITNESS",
+      "expectation_met": true
+    }
+  ]
+}

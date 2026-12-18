@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "model_id": "synthetic-benefit-adjustment",
+  "version_id": "demo-v1",
+  "kind": "synthetic",
+  "description": "架空の給付と併給調整。法令の実装ではない。エンジンの動作確認用。",
+  "effective_period": {"from": "2000-01-01", "to": null},
+  "sources": {
+    "demo": {"kind": "model_assumption", "title": "合成モデルの仮定", "review_status": "draft"}
+  },
+  "inputs": {
+    "resident": {"type": "Bool", "description": "居住要件"},
+    "income": {"type": "Int", "unit": "JPY/year", "min": 0, "max": 100000000},
+    "other_benefit": {"type": "Int", "unit": "JPY/month", "min": 0, "max": 1000000}
+  },
+  "constants": {
+    "base": {"type": "Int", "unit": "JPY/month", "value": 40000},
+    "income_full": {"type": "Int", "unit": "JPY/year", "value": 1000000},
+    "income_stop": {"type": "Int", "unit": "JPY/year", "value": 3000000},
+    "taper": {"type": "Rational", "value": "0.02"}
+  },
+  "domain_constraints": [
+    {"id": "dc.demo", "reason": "デモ用の任意の制約", "expr": {"op": "le", "args": [
+      {"op": "var", "name": "other_benefit"}, {"op": "const", "value": 500000, "unit": "JPY/month"}]}}
+  ],
+  "layers": {
+    "eligibility": {"values": ["eligible", "ineligible"]},
+    "income_status": {"values": ["full", "partial", "stopped", "not_applicable"]}
+  },
+  "rules": [
+    {"id": "R.elig", "layer": "eligibility", "value": "eligible", "when": {"op": "var", "name": "resident"}},
+    {"id": "R.inelig", "layer": "eligibility", "value": "ineligible", "when": {"op": "not", "args": [{"op": "var", "name": "resident"}]}},
+    {"id": "R.na", "layer": "income_status", "value": "not_applicable",
+     "when": {"op": "eq", "args": [{"op": "var", "name": "eligibility"}, {"op": "const", "value": "ineligible"}]}},
+    {"id": "R.full", "layer": "income_status", "value": "full",
+     "when": {"op": "and", "args": [
+       {"op": "eq", "args": [{"op": "var", "name": "eligibility"}, {"op": "const", "value": "eligible"}]},
+       {"op": "lt", "args": [{"op": "var", "name": "income"}, {"op": "var", "name": "income_full"}]}]}},
+    {"id": "R.partial", "layer": "income_status", "value": "partial",
+     "when": {"op": "and", "args": [
+       {"op": "eq", "args": [{"op": "var", "name": "eligibility"}, {"op": "const", "value": "eligible"}]},
+       {"op": "ge", "args": [{"op": "var", "name": "income"}, {"op": "var", "name": "income_full"}]},
+       {"op": "lt", "args": [{"op": "var", "name": "income"}, {"op": "var", "name": "income_stop"}]}]}},
+    {"id": "R.stopped", "layer": "income_status", "value": "stopped",
+     "when": {"op": "and", "args": [
+       {"op": "eq", "args": [{"op": "var", "name": "eligibility"}, {"op": "const", "value": "eligible"}]},
+       {"op": "ge", "args": [{"op": "var", "name": "income"}, {"op": "var", "name": "income_stop"}]}]}}
+  ],
+  "derived": {
+    "reduction": {"type": "Int", "unit": "JPY/month", "expr": {"op": "reunit", "to": "JPY/month", "reason": "合成モデル: 年額所得に係る減額率を月額に適用", "args": [
+      {"op": "round", "mode": "half_up", "step": 10, "args": [
+        {"op": "mul", "args": [{"op": "var", "name": "taper"}, {"op": "sub", "args": [{"op": "var", "name": "income"}, {"op": "var", "name": "income_full"}]}]}]}]}},
+    "after_income": {"type": "Int", "unit": "JPY/month", "expr": {"op": "ite", "args": [
+      {"op": "eq", "args": [{"op": "var", "name": "income_status"}, {"op": "const", "value": "full"}]},
+      {"op": "var", "name": "base"},
+      {"op": "ite", "args": [
+        {"op": "eq", "args": [{"op": "var", "name": "income_status"}, {"op": "const", "value": "partial"}]},
+        {"op": "max", "args": [{"op": "const", "value": 0, "unit": "JPY/month"}, {"op": "sub", "args": [{"op": "var", "name": "base"}, {"op": "var", "name": "reduction"}]}]},
+        {"op": "const", "value": 0, "unit": "JPY/month"}]}]}},
+    "payment": {"type": "Int", "unit": "JPY/month", "expr": {"op": "max", "args": [
+      {"op": "const", "value": 0, "unit": "JPY/month"},
+      {"op": "sub", "args": [{"op": "var", "name": "after_income"}, {"op": "var", "name": "other_benefit"}]}]}}
+  },
+  "outputs": ["eligibility", "income_status", "after_income", "payment"]
+}

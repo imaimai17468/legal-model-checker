@@ -1,0 +1,5618 @@
+{
+  "schema_version": 1,
+  "model_id": "child-rearing-allowance",
+  "version_id": "after-2021-03",
+  "kind": "statute",
+  "description": "児童扶養手当（改正後: 2021-03-01時点の法令）。障害基礎年金等は子の加算部分に限り調整し、非課税公的年金給付等を所得に含める。",
+  "effective_period": {
+    "from": "2021-03-01",
+    "to": "2021-03-31"
+  },
+  "judgment_input": "target_month",
+  "imports": [
+    {
+      "alias": "pension",
+      "model": "../pension/dbp-fy2020.json",
+      "bind": {
+        "judgment_month": {
+          "op": "var",
+          "name": "target_month"
+        },
+        "receivable": {
+          "op": "var",
+          "name": "dbp_receivable"
+        },
+        "fully_suspended": {
+          "op": "var",
+          "name": "dbp_fully_suspended"
+        },
+        "partially_suspended": {
+          "op": "var",
+          "name": "dbp_partially_suspended"
+        },
+        "grade": {
+          "op": "var",
+          "name": "dbp_grade"
+        },
+        "child_maintained": {
+          "op": "var",
+          "name": "child_maintained_by_claimant"
+        },
+        "child_birth_year": {
+          "op": "var",
+          "name": "child_birth_year"
+        },
+        "child_birth_month": {
+          "op": "var",
+          "name": "child_birth_month"
+        },
+        "child_birth_day": {
+          "op": "var",
+          "name": "child_birth_day"
+        },
+        "child_disability_grade": {
+          "op": "var",
+          "name": "child_pension_disability_grade"
+        }
+      },
+      "sources": [
+        "act-13-2-2"
+      ]
+    }
+  ],
+  "sources": {
+    "act-3-1": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第3条第1項",
+      "quote": "この法律において「児童」とは、十八歳に達する日以後の最初の三月三十一日までの間にある者又は二十歳未満で政令で定める程度の障害の状態にある者をいう。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "児童の定義。対象月の初日に児童であるかで判定する（asm-month）。",
+      "review_status": "source_checked"
+    },
+    "act-4-1-1": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第4条第1項第1号",
+      "quote": [
+        "次のイからホまでのいずれかに該当する児童の母が当該児童を監護する場合",
+        "父母が婚姻を解消した児童",
+        "父が死亡した児童",
+        "父が政令で定める程度の障害の状態にある児童",
+        "父の生死が明らかでない児童"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "母に対する支給要件。",
+      "review_status": "source_checked"
+    },
+    "act-4-1-2": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第4条第1項第2号",
+      "quote": "次のイからホまでのいずれかに該当する児童の父が当該児童を監護し、かつ、これと生計を同じくする場合",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "父に対する支給要件。",
+      "review_status": "source_checked"
+    },
+    "act-4-2": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第4条第2項",
+      "quote": [
+        "日本国内に住所を有しないとき。",
+        "児童福祉法（昭和二十二年法律第百六十四号）第六条の四に規定する里親に委託されているとき。",
+        "父と生計を同じくしているとき。",
+        "母と生計を同じくしているとき。",
+        "母の配偶者（前項第一号ハに規定する政令で定める程度の障害の状態にある父を除く。）に養育されているとき。"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "児童に関する除外事由（前項の規定にかかわらず支給しない）。",
+      "review_status": "source_checked"
+    },
+    "act-4-3": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第4条第3項",
+      "quote": "日本国内に住所を有しないときは、支給しない。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "受給資格者の国内住所要件。",
+      "review_status": "source_checked"
+    },
+    "act-5-1": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第5条第1項",
+      "quote": "手当は、月を単位として支給するものとし、その額は、一月につき、四万千百円とする。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "本則の手当額。施行令第2条の2で読み替える。",
+      "review_status": "source_checked"
+    },
+    "order-2-2": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第2条の2第1項",
+      "quote": "令和二年四月以降の月分の児童扶養手当（以下「手当」という。）については、法第五条第一項中「四万千百円」とあるのは、「四万三千百六十円」と読み替えて",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "令和2年4月以降の手当額 43,160円。",
+      "review_status": "source_checked"
+    },
+    "act-7-1": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第7条第1項",
+      "quote": "手当の支給は、受給資格者が前条の規定による認定の請求をした日の属する月の翌月",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "支給開始月。",
+      "review_status": "source_checked"
+    },
+    "act-9-1": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第9条第1項",
+      "quote": "政令で定める額以上であるときは、その年の十一月から翌年の十月までは、政令の定めるところにより、その全部又は一部を支給しない。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "本人所得による支給制限。対象月は令和2年11月〜令和3年10月、前年＝令和元年。",
+      "review_status": "source_checked"
+    },
+    "act-10": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第10条",
+      "quote": "扶養義務者でその父若しくは母と生計を同じくするものの前年の所得が、その者の扶養親族等の有無及び数に応じて、政令で定める額以上であるときは、その年の十一月から翌年の十月までは、支給しない。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "配偶者・扶養義務者の所得による全部停止。",
+      "review_status": "source_checked"
+    },
+    "order-2-4-1": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第2条の4第1項（表）",
+      "quote": [
+        "扶養親族等及び児童がないときは、四十九万円とし",
+        "八七〇、〇〇〇円に扶養親族等又は児童のうち一人を除いた扶養親族等又は児童一人につき三八〇、〇〇〇円を加算した額"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "全部支給の所得限度額。0人49万、n人 87万+38万(n-1)（老人等10万・特定15万加算）= 49万+38万n として統一した。",
+      "review_status": "source_checked"
+    },
+    "order-2-4-2": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第2条の4第2項（表）",
+      "quote": [
+        "一、九二〇、〇〇〇円",
+        "一、九二〇、〇〇〇円に当該扶養親族等又は児童一人につき三八〇、〇〇〇円を加算した額"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "一部支給の所得上限（これ以上は全部停止）。監護等児童1人は基本額一部支給停止額のみ。",
+      "review_status": "source_checked"
+    },
+    "order-2-4-3": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第2条の4第3項",
+      "quote": "〇・〇二三〇五五九を乗じて得た額（その額に、五円未満の端数があるときはこれを切り捨てるものとし、五円以上十円未満の端数があるときはこれを十円に切り上げるものとする。）に十円を加えて得た額とする。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "基本額一部支給停止額。",
+      "review_status": "source_checked"
+    },
+    "order-2-4-8": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第2条の4第8項（表）",
+      "quote": [
+        "同条に規定する扶養親族等がないときは、二百三十六万円とし",
+        "二、七四〇、〇〇〇円に扶養親族等のうち一人を除いた扶養親族等一人につき三八〇、〇〇〇円を加算した額"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "第10条の所得限度額。老人扶養親族の加算はMVP対象外。",
+      "review_status": "source_checked"
+    },
+    "order-old-4-1": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20200901_502CO0000000219",
+      "effective_from": "2020-09-01",
+      "retrieved_at": "2026-12-18T02:20:05+00:00",
+      "location": "児童扶養手当法施行令第4条第1項（令和2年政令第270号による改正前）",
+      "quote": [
+        "総所得金額等合計額",
+        "その監護する児童の父から当該児童の養育に必要な費用の支払として受ける金品その他の経済的な利益に係る所得の金額の百分の八十に相当する金額（一円未満の端数があるときは、これを四捨五入して得た金額）の合計額から八万円を控除した額"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20200901_502CO0000000219",
+      "file": "child-support/transitional-income-2019/336CO0000000405_20200901_502CO0000000219.xml",
+      "sha256": "694a1ec3eae0e2a1b990ed80523280a535e885baea980fb581d86a9bc40f9d8a",
+      "interpretation": "令和元年所得に適用される旧規定。総所得金額等合計額は外部の課税資料に基づく入力。",
+      "review_status": "source_checked"
+    },
+    "order-old-4-2": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20200901_502CO0000000219",
+      "effective_from": "2020-09-01",
+      "retrieved_at": "2026-12-18T02:20:05+00:00",
+      "location": "児童扶養手当法施行令第4条第2項（令和2年政令第270号・第381号による改正前）",
+      "quote": [
+        "その控除の対象となつた障害者一人につき二十七万円（当該障害者が同号に規定する特別障害者である場合には、四十万円）",
+        "当該雑損控除額、医療費控除額、小規模企業共済等掛金控除額又は配偶者特別控除額に相当する額"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20200901_502CO0000000219",
+      "file": "child-support/transitional-income-2019/336CO0000000405_20200901_502CO0000000219.xml",
+      "sha256": "694a1ec3eae0e2a1b990ed80523280a535e885baea980fb581d86a9bc40f9d8a",
+      "interpretation": "所得からの控除。寡婦控除（第3号）は母及び父を除くため対象外。",
+      "review_status": "source_checked"
+    },
+    "suppl-270-5": {
+      "kind": "supplementary",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "令和2年政令第270号附則第5条",
+      "quote": "令和元年以前の年の所得による当該支給の制限及び返還については、なお従前の例による。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "令和元年所得には改正前の第4条第1項を適用する。",
+      "review_status": "source_checked"
+    },
+    "asm-month": {
+      "kind": "model_assumption",
+      "title": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月（所得の基準年＝令和元年、年金額＝令和2年度）。",
+      "interpretation": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月（所得の基準年＝令和元年、年金額＝令和2年度）。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-external": {
+      "kind": "model_assumption",
+      "title": "監護・生計同一・障害の状態・住所・里親委託・課税上の所得金額・控除額・扶養親族数は、外部の認定済み事実または課税資料に基づく値として入力し、エンジンは推定しない。",
+      "interpretation": "監護・生計同一・障害の状態・住所・里親委託・課税上の所得金額・控除額・扶養親族数は、外部の認定済み事実または課税資料に基づく値として入力し、エンジンは推定しない。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-scope": {
+      "kind": "model_assumption",
+      "title": "MVPの対象: 国内居住、対象児童1人、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。",
+      "interpretation": "MVPの対象: 国内居住、対象児童1人、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。",
+      "review_status": "interpretation_review_needed"
+    },
+    "cfa-qa": {
+      "kind": "official_guidance",
+      "title": "こども家庭庁 児童扶養手当法の一部改正に関するQ&A（障害基礎年金等との併給調整）",
+      "url": "https://www.cfa.go.jp/sites/default/files/node/basic_page/field_ref_resources/71de338f-5ed2-4c95-9848-3fd387d0b4d7/82eec366/20230401_policies_hitori-oya_fuyou-teate_03.pdf",
+      "location": "p.1 Q1, p.2 Q2-Q4, p.3",
+      "quote": [
+        "障害基礎年金等の子の加算部分の月額が児童扶養手当の月額（43,160円（全額支給の場合））より低い場合には、差額分を児童扶養手当として受給できるようになります。",
+        "令和３年６月30日までに申請手続きをすれば、令和３年３月分までさかのぼって手当の受給が可能になる"
+      ],
+      "sha256": "03dcc74d035be2f7d6e963e06f1ff954c8757b2b16f3c3f8c68e4558f9132262",
+      "retrieved_at": "2026-12-18",
+      "interpretation": "改正効果・経過措置の独立した確認とテスト期待値に用いる。",
+      "review_status": "source_checked"
+    },
+    "act-13-2-2": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第13条の2第2項第1号（改正後）",
+      "quote": "国民年金法の規定に基づく障害基礎年金その他障害を支給事由とする政令で定める給付（次項において「障害基礎年金等」という。）及び",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "障害基礎年金等は第2項の対象から除外される。",
+      "review_status": "source_checked"
+    },
+    "act-13-2-3": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第13条の2第3項",
+      "quote": "当該障害基礎年金等の給付（子を有する者に係る加算に係る部分に限る。）の額に相当する額を支給しない。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "子の加算部分に限った支給制限。",
+      "review_status": "source_checked"
+    },
+    "order-6-6": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第6条の6",
+      "quote": [
+        "障害基礎年金等加算額（障害基礎年金等の給付のうち同項に規定する加算に係る部分の額をいう。以下この項において同じ。）が当該各号に定める額未満であるときは手当のうち障害基礎年金等加算額に相当する部分について",
+        "当該給付の額を十二で除して得た額（その額に一円未満の端数があるときは、これを切り捨てて得た額）による。",
+        "前三号の規定によつて計算した額に、五円未満の端数があるときはこれを切り捨てるものとし、五円以上十円未満の端数があるときはこれを十円に切り上げるものとする。"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "子の加算部分の月額相当額と手当額を比較。",
+      "review_status": "source_checked"
+    },
+    "suppl-40-13": {
+      "kind": "supplementary",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "令和2年法律第40号附則第13条第1項",
+      "quote": [
+        "令和三年六月三十日までの間に児童扶養手当法第六条の規定による認定の請求をしたときは",
+        "令和三年三月一日において現に児童扶養手当法の規定による児童扶養手当の支給要件に該当している者（同日において当該支給要件に該当するに至った者を除く。）",
+        "その者が当該認定の請求に係る児童扶養手当の支給要件に該当するに至った日又は障害基礎年金等の受給権を有するに至った日のいずれか遅い日の属する月の翌月"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "経過措置。請求期限と支給開始月。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-transition": {
+      "kind": "model_assumption",
+      "title": "附則第13条の「障害基礎年金等を受けているもの」は認定請求日に受給権を有し支給停止されていないことで判定し、請求は令和3年3月1日以後になされたものに限って附則を適用する。",
+      "interpretation": "附則第13条の「障害基礎年金等を受けているもの」は認定請求日に受給権を有し支給停止されていないことで判定し、請求は令和3年3月1日以後になされたものに限って附則を適用する。",
+      "review_status": "interpretation_review_needed"
+    },
+    "order-6-7": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第6条の7",
+      "quote": "受給資格者が法第十三条の二第三項の規定の適用を受ける場合における第三条並びに第四条第一項及び第二項",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "第13条の2第3項の適用を受ける者は非課税公的年金給付等を所得に含める。",
+      "review_status": "source_checked"
+    },
+    "suppl-318-3": {
+      "kind": "supplementary",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "令和2年政令第318号附則第3項",
+      "quote": "非課税公的年金給付等についても所得税法第三十五条第三項に規定する公的年金等とみなして同条第二項第一号の規定により計算した金額と同項第二号の規定により計算した金額とを合算した金額を同条第一項に規定する雑所得の金額として計算するものとする",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "令和元年所得に適用される旧第4条第1項の読替え。非課税年金を公的年金等とみなした雑所得額を加える。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-misc-income": {
+      "kind": "model_assumption",
+      "title": "非課税公的年金給付等に係る雑所得の額（所得税法第35条第2項の計算結果）は外部で算定した値を入力する。本人に課税の公的年金等はないものとする（あれば公的年金等控除を合算して計算する必要があり対象外）。",
+      "interpretation": "非課税公的年金給付等に係る雑所得の額（所得税法第35条第2項の計算結果）は外部で算定した値を入力する。本人に課税の公的年金等はないものとする（あれば公的年金等控除を合算して計算する必要があり対象外）。",
+      "review_status": "interpretation_review_needed"
+    }
+  },
+  "inputs": {
+    "target_month": {
+      "type": "Int",
+      "unit": "YYYYMM",
+      "min": 202011,
+      "max": 202103,
+      "description": "支給対象月（YYYYMM）",
+      "sources": [
+        "asm-month"
+      ]
+    },
+    "claimant_role": {
+      "type": "Enum",
+      "values": [
+        "mother",
+        "father"
+      ],
+      "description": "受給資格者が母か父か",
+      "sources": [
+        "asm-scope"
+      ]
+    },
+    "child_reason": {
+      "type": "Enum",
+      "values": [
+        "divorce",
+        "other_parent_deceased",
+        "other_parent_disabled",
+        "other_parent_unknown",
+        "cabinet_order_other",
+        "none"
+      ],
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "第4条第1項各号イ〜ホのいずれに該当するか（noneは該当なし）"
+    },
+    "claimant_cares_for_child": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "監護している"
+    },
+    "claimant_shares_livelihood_with_child": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "児童と生計を同じくする"
+    },
+    "child_birth_year": {
+      "type": "Int",
+      "min": 1990,
+      "max": 2021
+    },
+    "child_birth_month": {
+      "type": "Int",
+      "min": 1,
+      "max": 12
+    },
+    "child_birth_day": {
+      "type": "Int",
+      "min": 1,
+      "max": 31
+    },
+    "child_disabled_state": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "児童が政令（施行令別表第一）で定める程度の障害の状態にある"
+    },
+    "child_resides_in_japan": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "claimant_resides_in_japan": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "child_in_foster_care": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "child_shares_livelihood_with_other_parent": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "other_parent_disabled": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "他方の親が政令で定める程度の障害の状態にある"
+    },
+    "child_raised_by_claimant_spouse": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "claimant_spouse_is_other_parent": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "other_parent_eligible_same_child": {
+      "type": "Bool",
+      "origin": "assumption",
+      "sources": [
+        "asm-scope"
+      ],
+      "description": "他方の親も同一児童について支給要件に該当（第4条の2、対象外）"
+    },
+    "claimant_total_income_2019": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "min": 0,
+      "max": 100000000,
+      "origin": "external_fact",
+      "sources": [
+        "order-old-4-1"
+      ],
+      "description": "令和元年の総所得金額等合計額（非課税年金を含まない課税資料上の額）"
+    },
+    "support_received_2019": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "min": 0,
+      "max": 100000000,
+      "origin": "external_fact",
+      "sources": [
+        "order-old-4-1"
+      ],
+      "description": "児童の他方の親から受けた養育費等の額"
+    },
+    "nontaxable_pension_misc_income_2019": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "min": 0,
+      "max": 100000000,
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "令和元年の非課税公的年金給付等を公的年金等とみなして計算した雑所得の額（外部算定）"
+    },
+    "deduction_misc_2019": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "min": 0,
+      "max": 100000000,
+      "origin": "external_fact",
+      "sources": [
+        "order-old-4-2"
+      ],
+      "description": "雑損・医療費・小規模企業共済等掛金・配偶者特別控除の額"
+    },
+    "n_disabled_deduction": {
+      "type": "Int",
+      "min": 0,
+      "max": 9,
+      "origin": "external_fact",
+      "sources": [
+        "order-old-4-2"
+      ],
+      "description": "障害者控除の対象人数（特別障害者を除く）"
+    },
+    "n_special_disabled_deduction": {
+      "type": "Int",
+      "min": 0,
+      "max": 9,
+      "origin": "external_fact",
+      "sources": [
+        "order-old-4-2"
+      ],
+      "description": "特別障害者控除の対象人数"
+    },
+    "n_dependents": {
+      "type": "Int",
+      "min": 0,
+      "max": 9,
+      "origin": "external_fact",
+      "sources": [
+        "order-2-4-1"
+      ],
+      "description": "扶養親族等及び児童の数（第9条）"
+    },
+    "n_elderly_dependents": {
+      "type": "Int",
+      "min": 0,
+      "max": 9,
+      "origin": "external_fact",
+      "sources": [
+        "order-2-4-1"
+      ],
+      "description": "うち70歳以上の同一生計配偶者・老人扶養親族の数"
+    },
+    "n_specific_dependents": {
+      "type": "Int",
+      "min": 0,
+      "max": 9,
+      "origin": "external_fact",
+      "sources": [
+        "order-2-4-1"
+      ],
+      "description": "うち特定扶養親族等の数"
+    },
+    "has_obligor": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "act-10"
+      ],
+      "description": "生計を同じくする配偶者または扶養義務者がいる"
+    },
+    "obligor_income_2019": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "min": 0,
+      "max": 100000000,
+      "origin": "external_fact",
+      "sources": [
+        "act-10"
+      ],
+      "description": "扶養義務者等の令和元年の所得の額（施行令第4条により算定済みの額）"
+    },
+    "obligor_n_dependents": {
+      "type": "Int",
+      "min": 0,
+      "max": 9,
+      "origin": "external_fact",
+      "sources": [
+        "order-2-4-8"
+      ]
+    },
+    "dbp_receivable": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "受給資格者が障害基礎年金の受給権を有する"
+    },
+    "dbp_fully_suspended": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "dbp_partially_suspended": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "dbp_grade": {
+      "type": "Enum",
+      "values": [
+        "grade1",
+        "grade2"
+      ],
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    "child_maintained_by_claimant": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "国民年金法上、受給資格者によって生計を維持している子"
+    },
+    "child_pension_disability_grade": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "子が国民年金法の障害等級に該当する障害の状態にある"
+    },
+    "claim_date": {
+      "type": "Int",
+      "unit": "YYYYMMDD",
+      "min": 20200101,
+      "max": 20211231,
+      "description": "認定請求日",
+      "sources": [
+        "act-7-1"
+      ]
+    },
+    "eligibility_start_date": {
+      "type": "Int",
+      "unit": "YYYYMMDD",
+      "min": 20000101,
+      "max": 20211231,
+      "description": "支給要件に該当するに至った日",
+      "sources": [
+        "act-7-1"
+      ]
+    },
+    "dbp_right_date": {
+      "type": "Int",
+      "unit": "YYYYMMDD",
+      "min": 19900101,
+      "max": 20211231,
+      "description": "障害基礎年金等の受給権を有するに至った日",
+      "sources": [
+        "suppl-40-13"
+      ]
+    }
+  },
+  "constants": {
+    "allowance_full": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "value": 43160,
+      "sources": [
+        "act-5-1",
+        "order-2-2"
+      ]
+    },
+    "limit_full_base": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 490000,
+      "sources": [
+        "order-2-4-1"
+      ]
+    },
+    "limit_stop_base": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 1920000,
+      "sources": [
+        "order-2-4-2"
+      ]
+    },
+    "per_dependent": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 380000,
+      "sources": [
+        "order-2-4-1",
+        "order-2-4-2"
+      ]
+    },
+    "per_elderly": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 100000,
+      "sources": [
+        "order-2-4-1"
+      ]
+    },
+    "per_specific": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 150000,
+      "sources": [
+        "order-2-4-1"
+      ]
+    },
+    "partial_rate": {
+      "type": "Rational",
+      "value": "0.0230559",
+      "sources": [
+        "order-2-4-3"
+      ]
+    },
+    "partial_add": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "value": 10,
+      "sources": [
+        "order-2-4-3"
+      ]
+    },
+    "flat_deduction": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 80000,
+      "sources": [
+        "order-old-4-1"
+      ]
+    },
+    "support_ratio": {
+      "type": "Rational",
+      "value": "0.8",
+      "sources": [
+        "order-old-4-1"
+      ]
+    },
+    "disabled_deduction": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 270000,
+      "sources": [
+        "order-old-4-2"
+      ]
+    },
+    "special_disabled_deduction": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 400000,
+      "sources": [
+        "order-old-4-2"
+      ]
+    },
+    "obligor_limit_base": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 2360000,
+      "sources": [
+        "order-2-4-8"
+      ]
+    },
+    "transition_enforcement_date": {
+      "type": "Int",
+      "unit": "YYYYMMDD",
+      "value": 20210301,
+      "sources": [
+        "suppl-40-13"
+      ]
+    },
+    "transition_deadline": {
+      "type": "Int",
+      "unit": "YYYYMMDD",
+      "value": 20210630,
+      "sources": [
+        "suppl-40-13"
+      ]
+    },
+    "transition_first_month": {
+      "type": "Int",
+      "unit": "YYYYMM",
+      "value": 202103,
+      "sources": [
+        "suppl-40-13"
+      ]
+    }
+  },
+  "domain_constraints": [
+    {
+      "id": "dc.valid-target-month",
+      "reason": "対象月は実在する年月（月は1〜12）に限る",
+      "sources": [
+        "asm-month"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "mod",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "target_month"
+                  },
+                  {
+                    "op": "const",
+                    "value": 100,
+                    "unit": "YYYYMM"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "YYYYMM"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "mod",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "target_month"
+                  },
+                  {
+                    "op": "const",
+                    "value": 100,
+                    "unit": "YYYYMM"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 12,
+                "unit": "YYYYMM"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-birth-date",
+      "reason": "暦上存在する生年月日に限る",
+      "sources": [
+        "asm-month"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_day"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_day"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "child_birth_year"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.child-born",
+      "reason": "対象月の末日までに出生している児童に限る",
+      "sources": [
+        "asm-month"
+      ],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 10000
+                  },
+                  {
+                    "op": "var",
+                    "name": "child_birth_year"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "var",
+                    "name": "child_birth_month"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "child_birth_day"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "reunit",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "target_month"
+                      }
+                    ],
+                    "to": "1",
+                    "reason": "YYYYMM を日付整数比較に用いる"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 31
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-claim-date",
+      "reason": "暦上存在する日付に限る",
+      "sources": [
+        "act-7-1"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "claim_date"
+                          },
+                          {
+                            "op": "const",
+                            "value": 100,
+                            "unit": "YYYYMMDD"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "claim_date"
+                          },
+                          {
+                            "op": "const",
+                            "value": 100,
+                            "unit": "YYYYMMDD"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "claim_date"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "claim_date"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "reunit",
+                        "args": [
+                          {
+                            "op": "mod",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "claim_date"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 100,
+                                    "unit": "YYYYMMDD"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 100,
+                                "unit": "YYYYMMDD"
+                              }
+                            ]
+                          }
+                        ],
+                        "to": "1",
+                        "reason": "日付整数の年・月・日成分"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "reunit",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "claim_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 10000,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "to": "1",
+                                    "reason": "日付整数の年・月・日成分"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "reunit",
+                                        "args": [
+                                          {
+                                            "op": "div",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "name": "claim_date"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 10000,
+                                                "unit": "YYYYMMDD"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "to": "1",
+                                        "reason": "日付整数の年・月・日成分"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "reunit",
+                                        "args": [
+                                          {
+                                            "op": "div",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "name": "claim_date"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 10000,
+                                                "unit": "YYYYMMDD"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "to": "1",
+                                        "reason": "日付整数の年・月・日成分"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "claim_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "claim_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "claim_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "claim_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-eligibility-date",
+      "reason": "暦上存在する日付に限る",
+      "sources": [
+        "act-7-1"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "eligibility_start_date"
+                          },
+                          {
+                            "op": "const",
+                            "value": 100,
+                            "unit": "YYYYMMDD"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "eligibility_start_date"
+                          },
+                          {
+                            "op": "const",
+                            "value": 100,
+                            "unit": "YYYYMMDD"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "eligibility_start_date"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "eligibility_start_date"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "reunit",
+                        "args": [
+                          {
+                            "op": "mod",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "eligibility_start_date"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 100,
+                                    "unit": "YYYYMMDD"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 100,
+                                "unit": "YYYYMMDD"
+                              }
+                            ]
+                          }
+                        ],
+                        "to": "1",
+                        "reason": "日付整数の年・月・日成分"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "reunit",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "eligibility_start_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 10000,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "to": "1",
+                                    "reason": "日付整数の年・月・日成分"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "reunit",
+                                        "args": [
+                                          {
+                                            "op": "div",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "name": "eligibility_start_date"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 10000,
+                                                "unit": "YYYYMMDD"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "to": "1",
+                                        "reason": "日付整数の年・月・日成分"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "reunit",
+                                        "args": [
+                                          {
+                                            "op": "div",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "name": "eligibility_start_date"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 10000,
+                                                "unit": "YYYYMMDD"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "to": "1",
+                                        "reason": "日付整数の年・月・日成分"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "eligibility_start_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "eligibility_start_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "eligibility_start_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "eligibility_start_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.claim-after-eligibility",
+      "reason": "認定の請求は受給資格者が行う（第6条）ため、要件該当日以後に請求したものとする",
+      "sources": [
+        "act-7-1"
+      ],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility_start_date"
+          },
+          {
+            "op": "var",
+            "name": "claim_date"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.reason-consistent",
+      "reason": "第4条第1項第1号ハ・第2号ハ（他方の親の障害）を理由とする場合、他方の親は障害の状態にある",
+      "sources": [
+        "act-4-1-1"
+      ],
+      "expr": {
+        "op": "implies",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_reason"
+              },
+              {
+                "op": "const",
+                "value": "other_parent_disabled"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "other_parent_disabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.dependents-breakdown",
+      "reason": "老人扶養親族等と特定扶養親族等は扶養親族等の内数",
+      "sources": [
+        "order-2-4-1"
+      ],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "n_elderly_dependents"
+              },
+              {
+                "op": "var",
+                "name": "n_specific_dependents"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "n_dependents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.no-obligor-income-when-absent",
+      "reason": "扶養義務者等がいない場合はその所得を0とする（入力の正規化）",
+      "sources": [
+        "act-10"
+      ],
+      "expr": {
+        "op": "implies",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "has_obligor"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "obligor_income_2019"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0,
+                    "unit": "JPY/year"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "obligor_n_dependents"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.no-4-2-adjustment",
+      "reason": "第4条の2（父母双方が要件に該当する場合の調整）はMVP対象外",
+      "sources": [
+        "asm-scope"
+      ],
+      "expr": {
+        "op": "not",
+        "args": [
+          {
+            "op": "var",
+            "name": "other_parent_eligible_same_child"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.no-dbp-partial-suspension",
+      "reason": "障害基礎年金の一部支給停止はMVP対象外",
+      "sources": [
+        "asm-scope"
+      ],
+      "expr": {
+        "op": "not",
+        "args": [
+          {
+            "op": "var",
+            "name": "dbp_partially_suspended"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.no-nontaxable-without-dbp",
+      "reason": "非課税公的年金給付等は本人の障害基礎年金に限る（他の公的年金はMVP対象外）",
+      "sources": [
+        "asm-scope"
+      ],
+      "expr": {
+        "op": "implies",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_receivable"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "nontaxable_pension_misc_income_2019"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-dbp-right-date",
+      "reason": "暦上存在する日付に限る",
+      "sources": [
+        "suppl-40-13"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "dbp_right_date"
+                          },
+                          {
+                            "op": "const",
+                            "value": 100,
+                            "unit": "YYYYMMDD"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "dbp_right_date"
+                          },
+                          {
+                            "op": "const",
+                            "value": 100,
+                            "unit": "YYYYMMDD"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "dbp_right_date"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "dbp_right_date"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100,
+                        "unit": "YYYYMMDD"
+                      }
+                    ]
+                  }
+                ],
+                "to": "1",
+                "reason": "日付整数の年・月・日成分"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "reunit",
+                        "args": [
+                          {
+                            "op": "mod",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "dbp_right_date"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 100,
+                                    "unit": "YYYYMMDD"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 100,
+                                "unit": "YYYYMMDD"
+                              }
+                            ]
+                          }
+                        ],
+                        "to": "1",
+                        "reason": "日付整数の年・月・日成分"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "reunit",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "dbp_right_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 10000,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "to": "1",
+                                    "reason": "日付整数の年・月・日成分"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "reunit",
+                                        "args": [
+                                          {
+                                            "op": "div",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "name": "dbp_right_date"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 10000,
+                                                "unit": "YYYYMMDD"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "to": "1",
+                                        "reason": "日付整数の年・月・日成分"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "reunit",
+                                        "args": [
+                                          {
+                                            "op": "div",
+                                            "args": [
+                                              {
+                                                "op": "var",
+                                                "name": "dbp_right_date"
+                                              },
+                                              {
+                                                "op": "const",
+                                                "value": 10000,
+                                                "unit": "YYYYMMDD"
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "to": "1",
+                                        "reason": "日付整数の年・月・日成分"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "dbp_right_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "dbp_right_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "dbp_right_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "reunit",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "div",
+                                        "args": [
+                                          {
+                                            "op": "var",
+                                            "name": "dbp_right_date"
+                                          },
+                                          {
+                                            "op": "const",
+                                            "value": 100,
+                                            "unit": "YYYYMMDD"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100,
+                                        "unit": "YYYYMMDD"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "to": "1",
+                                "reason": "日付整数の年・月・日成分"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.dbp-right-before-claim",
+      "reason": "附則第13条の「受けているもの」を請求日時点で判定する仮定（asm-transition）",
+      "sources": [
+        "asm-transition"
+      ],
+      "expr": {
+        "op": "implies",
+        "args": [
+          {
+            "op": "var",
+            "name": "dbp_receivable"
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_right_date"
+              },
+              {
+                "op": "var",
+                "name": "claim_date"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "derived": {
+    "child_fy_reach18": {
+      "type": "Int",
+      "sources": [
+        "act-3-1",
+        "asm-month"
+      ],
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_year"
+              },
+              {
+                "op": "const",
+                "value": 18
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child_birth_month"
+                          },
+                          {
+                            "op": "const",
+                            "value": 4
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child_birth_day"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "target_fy": {
+      "type": "Int",
+      "sources": [
+        "asm-month"
+      ],
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "target_month"
+                  }
+                ],
+                "to": "1",
+                "reason": "YYYYMM から年度を算出"
+              },
+              {
+                "op": "const",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "reunit",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "target_month"
+                          }
+                        ],
+                        "to": "1",
+                        "reason": "YYYYMM から年度を算出"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100
+                      }
+                    ]
+                  },
+                  {
+                    "op": "const",
+                    "value": 4
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child_is_jido": {
+      "type": "Bool",
+      "sources": [
+        "act-3-1",
+        "asm-month"
+      ],
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "target_fy"
+              },
+              {
+                "op": "var",
+                "name": "child_fy_reach18"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "const",
+                            "value": 100
+                          },
+                          {
+                            "op": "reunit",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "target_month"
+                              }
+                            ],
+                            "to": "1",
+                            "reason": "YYYYMM を日付整数比較に用いるため単位を外す"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "const",
+                            "value": 10000
+                          },
+                          {
+                            "op": "add",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_year"
+                              },
+                              {
+                                "op": "const",
+                                "value": 20
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "const",
+                            "value": 100
+                          },
+                          {
+                            "op": "var",
+                            "name": "child_birth_month"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "name": "child_birth_day"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "child_disabled_state"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "pension_can_receive": {
+      "type": "Bool",
+      "sources": [
+        "act-13-2-2"
+      ],
+      "expr": {
+        "op": "var",
+        "name": "pension.can_receive"
+      }
+    },
+    "income_amount": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "order-old-4-1",
+        "order-old-4-2",
+        "suppl-270-5",
+        "order-6-7",
+        "suppl-318-3",
+        "asm-misc-income"
+      ],
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_total_income_2019"
+              },
+              {
+                "op": "round",
+                "mode": "half_up",
+                "step": 1,
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "support_received_2019"
+                      },
+                      {
+                        "op": "var",
+                        "name": "support_ratio"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "article_13_2_3_applies"
+                  },
+                  {
+                    "op": "var",
+                    "name": "nontaxable_pension_misc_income_2019"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0,
+                    "unit": "JPY/year"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "flat_deduction"
+          },
+          {
+            "op": "var",
+            "name": "deduction_misc_2019"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "disabled_deduction"
+              },
+              {
+                "op": "var",
+                "name": "n_disabled_deduction"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "special_disabled_deduction"
+              },
+              {
+                "op": "var",
+                "name": "n_special_disabled_deduction"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "limit_full": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "order-2-4-1"
+      ],
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "var",
+            "name": "limit_full_base"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "per_dependent"
+                  },
+                  {
+                    "op": "var",
+                    "name": "n_dependents"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "per_elderly"
+                  },
+                  {
+                    "op": "var",
+                    "name": "n_elderly_dependents"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "per_specific"
+                  },
+                  {
+                    "op": "var",
+                    "name": "n_specific_dependents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "limit_stop": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "order-2-4-2"
+      ],
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "var",
+            "name": "limit_stop_base"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "per_dependent"
+                  },
+                  {
+                    "op": "var",
+                    "name": "n_dependents"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "per_elderly"
+                  },
+                  {
+                    "op": "var",
+                    "name": "n_elderly_dependents"
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "per_specific"
+                  },
+                  {
+                    "op": "var",
+                    "name": "n_specific_dependents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "partial_stop_amount": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-2-4-3"
+      ],
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "reunit",
+            "args": [
+              {
+                "op": "round",
+                "mode": "half_up",
+                "step": 10,
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "partial_rate"
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "income_amount"
+                          },
+                          {
+                            "op": "var",
+                            "name": "limit_full"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "to": "JPY/month",
+            "reason": "施行令第2条の4第3項は年額の所得に率を乗じた額を月額の一部支給停止額とする",
+            "sources": [
+              "order-2-4-3"
+            ]
+          },
+          {
+            "op": "var",
+            "name": "partial_add"
+          }
+        ]
+      }
+    },
+    "amount_after_income": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "act-9-1",
+        "order-2-4-3"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "income_restriction"
+              },
+              {
+                "op": "const",
+                "value": "full"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "allowance_full"
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "income_restriction"
+                  },
+                  {
+                    "op": "const",
+                    "value": "partial"
+                  }
+                ]
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "allowance_full"
+                  },
+                  {
+                    "op": "var",
+                    "name": "partial_stop_amount"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "obligor_limit": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "order-2-4-8"
+      ],
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "var",
+            "name": "obligor_limit_base"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "per_dependent"
+              },
+              {
+                "op": "var",
+                "name": "obligor_n_dependents"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fully_stopped_by_income": {
+      "type": "Bool",
+      "sources": [
+        "act-9-1",
+        "act-10"
+      ],
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "income_restriction"
+              },
+              {
+                "op": "const",
+                "value": "stopped"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "obligor_restriction"
+              },
+              {
+                "op": "const",
+                "value": "stopped"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "adjustment_base": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "act-13-2-2",
+        "act-13-2-3",
+        "order-6-6"
+      ],
+      "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "income_restriction"
+                  },
+                  {
+                    "op": "const",
+                    "value": "partial"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "fully_stopped_by_income"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "amount_after_income"
+          },
+          {
+            "op": "var",
+            "name": "allowance_full"
+          }
+        ]
+      }
+    },
+    "article_13_2_3_applies": {
+      "type": "Bool",
+      "sources": [
+        "act-13-2-3"
+      ],
+      "expr": {
+        "op": "var",
+        "name": "pension_can_receive"
+      }
+    },
+    "pension_compared_monthly": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-6-6"
+      ],
+      "description": "障害基礎年金等加算額（子の加算部分の月額相当）",
+      "expr": {
+        "op": "round",
+        "mode": "half_up",
+        "step": 10,
+        "args": [
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "pension.child_addition_annual"
+                  }
+                ],
+                "to": "JPY/month",
+                "reason": "施行令第6条の6第2項第2号: 年額を十二で除して月額とする",
+                "sources": [
+                  "order-6-6"
+                ]
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "pension_rule_applies": {
+      "type": "Bool",
+      "sources": [
+        "act-13-2-3"
+      ],
+      "expr": {
+        "op": "var",
+        "name": "article_13_2_3_applies"
+      }
+    },
+    "pension_reduction": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "act-13-2-2",
+        "act-13-2-3",
+        "order-6-6"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "pension_adjustment"
+              },
+              {
+                "op": "const",
+                "value": "stopped"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "adjustment_base"
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "pension_adjustment"
+                  },
+                  {
+                    "op": "const",
+                    "value": "reduced"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "pension_compared_monthly"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "monthly_amount": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "act-5-1",
+        "act-9-1",
+        "act-10",
+        "act-13-2-2",
+        "act-13-2-3",
+        "order-6-6"
+      ],
+      "description": "対象月の手当月額（支給開始月より前かどうかは考慮しない）",
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "eligibility"
+                  },
+                  {
+                    "op": "const",
+                    "value": "ineligible"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "fully_stopped_by_income"
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "pension_adjustment"
+                  },
+                  {
+                    "op": "const",
+                    "value": "stopped"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/month"
+          },
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "var",
+                "name": "amount_after_income"
+              },
+              {
+                "op": "var",
+                "name": "pension_reduction"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "claim_month": {
+      "type": "Int",
+      "unit": "YYYYMM",
+      "sources": [
+        "act-7-1"
+      ],
+      "expr": {
+        "op": "reunit",
+        "args": [
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "var",
+                "name": "claim_date"
+              },
+              {
+                "op": "const",
+                "value": 100
+              }
+            ]
+          }
+        ],
+        "to": "YYYYMM",
+        "reason": "日付(YYYYMMDD)の属する月(YYYYMM)",
+        "sources": [
+          "act-7-1"
+        ]
+      }
+    },
+    "regular_start_month": {
+      "type": "Int",
+      "unit": "YYYYMM",
+      "sources": [
+        "act-7-1"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "mod",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "claim_month"
+                  },
+                  {
+                    "op": "const",
+                    "value": 100,
+                    "unit": "YYYYMM"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 12,
+                "unit": "YYYYMM"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "claim_month"
+              },
+              {
+                "op": "const",
+                "value": 89,
+                "unit": "YYYYMM"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "claim_month"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "YYYYMM"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "transition_2_start_month": {
+      "type": "Int",
+      "unit": "YYYYMM",
+      "sources": [
+        "suppl-40-13"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "mod",
+                "args": [
+                  {
+                    "op": "reunit",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "eligibility_start_date"
+                              },
+                              {
+                                "op": "var",
+                                "name": "dbp_right_date"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "const",
+                            "value": 100
+                          }
+                        ]
+                      }
+                    ],
+                    "to": "YYYYMM",
+                    "reason": "日付(YYYYMMDD)の属する月(YYYYMM)",
+                    "sources": [
+                      "suppl-40-13"
+                    ]
+                  },
+                  {
+                    "op": "const",
+                    "value": 100,
+                    "unit": "YYYYMM"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 12,
+                "unit": "YYYYMM"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "eligibility_start_date"
+                          },
+                          {
+                            "op": "var",
+                            "name": "dbp_right_date"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100
+                      }
+                    ]
+                  }
+                ],
+                "to": "YYYYMM",
+                "reason": "日付(YYYYMMDD)の属する月(YYYYMM)",
+                "sources": [
+                  "suppl-40-13"
+                ]
+              },
+              {
+                "op": "const",
+                "value": 89,
+                "unit": "YYYYMM"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "eligibility_start_date"
+                          },
+                          {
+                            "op": "var",
+                            "name": "dbp_right_date"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 100
+                      }
+                    ]
+                  }
+                ],
+                "to": "YYYYMM",
+                "reason": "日付(YYYYMMDD)の属する月(YYYYMM)",
+                "sources": [
+                  "suppl-40-13"
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "YYYYMM"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "start_month": {
+      "type": "Int",
+      "unit": "YYYYMM",
+      "sources": [
+        "act-7-1",
+        "suppl-40-13"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "start_rule"
+              },
+              {
+                "op": "const",
+                "value": "transition_1"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "transition_first_month"
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "start_rule"
+                  },
+                  {
+                    "op": "const",
+                    "value": "transition_2"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "transition_2_start_month"
+              },
+              {
+                "op": "var",
+                "name": "regular_start_month"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "payment_for_target_month": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "act-7-1"
+      ],
+      "description": "対象月分として支給される額（支給開始月前は0）",
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "target_month"
+              },
+              {
+                "op": "var",
+                "name": "start_month"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "monthly_amount"
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/month"
+          }
+        ]
+      }
+    }
+  },
+  "layers": {
+    "eligibility": {
+      "values": [
+        "eligible",
+        "ineligible"
+      ],
+      "description": "受給資格（第4条）"
+    },
+    "income_restriction": {
+      "values": [
+        "not_applicable",
+        "full",
+        "partial",
+        "stopped"
+      ],
+      "description": "本人所得による支給制限（第9条）"
+    },
+    "obligor_restriction": {
+      "values": [
+        "not_applicable",
+        "not_restricted",
+        "stopped"
+      ],
+      "description": "配偶者・扶養義務者の所得による支給制限（第10条）"
+    },
+    "pension_adjustment": {
+      "values": [
+        "not_applicable",
+        "none",
+        "reduced",
+        "stopped"
+      ],
+      "description": "公的年金給付との併給調整（第13条の2）"
+    },
+    "start_rule": {
+      "values": [
+        "not_applicable",
+        "regular",
+        "transition_1",
+        "transition_2"
+      ],
+      "description": "支給開始月の決定（第7条第1項・附則第13条）"
+    }
+  },
+  "rules": [
+    {
+      "id": "E.mother",
+      "layer": "eligibility",
+      "value": "eligible",
+      "sources": [
+        "act-4-1-1",
+        "act-3-1"
+      ],
+      "description": "第4条第1項第1号（母）",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_role"
+              },
+              {
+                "op": "const",
+                "value": "mother"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child_is_jido"
+          },
+          {
+            "op": "in",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_reason"
+              }
+            ],
+            "values": [
+              "divorce",
+              "other_parent_deceased",
+              "other_parent_disabled",
+              "other_parent_unknown",
+              "cabinet_order_other"
+            ]
+          },
+          {
+            "op": "var",
+            "name": "claimant_cares_for_child"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E.father",
+      "layer": "eligibility",
+      "value": "eligible",
+      "sources": [
+        "act-4-1-2",
+        "act-3-1"
+      ],
+      "description": "第4条第1項第2号（父）",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_role"
+              },
+              {
+                "op": "const",
+                "value": "father"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child_is_jido"
+          },
+          {
+            "op": "in",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_reason"
+              }
+            ],
+            "values": [
+              "divorce",
+              "other_parent_deceased",
+              "other_parent_disabled",
+              "other_parent_unknown",
+              "cabinet_order_other"
+            ]
+          },
+          {
+            "op": "var",
+            "name": "claimant_cares_for_child"
+          },
+          {
+            "op": "var",
+            "name": "claimant_shares_livelihood_with_child"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N.not-jido",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-3-1"
+      ],
+      "description": "対象月に児童に該当しない",
+      "when": {
+        "op": "not",
+        "args": [
+          {
+            "op": "var",
+            "name": "child_is_jido"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N.no-reason",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-1-1",
+        "act-4-1-2"
+      ],
+      "description": "第4条第1項各号イ〜ホに該当しない",
+      "when": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "child_reason"
+          },
+          {
+            "op": "const",
+            "value": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N.not-cared",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-1-1",
+        "act-4-1-2"
+      ],
+      "description": "監護していない",
+      "when": {
+        "op": "not",
+        "args": [
+          {
+            "op": "var",
+            "name": "claimant_cares_for_child"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N.father-no-livelihood",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-1-2"
+      ],
+      "description": "父が児童と生計を同じくしない",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_role"
+              },
+              {
+                "op": "const",
+                "value": "father"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_shares_livelihood_with_child"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "X.child-abroad",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-2"
+      ],
+      "description": "児童が国内に住所を有しない",
+      "when": {
+        "op": "not",
+        "args": [
+          {
+            "op": "var",
+            "name": "child_resides_in_japan"
+          }
+        ]
+      },
+      "overrides": [
+        "E.mother",
+        "E.father"
+      ]
+    },
+    {
+      "id": "X.foster",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-2"
+      ],
+      "description": "児童が里親に委託されている",
+      "when": {
+        "op": "var",
+        "name": "child_in_foster_care"
+      },
+      "overrides": [
+        "E.mother",
+        "E.father"
+      ]
+    },
+    {
+      "id": "X.claimant-abroad",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-3"
+      ],
+      "description": "受給資格者が国内に住所を有しない",
+      "when": {
+        "op": "not",
+        "args": [
+          {
+            "op": "var",
+            "name": "claimant_resides_in_japan"
+          }
+        ]
+      },
+      "overrides": [
+        "E.mother",
+        "E.father"
+      ]
+    },
+    {
+      "id": "X.with-father",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-2"
+      ],
+      "description": "母に対する手当: 児童が父と生計を同じくする（障害の父を除く）",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_role"
+              },
+              {
+                "op": "const",
+                "value": "mother"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child_shares_livelihood_with_other_parent"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "other_parent_disabled"
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": [
+        "E.mother"
+      ]
+    },
+    {
+      "id": "X.mother-spouse",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-2"
+      ],
+      "description": "母に対する手当: 母の配偶者に養育されている（障害の父を除く）",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_role"
+              },
+              {
+                "op": "const",
+                "value": "mother"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child_raised_by_claimant_spouse"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "claimant_spouse_is_other_parent"
+                  },
+                  {
+                    "op": "var",
+                    "name": "other_parent_disabled"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": [
+        "E.mother"
+      ]
+    },
+    {
+      "id": "X.with-mother",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-2"
+      ],
+      "description": "父に対する手当: 児童が母と生計を同じくする（障害の母を除く）",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_role"
+              },
+              {
+                "op": "const",
+                "value": "father"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child_shares_livelihood_with_other_parent"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "other_parent_disabled"
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": [
+        "E.father"
+      ]
+    },
+    {
+      "id": "X.father-spouse",
+      "layer": "eligibility",
+      "value": "ineligible",
+      "sources": [
+        "act-4-2"
+      ],
+      "description": "父に対する手当: 父の配偶者に養育されている（障害の母を除く）",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "claimant_role"
+              },
+              {
+                "op": "const",
+                "value": "father"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child_raised_by_claimant_spouse"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "claimant_spouse_is_other_parent"
+                  },
+                  {
+                    "op": "var",
+                    "name": "other_parent_disabled"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": [
+        "E.father"
+      ]
+    },
+    {
+      "id": "I9.na",
+      "layer": "income_restriction",
+      "value": "not_applicable",
+      "sources": [
+        "act-9-1"
+      ],
+      "description": "受給資格がない",
+      "when": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility"
+          },
+          {
+            "op": "const",
+            "value": "ineligible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I9.full",
+      "layer": "income_restriction",
+      "value": "full",
+      "sources": [
+        "act-9-1",
+        "order-2-4-1"
+      ],
+      "description": "所得が全部支給の限度額未満",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "income_amount"
+              },
+              {
+                "op": "var",
+                "name": "limit_full"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "I9.partial",
+      "layer": "income_restriction",
+      "value": "partial",
+      "sources": [
+        "act-9-1",
+        "order-2-4-2"
+      ],
+      "description": "一部支給停止",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "income_amount"
+              },
+              {
+                "op": "var",
+                "name": "limit_full"
+              }
+            ]
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "income_amount"
+              },
+              {
+                "op": "var",
+                "name": "limit_stop"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "I9.stopped",
+      "layer": "income_restriction",
+      "value": "stopped",
+      "sources": [
+        "act-9-1",
+        "order-2-4-2"
+      ],
+      "description": "全部支給停止",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "income_amount"
+              },
+              {
+                "op": "var",
+                "name": "limit_stop"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O.na",
+      "layer": "obligor_restriction",
+      "value": "not_applicable",
+      "sources": [
+        "act-10"
+      ],
+      "description": "受給資格がない",
+      "when": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility"
+          },
+          {
+            "op": "const",
+            "value": "ineligible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "O.none",
+      "layer": "obligor_restriction",
+      "value": "not_restricted",
+      "sources": [
+        "act-10"
+      ],
+      "description": "生計を同じくする扶養義務者等がいない",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "has_obligor"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O.below",
+      "layer": "obligor_restriction",
+      "value": "not_restricted",
+      "sources": [
+        "act-10",
+        "order-2-4-8"
+      ],
+      "description": "扶養義務者等の所得が限度額未満",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "has_obligor"
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "obligor_income_2019"
+              },
+              {
+                "op": "var",
+                "name": "obligor_limit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "O.stopped",
+      "layer": "obligor_restriction",
+      "value": "stopped",
+      "sources": [
+        "act-10",
+        "order-2-4-8"
+      ],
+      "description": "扶養義務者等の所得が限度額以上",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "has_obligor"
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "obligor_income_2019"
+              },
+              {
+                "op": "var",
+                "name": "obligor_limit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P.na",
+      "layer": "pension_adjustment",
+      "value": "not_applicable",
+      "sources": [
+        "act-13-2-2",
+        "act-13-2-3",
+        "order-6-6"
+      ],
+      "description": "受給資格がない",
+      "when": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility"
+          },
+          {
+            "op": "const",
+            "value": "ineligible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P.none",
+      "layer": "pension_adjustment",
+      "value": "none",
+      "sources": [
+        "act-13-2-2",
+        "act-13-2-3",
+        "order-6-6"
+      ],
+      "description": "調整対象の年金を受けることができない",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "pension_rule_applies"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P.reduced",
+      "layer": "pension_adjustment",
+      "value": "reduced",
+      "sources": [
+        "act-13-2-2",
+        "act-13-2-3",
+        "order-6-6"
+      ],
+      "description": "比較額が手当の額未満: 比較額に相当する部分を支給しない",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "pension_rule_applies"
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "pension_compared_monthly"
+              },
+              {
+                "op": "var",
+                "name": "adjustment_base"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P.stopped",
+      "layer": "pension_adjustment",
+      "value": "stopped",
+      "sources": [
+        "act-13-2-2",
+        "act-13-2-3",
+        "order-6-6"
+      ],
+      "description": "比較額が手当の額以上: 全部を支給しない",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "pension_rule_applies"
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "pension_compared_monthly"
+              },
+              {
+                "op": "var",
+                "name": "adjustment_base"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S.na",
+      "layer": "start_rule",
+      "value": "not_applicable",
+      "sources": [
+        "act-7-1"
+      ],
+      "description": "受給資格がない",
+      "when": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility"
+          },
+          {
+            "op": "const",
+            "value": "ineligible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S.regular",
+      "layer": "start_rule",
+      "value": "regular",
+      "sources": [
+        "act-7-1"
+      ],
+      "description": "請求日の属する月の翌月から",
+      "when": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "eligibility"
+          },
+          {
+            "op": "const",
+            "value": "eligible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S.transition-1",
+      "layer": "start_rule",
+      "value": "transition_1",
+      "sources": [
+        "suppl-40-13",
+        "asm-transition"
+      ],
+      "description": "附則第13条第1項第1号: 令和3年3月1日前から要件該当・障害基礎年金等受給",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "eligibility"
+                  },
+                  {
+                    "op": "const",
+                    "value": "eligible"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "pension_can_receive"
+              },
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "claim_date"
+                  },
+                  {
+                    "op": "var",
+                    "name": "transition_enforcement_date"
+                  }
+                ]
+              },
+              {
+                "op": "le",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "claim_date"
+                  },
+                  {
+                    "op": "var",
+                    "name": "transition_deadline"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility_start_date"
+              },
+              {
+                "op": "var",
+                "name": "transition_enforcement_date"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_right_date"
+              },
+              {
+                "op": "var",
+                "name": "transition_enforcement_date"
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": [
+        "S.regular"
+      ]
+    },
+    {
+      "id": "S.transition-2",
+      "layer": "start_rule",
+      "value": "transition_2",
+      "sources": [
+        "suppl-40-13",
+        "asm-transition"
+      ],
+      "description": "附則第13条第1項第2号: 令和3年3月1日〜6月30日に要件該当",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "eligibility"
+                  },
+                  {
+                    "op": "const",
+                    "value": "eligible"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "pension_can_receive"
+              },
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "claim_date"
+                  },
+                  {
+                    "op": "var",
+                    "name": "transition_enforcement_date"
+                  }
+                ]
+              },
+              {
+                "op": "le",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "claim_date"
+                  },
+                  {
+                    "op": "var",
+                    "name": "transition_deadline"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility_start_date"
+              },
+              {
+                "op": "var",
+                "name": "transition_enforcement_date"
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "eligibility_start_date"
+              },
+              {
+                "op": "var",
+                "name": "transition_deadline"
+              }
+            ]
+          }
+        ]
+      },
+      "overrides": [
+        "S.regular"
+      ]
+    }
+  ],
+  "outputs": [
+    "eligibility",
+    "income_restriction",
+    "obligor_restriction",
+    "pension_adjustment",
+    "income_amount",
+    "amount_after_income",
+    "pension_compared_monthly",
+    "monthly_amount",
+    "start_month",
+    "payment_for_target_month"
+  ],
+  "assumptions": [
+    {
+      "id": "A-1",
+      "text": "対象児童は1人（監護等児童1人、加算額なし）。",
+      "sources": [
+        "asm-scope"
+      ]
+    },
+    {
+      "id": "A-2",
+      "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+      "sources": [
+        "asm-month"
+      ]
+    },
+    {
+      "id": "A-3",
+      "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+      "sources": [
+        "asm-external"
+      ]
+    },
+    {
+      "id": "A-4",
+      "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+      "sources": [
+        "asm-scope"
+      ]
+    },
+    {
+      "id": "A-5",
+      "text": "附則第13条の『障害基礎年金等を受けているもの』は請求日時点で判定し、請求は施行日以後に限る。",
+      "sources": [
+        "asm-transition"
+      ]
+    },
+    {
+      "id": "A-6",
+      "text": "非課税公的年金給付等に係る雑所得の額は外部で算定した値。本人に課税の公的年金等はない。",
+      "sources": [
+        "asm-misc-income"
+      ]
+    }
+  ],
+  "unsupported_cases": [
+    {
+      "id": "U-1",
+      "text": "第4条の2（父母双方が要件該当）",
+      "excluded_by": "dc.no-4-2-adjustment"
+    },
+    {
+      "id": "U-2",
+      "text": "障害基礎年金の一部支給停止",
+      "excluded_by": "dc.no-dbp-partial-suspension"
+    },
+    {
+      "id": "U-3",
+      "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+      "excluded_by": "dc.no-nontaxable-without-dbp"
+    },
+    {
+      "id": "U-4",
+      "text": "養育者、複数児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+      "excluded_by": null
+    }
+  ]
+}

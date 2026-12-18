@@ -1,0 +1,1009 @@
+{
+  "schema_version": 1,
+  "model_id": "national-pension-disability-basic",
+  "version_id": "fy2020",
+  "kind": "statute",
+  "description": "国民年金法 障害基礎年金の年額と子の加算（令和2年度、子1人）。児童扶養手当モデルから import される。",
+  "effective_period": {
+    "from": "2020-04-01",
+    "to": "2021-03-31"
+  },
+  "judgment_input": "judgment_month",
+  "sources": {
+    "npa-33-1": {
+      "kind": "statute",
+      "law_id": "334AC0000000141",
+      "law_title": "国民年金法",
+      "revision_id": "334AC0000000141_20210101_502AC0000000008",
+      "effective_from": "2021-01-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "国民年金法第33条第1項",
+      "quote": "障害基礎年金の額は、七十八万九百円に改定率を乗じて得た額（その額に五十円未満の端数が生じたときは、これを切り捨て、五十円以上百円未満の端数が生じたときは、これを百円に切り上げるものとする。）とする。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/334AC0000000141_20210101_502AC0000000008",
+      "file": "child-support/after-2021-03/334AC0000000141_20210101_502AC0000000008.xml",
+      "sha256": "4c6f0711f18ace0f65445f8d10592e14d2347b4db499ab3ef066bf38f0af0eca",
+      "interpretation": "2級の年額。端数処理は50円未満切り捨て・50円以上100円未満は100円に切り上げ。",
+      "review_status": "source_checked"
+    },
+    "npa-33-2": {
+      "kind": "statute",
+      "law_id": "334AC0000000141",
+      "law_title": "国民年金法",
+      "revision_id": "334AC0000000141_20210101_502AC0000000008",
+      "effective_from": "2021-01-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "国民年金法第33条第2項",
+      "quote": "障害の程度が障害等級の一級に該当する者に支給する障害基礎年金の額は、前項の規定にかかわらず、同項に定める額の百分の百二十五に相当する額とする。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/334AC0000000141_20210101_502AC0000000008",
+      "file": "child-support/after-2021-03/334AC0000000141_20210101_502AC0000000008.xml",
+      "sha256": "4c6f0711f18ace0f65445f8d10592e14d2347b4db499ab3ef066bf38f0af0eca",
+      "interpretation": "1級は2級の額の125/100。",
+      "review_status": "source_checked"
+    },
+    "npa-17": {
+      "kind": "statute",
+      "law_id": "334AC0000000141",
+      "law_title": "国民年金法",
+      "revision_id": "334AC0000000141_20210101_502AC0000000008",
+      "effective_from": "2021-01-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "国民年金法第17条第1項",
+      "quote": "年金給付の額に五十銭未満の端数が生じたときは、これを切り捨て、五十銭以上一円未満の端数が生じたときは、これを一円に切り上げるものとする。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/334AC0000000141_20210101_502AC0000000008",
+      "file": "child-support/after-2021-03/334AC0000000141_20210101_502AC0000000008.xml",
+      "sha256": "4c6f0711f18ace0f65445f8d10592e14d2347b4db499ab3ef066bf38f0af0eca",
+      "interpretation": "1級の額（125/100）に生じる1円未満の端数処理。",
+      "review_status": "source_checked"
+    },
+    "npa-33-2-1": {
+      "kind": "statute",
+      "law_id": "334AC0000000141",
+      "law_title": "国民年金法",
+      "revision_id": "334AC0000000141_20210101_502AC0000000008",
+      "effective_from": "2021-01-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "国民年金法第33条の2第1項",
+      "quote": "受給権者によつて生計を維持しているその者の子（十八歳に達する日以後の最初の三月三十一日までの間にある子及び二十歳未満であつて障害等級に該当する障害の状態にある子に限る。）があるときは、前条の規定にかかわらず、同条に定める額にその子一人につきそれぞれ七万四千九百円に改定率（第二十七条の三及び第二十七条の五の規定の適用がないものとして改定した改定率とする。以下この項において同じ。）を乗じて得た額（そのうち二人までについては、それぞれ二十二万四千七百円に改定率を乗じて得た額とし、それらの額に五十円未満の端数が生じたときは、これを切り捨て、五十円以上百円未満の端数が生じたときは、これを百円に切り上げるものとする。）を加算した額とする。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/334AC0000000141_20210101_502AC0000000008",
+      "file": "child-support/after-2021-03/334AC0000000141_20210101_502AC0000000008.xml",
+      "sha256": "4c6f0711f18ace0f65445f8d10592e14d2347b4db499ab3ef066bf38f0af0eca",
+      "interpretation": "子の加算。MVPは子1人のため224,700円×改定率（子の加算用）。生計維持は外部の認定済み事実。",
+      "review_status": "interpretation_review_needed"
+    },
+    "kaitei-r2": {
+      "kind": "regulation",
+      "law_id": "417CO0000000092",
+      "law_title": "国民年金法による改定率の改定等に関する政令",
+      "revision_id": "417CO0000000092_20200401_502CO0000000101",
+      "effective_from": "2020-04-01",
+      "retrieved_at": "2026-12-18T02:11:29+00:00",
+      "location": "国民年金法による改定率の改定等に関する政令 第1条",
+      "quote": "令和二年度における国民年金法第二十七条に規定する改定率は、一・〇〇一とする。",
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/417CO0000000092_20200401_502CO0000000101",
+      "file": "child-support/after-2021-03/417CO0000000092_20200401_502CO0000000101.xml",
+      "sha256": "2ab6fbfbc49b89841b4252c823373b676e7edcaa6b94bb0e9e68f3ec3bf11e1b",
+      "interpretation": "令和2年度の改定率。",
+      "review_status": "source_checked"
+    },
+    "mhlw-2020-amounts": {
+      "kind": "official_guidance",
+      "title": "厚生労働省 第51回社会保障審議会年金事業管理部会 資料「障害年金の業務統計等について」（2020-09-10）参考資料「障害年金制度の概要」",
+      "url": "https://www.mhlw.go.jp/content/12508000/000669908.pdf",
+      "location": "PDF p.19（印刷頁18）",
+      "quote": [
+        "障害基礎年金（２級）781,700円",
+        "子の加算（第１・２子）各 224,900円",
+        "（金額は令和２年４月現在の年額）"
+      ],
+      "sha256": "9868ca653dec636823a395586a522e91a8d3418543e7d547cecef7832dae8880",
+      "retrieved_at": "2026-12-18",
+      "interpretation": "令和2年度の障害基礎年金額と子の加算額の公式値。法令から導出した額との照合に用いる（独立した検算であり、法令本文の代替ではない）。",
+      "review_status": "source_checked"
+    },
+    "mhlw-2020-press": {
+      "kind": "official_guidance",
+      "title": "厚生労働省 報道発表「令和2年度の年金額改定について」（2020-01-24）",
+      "url": "https://www.mhlw.go.jp/content/12502000/000588114.pdf",
+      "location": "p.2",
+      "quote": "新規裁定年金・既裁定年金ともに名目手取り賃金変動率（0.3％）を用います。",
+      "note": "原URLは取得時点（2026-12-18）で404。Internet Archive に保存された同URLのPDFで確認した（SHA-256は保存物のもの）。",
+      "sha256": "b8a232c43d350ba3f8f449f39788f42e72c8d5d3912f72344722c18ffb0581d9",
+      "retrieved_at": "2026-12-18",
+      "interpretation": "令和2年度は新規裁定者・既裁定者とも同じ改定率であり、国民年金法第33条の2の「第27条の3及び第27条の5の規定の適用がないものとして改定した改定率」も1.001と解した。公式資料にこの率の数値の明記はなく、推論である。上記の公式額（224,900円）との一致で検算した。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-age": {
+      "kind": "model_assumption",
+      "title": "年齢到達日は誕生日の前日とする（年齢計算ニ関スル法律・民法第143条の一般的な解釈）。対象月の判定は月の初日時点で行う。",
+      "interpretation": "年齢到達日は誕生日の前日とする（年齢計算ニ関スル法律・民法第143条の一般的な解釈）。対象月の判定は月の初日時点で行う。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-external": {
+      "kind": "model_assumption",
+      "title": "障害等級認定、受給権の有無、支給停止の有無、生計維持は外部の認定済み事実として入力する。",
+      "interpretation": "障害等級認定、受給権の有無、支給停止の有無、生計維持は外部の認定済み事実として入力する。",
+      "review_status": "interpretation_review_needed"
+    }
+  },
+  "inputs": {
+    "judgment_month": {
+      "type": "Int",
+      "unit": "YYYYMM",
+      "min": 202004,
+      "max": 202103,
+      "description": "年金額を判定する月（令和2年度に限る）",
+      "origin": "formal"
+    },
+    "receivable": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "障害基礎年金の受給権を有する"
+    },
+    "fully_suspended": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "その全額につき支給が停止されている"
+    },
+    "partially_suspended": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "一部支給停止（第36条の3等）がある（MVP対象外）"
+    },
+    "grade": {
+      "type": "Enum",
+      "values": [
+        "grade1",
+        "grade2"
+      ],
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "障害等級"
+    },
+    "child_maintained": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "受給権者によって生計を維持している子である"
+    },
+    "child_birth_year": {
+      "type": "Int",
+      "min": 1990,
+      "max": 2021
+    },
+    "child_birth_month": {
+      "type": "Int",
+      "min": 1,
+      "max": 12
+    },
+    "child_birth_day": {
+      "type": "Int",
+      "min": 1,
+      "max": 31
+    },
+    "child_disability_grade": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "子が障害等級（1級・2級）に該当する障害の状態にある"
+    }
+  },
+  "constants": {
+    "base_amount_statute": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 780900,
+      "sources": [
+        "npa-33-1"
+      ]
+    },
+    "child_addition_statute": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 224700,
+      "sources": [
+        "npa-33-2-1"
+      ]
+    },
+    "kaitei_ritsu": {
+      "type": "Rational",
+      "value": "1.001",
+      "sources": [
+        "kaitei-r2"
+      ]
+    },
+    "kaitei_ritsu_child": {
+      "type": "Rational",
+      "value": "1.001",
+      "sources": [
+        "kaitei-r2",
+        "mhlw-2020-press",
+        "mhlw-2020-amounts"
+      ],
+      "description": "子の加算用の改定率。数値の明記がなく推論（open-issues参照）。"
+    },
+    "grade1_ratio": {
+      "type": "Rational",
+      "value": "1.25",
+      "sources": [
+        "npa-33-2"
+      ]
+    }
+  },
+  "domain_constraints": [
+    {
+      "id": "dc.valid-birth-date",
+      "reason": "暦上存在する生年月日に限る",
+      "sources": [
+        "asm-age"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_day"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_day"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "child_birth_year"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.no-partial-suspension",
+      "reason": "一部支給停止（第36条の3等）はMVP対象外",
+      "sources": [
+        "asm-external"
+      ],
+      "expr": {
+        "op": "not",
+        "args": [
+          {
+            "op": "var",
+            "name": "partially_suspended"
+          }
+        ]
+      }
+    }
+  ],
+  "derived": {
+    "basic_grade2_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-1",
+        "kaitei-r2"
+      ],
+      "expr": {
+        "op": "round",
+        "mode": "half_up",
+        "step": 100,
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "base_amount_statute"
+              },
+              {
+                "op": "var",
+                "name": "kaitei_ritsu"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "basic_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2",
+        "npa-17"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "grade"
+              },
+              {
+                "op": "const",
+                "value": "grade1"
+              }
+            ]
+          },
+          {
+            "op": "round",
+            "mode": "half_up",
+            "step": 1,
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "basic_grade2_annual"
+                  },
+                  {
+                    "op": "var",
+                    "name": "grade1_ratio"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "basic_grade2_annual"
+          }
+        ]
+      }
+    },
+    "child_fy_reach18": {
+      "type": "Int",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_birth_year"
+              },
+              {
+                "op": "const",
+                "value": 18
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child_birth_month"
+                          },
+                          {
+                            "op": "const",
+                            "value": 4
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child_birth_day"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "judgment_fy": {
+      "type": "Int",
+      "sources": [
+        "asm-age"
+      ],
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "div",
+            "args": [
+              {
+                "op": "reunit",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "judgment_month"
+                  }
+                ],
+                "to": "1",
+                "reason": "YYYYMM から年度を算出"
+              },
+              {
+                "op": "const",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "op": "reunit",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "judgment_month"
+                          }
+                        ],
+                        "to": "1",
+                        "reason": "YYYYMM から年度を算出"
+                      },
+                      {
+                        "op": "const",
+                        "value": 100
+                      }
+                    ]
+                  },
+                  {
+                    "op": "const",
+                    "value": 4
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child_within_18_fy": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "judgment_fy"
+          },
+          {
+            "op": "var",
+            "name": "child_fy_reach18"
+          }
+        ]
+      }
+    },
+    "child_under_20": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "reunit",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "judgment_month"
+                      }
+                    ],
+                    "to": "1",
+                    "reason": "YYYYMM を日付整数比較に用いるため単位を外す"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 10000
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child_birth_year"
+                      },
+                      {
+                        "op": "const",
+                        "value": 20
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "var",
+                    "name": "child_birth_month"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "child_birth_day"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "addition_for_child": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "var",
+            "name": "receivable"
+          },
+          {
+            "op": "var",
+            "name": "child_maintained"
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_within_18_fy"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "child_under_20"
+                  },
+                  {
+                    "op": "var",
+                    "name": "child_disability_grade"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child_addition_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2-1",
+        "kaitei-r2"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "var",
+            "name": "addition_for_child"
+          },
+          {
+            "op": "round",
+            "mode": "half_up",
+            "step": 100,
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "child_addition_statute"
+                  },
+                  {
+                    "op": "var",
+                    "name": "kaitei_ritsu_child"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/year"
+          }
+        ]
+      }
+    },
+    "total_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2-1"
+      ],
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "var",
+            "name": "basic_annual"
+          },
+          {
+            "op": "var",
+            "name": "child_addition_annual"
+          }
+        ]
+      }
+    },
+    "can_receive": {
+      "type": "Bool",
+      "sources": [
+        "asm-external"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "var",
+            "name": "receivable"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "var",
+                "name": "fully_suspended"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "outputs": [
+    "basic_annual",
+    "child_addition_annual",
+    "total_annual",
+    "can_receive",
+    "addition_for_child"
+  ],
+  "assumptions": [
+    {
+      "id": "A-pension-1",
+      "text": "子は1人。子の加算は第1子の額（224,700円×改定率）のみ。",
+      "sources": [
+        "npa-33-2-1"
+      ]
+    },
+    {
+      "id": "A-pension-2",
+      "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+      "sources": [
+        "mhlw-2020-press"
+      ]
+    }
+  ],
+  "unsupported_cases": [
+    {
+      "id": "U-pension-1",
+      "text": "第3子以降の加算、複数の子",
+      "excluded_by": null
+    },
+    {
+      "id": "U-pension-2",
+      "text": "一部支給停止（20歳前障害の所得制限等）",
+      "excluded_by": "dc.no-partial-suspension"
+    }
+  ]
+}

@@ -1,0 +1,919 @@
+{
+  "results": [
+    {
+      "schema_version": 1,
+      "check_id": "struct.domain-nonempty",
+      "check_type": "domain_nonempty",
+      "kind": "structural",
+      "hypothesis": "ドメイン制約を満たす入力が存在する",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "solver_result": "sat",
+      "elapsed_ms": 1.46,
+      "smt2_path": null,
+      "case": {
+        "instances": {
+          "model": {
+            "inputs": {
+              "resident": false,
+              "income": 0,
+              "other_benefit": 0
+            },
+            "outputs": {
+              "eligibility": "ineligible",
+              "income_status": "not_applicable",
+              "after_income": 0,
+              "payment": 0
+            },
+            "domain_ok": true,
+            "domain_violations": [],
+            "diagnostics": [],
+            "trace": [
+              {
+                "name": "reduction",
+                "kind": "derived",
+                "value": -20000,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "eligibility",
+                "kind": "layer",
+                "value": "ineligible",
+                "applicable_rules": [
+                  "R.inelig"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "R.inelig",
+                    "value": "ineligible",
+                    "description": "",
+                    "sources": []
+                  }
+                ]
+              },
+              {
+                "name": "income_status",
+                "kind": "layer",
+                "value": "not_applicable",
+                "applicable_rules": [
+                  "R.na"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "R.na",
+                    "value": "not_applicable",
+                    "description": "",
+                    "sources": []
+                  }
+                ]
+              },
+              {
+                "name": "after_income",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "payment",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "shared_inputs": []
+      },
+      "replay": {
+        "status": "REPRODUCED",
+        "mismatches": []
+      },
+      "status": "WITNESS",
+      "note": "One example satisfying the stated conditions under the model's assumptions (not necessarily minimal).",
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "WITNESS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "struct.coverage",
+      "check_type": "coverage",
+      "kind": "structural",
+      "hypothesis": "各レイヤーで有効な規則が必ず存在する",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "status": "PROPERTY_HOLDS",
+      "solver_result": "per-layer",
+      "elapsed_ms": 1.76,
+      "layers": [
+        {
+          "layer": "eligibility",
+          "solver_result": "unsat",
+          "smt2_path": null,
+          "status": "PROPERTY_HOLDS"
+        },
+        {
+          "layer": "income_status",
+          "solver_result": "unsat",
+          "smt2_path": null,
+          "status": "PROPERTY_HOLDS"
+        }
+      ],
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "struct.exclusive",
+      "check_type": "exclusive",
+      "kind": "structural",
+      "hypothesis": "各レイヤーで両立不可な値が同時に成立しない",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "status": "PROPERTY_HOLDS",
+      "solver_result": "per-layer",
+      "elapsed_ms": 1.55,
+      "layers": [
+        {
+          "layer": "eligibility",
+          "solver_result": "unsat",
+          "smt2_path": null,
+          "status": "PROPERTY_HOLDS"
+        },
+        {
+          "layer": "income_status",
+          "solver_result": "unsat",
+          "smt2_path": null,
+          "status": "PROPERTY_HOLDS"
+        }
+      ],
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "struct.reachability",
+      "check_type": "reachability",
+      "kind": "structural",
+      "hypothesis": "すべての規則が有効になる入力が存在する",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": false
+      },
+      "status": "PROPERTY_HOLDS",
+      "solver_result": "per-rule",
+      "elapsed_ms": 2.35,
+      "rules": [
+        {
+          "rule": "R.elig",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "resident": true,
+            "income": 0,
+            "other_benefit": 0
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "R.inelig",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "resident": false,
+            "income": 0,
+            "other_benefit": 0
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "R.na",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "resident": false,
+            "income": 0,
+            "other_benefit": 0
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "R.full",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "resident": true,
+            "income": 0,
+            "other_benefit": 0
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "R.partial",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "resident": true,
+            "income": 1000000,
+            "other_benefit": 0
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        },
+        {
+          "rule": "R.stopped",
+          "solver_result": "sat",
+          "smt2_path": null,
+          "status": "WITNESS",
+          "witness_inputs": {
+            "resident": true,
+            "income": 3000000,
+            "other_benefit": 0
+          },
+          "replay": {
+            "status": "REPRODUCED",
+            "mismatches": []
+          }
+        }
+      ],
+      "unreachable_rules": [],
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "payment.nonnegative",
+      "check_type": "universal",
+      "kind": "structural",
+      "hypothesis": "支給額は負にならない",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 1.11,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "payment.bounded-by-base",
+      "check_type": "universal",
+      "kind": "policy",
+      "hypothesis": "支給額は基本額を超えない",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": false,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 1.2,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "payment.cliff",
+      "check_type": "existential",
+      "kind": "exploratory",
+      "hypothesis": "一部支給で支給額が1000円未満の正の額になる事例があるか",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "sat",
+      "elapsed_ms": 0.96,
+      "smt2_path": null,
+      "case": {
+        "instances": {
+          "model": {
+            "inputs": {
+              "resident": true,
+              "income": 2950250,
+              "other_benefit": 0
+            },
+            "outputs": {
+              "eligibility": "eligible",
+              "income_status": "partial",
+              "after_income": 990,
+              "payment": 990
+            },
+            "domain_ok": true,
+            "domain_violations": [],
+            "diagnostics": [],
+            "trace": [
+              {
+                "name": "reduction",
+                "kind": "derived",
+                "value": 39010,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "eligibility",
+                "kind": "layer",
+                "value": "eligible",
+                "applicable_rules": [
+                  "R.elig"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "R.elig",
+                    "value": "eligible",
+                    "description": "",
+                    "sources": []
+                  }
+                ]
+              },
+              {
+                "name": "income_status",
+                "kind": "layer",
+                "value": "partial",
+                "applicable_rules": [
+                  "R.partial"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "R.partial",
+                    "value": "partial",
+                    "description": "",
+                    "sources": []
+                  }
+                ]
+              },
+              {
+                "name": "after_income",
+                "kind": "derived",
+                "value": 990,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": []
+              },
+              {
+                "name": "payment",
+                "kind": "derived",
+                "value": 990,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "shared_inputs": []
+      },
+      "replay": {
+        "status": "REPRODUCED",
+        "mismatches": []
+      },
+      "status": "WITNESS",
+      "note": "One example satisfying the stated conditions under the model's assumptions (not necessarily minimal).",
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "WITNESS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "vacuous.demo",
+      "check_type": "universal",
+      "kind": "exploratory",
+      "hypothesis": "空の前提は VACUOUS になる",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": []
+      },
+      "unsupported_cases": {
+        "model": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "demo-v1: model kind is 'synthetic' (not a historical statute model)",
+        "demo-v1: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "range:income",
+          "range:income",
+          "range:other_benefit",
+          "range:other_benefit",
+          "dc.demo"
+        ],
+        "assumption": true,
+        "nonempty": false
+      },
+      "status": "VACUOUS",
+      "solver_result": "unsat",
+      "elapsed_ms": 0.42,
+      "note": "The domain together with the check assumptions is empty.",
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "VACUOUS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "monotonic.income",
+      "check_type": "monotonic",
+      "kind": "policy",
+      "hypothesis": "他の事実を固定して所得が増えると支給額は増えない",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "demo-v1",
+        "demo-v1"
+      ],
+      "models": [
+        {
+          "alias": "a",
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        },
+        {
+          "alias": "b",
+          "model_id": "synthetic-benefit-adjustment",
+          "version_id": "demo-v1",
+          "kind": "synthetic",
+          "path": "models/synthetic/benefit-adjustment.json",
+          "sha256": "602544850761f22999c97cfd3151fcf3760234ccacc1ee42fa0f32baf606846a",
+          "effective_period": {
+            "from": "2000-01-01",
+            "to": null
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "a": [],
+        "b": []
+      },
+      "unsupported_cases": {
+        "a": [],
+        "b": []
+      },
+      "review_required": true,
+      "review_reasons": [
+        "a: model kind is 'synthetic' (not a historical statute model)",
+        "a: sources not expert reviewed (['draft'])",
+        "b: model kind is 'synthetic' (not a historical statute model)",
+        "b: sources not expert reviewed (['draft'])"
+      ],
+      "domain": {
+        "constraints": [
+          "a:range:income",
+          "a:range:income",
+          "a:range:other_benefit",
+          "a:range:other_benefit",
+          "a:dc.demo",
+          "b:range:income",
+          "b:range:income",
+          "b:range:other_benefit",
+          "b:range:other_benefit",
+          "b:dc.demo"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 3.42,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "vary": [
+        "income"
+      ],
+      "fixed_inputs": [
+        "other_benefit",
+        "resident"
+      ],
+      "suite": {
+        "suite_id": "synthetic-benefit-adjustment",
+        "path": "checks/synthetic/benefit-adjustment.json",
+        "sha256": "eaed15792a57566e2dc6d4706b756dd54049ef61c09c036ef3e91a05c3afcc39"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    }
+  ]
+}

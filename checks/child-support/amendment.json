@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "suite_id": "child-support-amendment",
+  "description": "2021年3月改正の前後比較。controlled（同一の仮想事実を両規則で評価、実際の判定ではない）を既定とする。",
+  "comparison_mode": "controlled",
+  "models": {
+    "mid": "../../models/child-support/counterfactual-adjustment-only.json"
+  },
+  "checks": [
+    {
+      "id": "amendment.domain",
+      "kind": "structural",
+      "check_type": "diff_domain",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "共有入力について、両モデルの入力領域が一致する（一方だけが対象外とする入力がない）",
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "amendment.new-eligible",
+      "kind": "exploratory",
+      "check_type": "diff_existential",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "改正前は手当月額0、改正後は正となる事例が存在するか（公式案内の改正効果の再現）",
+      "sources": [
+        "こども家庭庁 Q&A Q1"
+      ],
+      "property": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "old.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "gt",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    },
+    {
+      "id": "amendment.official-difference",
+      "kind": "statutory",
+      "check_type": "diff_universal",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "所得制限に該当しない障害基礎年金（子の加算あり）受給者は、改正前は全部停止、改正後は手当額と子の加算部分の月額の差額を受ける（Q&A Q1の記述）",
+      "sources": [
+        "こども家庭庁 Q&A Q1"
+      ],
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.income_restriction"
+              },
+              {
+                "op": "const",
+                "value": "full"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.obligor_restriction"
+              },
+              {
+                "op": "const",
+                "value": "not_restricted"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_receivable"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_fully_suspended"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child_maintained_by_claimant"
+          }
+        ]
+      },
+      "property": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "old.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.monthly_amount"
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 43160,
+                    "unit": "JPY/month"
+                  },
+                  {
+                    "op": "var",
+                    "name": "new.pension_compared_monthly"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "amendment.decreased",
+      "kind": "exploratory",
+      "check_type": "diff_existential",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "改正後に手当月額が減少する事例が存在するか",
+      "comparison_modes": [
+        "controlled"
+      ],
+      "property": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "var",
+            "name": "new.monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "old.monthly_amount"
+          }
+        ]
+      },
+      "expect": "NO_WITNESS"
+    },
+    {
+      "id": "amendment.unaffected",
+      "kind": "policy",
+      "check_type": "diff_universal",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "障害基礎年金を受けることができない者（改正対象外の対照群）では、手当月額・支給開始月・対象月の支給額が変わらない",
+      "comparison_modes": [
+        "controlled"
+      ],
+      "assume": {
+        "op": "not",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_receivable"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_fully_suspended"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "old.monthly_amount"
+                  },
+                  {
+                    "op": "var",
+                    "name": "new.monthly_amount"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "old.start_month"
+                  },
+                  {
+                    "op": "var",
+                    "name": "new.start_month"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "old.payment_for_target_month"
+                  },
+                  {
+                    "op": "var",
+                    "name": "new.payment_for_target_month"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "old.income_amount"
+                  },
+                  {
+                    "op": "var",
+                    "name": "new.income_amount"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "amendment.income-only-for-dbp",
+      "kind": "statutory",
+      "check_type": "diff_universal",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "所得の範囲の見直しは障害基礎年金等を受けている受給資格者にのみ及ぶ（Q&A Q3）",
+      "sources": [
+        "こども家庭庁 Q&A Q3"
+      ],
+      "assume": {
+        "op": "not",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_receivable"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_fully_suspended"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "old.income_amount"
+          },
+          {
+            "op": "var",
+            "name": "new.income_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "amendment.income-includes-nontaxable",
+      "kind": "statutory",
+      "check_type": "diff_universal",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "障害基礎年金等を受けている受給資格者は、改正後は非課税公的年金給付等を含めて所得を算出する（Q&A Q2）",
+      "sources": [
+        "こども家庭庁 Q&A Q2"
+      ],
+      "rationale": "ミューテーション解析で、非課税年金を所得に算入しない誤り（施行令第6条の7の漏れ）を検出するチェックがないことが分かったため追加した。",
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.eligibility"
+              },
+              {
+                "op": "const",
+                "value": "eligible"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "var",
+                "name": "dbp_receivable"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "dbp_fully_suspended"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "new.income_amount"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "old.income_amount"
+              },
+              {
+                "op": "var",
+                "name": "nontaxable_pension_misc_income_2019"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "amendment.offset",
+      "kind": "exploratory",
+      "check_type": "diff_existential",
+      "models": [
+        "mid",
+        "new"
+      ],
+      "hypothesis": "所得算定の変更（非課税年金の算入）が併給調整緩和の効果を弱める事例が存在するか（反実仮想モデル mid は併給調整のみ改正後）",
+      "property": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "var",
+            "name": "new.monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "mid.monthly_amount"
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    },
+    {
+      "id": "amendment.offset-full",
+      "kind": "exploratory",
+      "check_type": "diff_existential",
+      "models": [
+        "old",
+        "mid",
+        "new"
+      ],
+      "hypothesis": "併給調整の緩和だけなら支給されたが、所得算定の変更により改正後も0のままとなる事例（効果の完全な相殺）が存在するか",
+      "property": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "old.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "gt",
+            "args": [
+              {
+                "op": "var",
+                "name": "mid.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    },
+    {
+      "id": "amendment.offset-full-bounded",
+      "kind": "exploratory",
+      "check_type": "diff_existential",
+      "models": [
+        "old",
+        "mid",
+        "new"
+      ],
+      "hypothesis": "非課税年金に係る雑所得の額を50万円以下に限っても、効果の完全な相殺は起きるか",
+      "rationale": "amendment.offset-full の事例は雑所得額が約143万円で、障害基礎年金のみでは大きすぎる可能性がある。モデルは雑所得額を外部入力とし年金額との整合を制約していない（open-issues OI-7）。50万円は分析上の上限であり法令上の値ではない。",
+      "assume": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "nontaxable_pension_misc_income_2019"
+          },
+          {
+            "op": "const",
+            "value": 500000,
+            "unit": "JPY/year"
+          }
+        ]
+      },
+      "property": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "old.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "gt",
+            "args": [
+              {
+                "op": "var",
+                "name": "mid.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "new.monthly_amount"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    },
+    {
+      "id": "amendment.offset-never-below-old",
+      "kind": "policy",
+      "check_type": "diff_universal",
+      "models": [
+        "old",
+        "new"
+      ],
+      "hypothesis": "所得算定の変更を含めても、改正後の手当月額は改正前を下回らない",
+      "comparison_modes": [
+        "controlled"
+      ],
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "new.monthly_amount"
+          },
+          {
+            "op": "var",
+            "name": "old.monthly_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    }
+  ]
+}

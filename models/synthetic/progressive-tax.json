@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "model_id": "synthetic-progressive-tax",
+  "version_id": "v1",
+  "kind": "synthetic",
+  "description": "架空の累進課税（3区分）と扶養控除。法令の実装ではない。エンジンが別分野のモデルを同じように扱えることの確認用。",
+  "effective_period": {
+    "from": "2030-01-01",
+    "to": "2030-12-31"
+  },
+  "judgment_input": "tax_date",
+  "sources": {
+    "demo": {
+      "kind": "model_assumption",
+      "title": "合成モデル",
+      "review_status": "draft"
+    }
+  },
+  "inputs": {
+    "tax_date": {
+      "type": "Int",
+      "unit": "YYYYMMDD",
+      "min": 20300101,
+      "max": 20301231
+    },
+    "gross": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "min": 0,
+      "max": 1000000000
+    },
+    "dependents": {
+      "type": "Int",
+      "min": 0,
+      "max": 10
+    },
+    "status": {
+      "type": "Enum",
+      "values": [
+        "resident",
+        "non_resident"
+      ]
+    }
+  },
+  "constants": {
+    "per_dependent": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 380000
+    },
+    "b1": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 1950000
+    },
+    "b2": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 6950000
+    },
+    "r1": {
+      "type": "Rational",
+      "value": "0.05"
+    },
+    "r2": {
+      "type": "Rational",
+      "value": "0.2"
+    },
+    "r3": {
+      "type": "Rational",
+      "value": "0.33"
+    },
+    "flat_nr": {
+      "type": "Rational",
+      "value": "0.2042"
+    }
+  },
+  "domain_constraints": [],
+  "derived": {
+    "taxable": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "expr": {
+        "op": "max",
+        "args": [
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/year"
+          },
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "var",
+                "name": "gross"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "per_dependent"
+                  },
+                  {
+                    "op": "var",
+                    "name": "dependents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tax": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "bracket"
+              },
+              {
+                "op": "const",
+                "value": "nr"
+              }
+            ]
+          },
+          {
+            "op": "round",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "flat_nr"
+                  },
+                  {
+                    "op": "var",
+                    "name": "gross"
+                  }
+                ]
+              }
+            ],
+            "mode": "floor",
+            "step": 100
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "bracket"
+                  },
+                  {
+                    "op": "const",
+                    "value": "low"
+                  }
+                ]
+              },
+              {
+                "op": "round",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "r1"
+                      },
+                      {
+                        "op": "var",
+                        "name": "taxable"
+                      }
+                    ]
+                  }
+                ],
+                "mode": "floor",
+                "step": 100
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "bracket"
+                      },
+                      {
+                        "op": "const",
+                        "value": "mid"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "round",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "r1"
+                              },
+                              {
+                                "op": "var",
+                                "name": "b1"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "r2"
+                              },
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "taxable"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "name": "b1"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "mode": "floor",
+                    "step": 100
+                  },
+                  {
+                    "op": "round",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "r1"
+                              },
+                              {
+                                "op": "var",
+                                "name": "b1"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "r2"
+                              },
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "b2"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "name": "b1"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "r3"
+                              },
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "taxable"
+                                  },
+                                  {
+                                    "op": "var",
+                                    "name": "b2"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "mode": "floor",
+                    "step": 100
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "net": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "var",
+            "name": "gross"
+          },
+          {
+            "op": "var",
+            "name": "tax"
+          }
+        ]
+      }
+    }
+  },
+  "layers": {
+    "bracket": {
+      "values": [
+        "low",
+        "mid",
+        "high",
+        "nr"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "B.low",
+      "layer": "bracket",
+      "value": "low",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "status"
+              },
+              {
+                "op": "const",
+                "value": "resident"
+              }
+            ]
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "taxable"
+              },
+              {
+                "op": "var",
+                "name": "b1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B.mid",
+      "layer": "bracket",
+      "value": "mid",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "status"
+              },
+              {
+                "op": "const",
+                "value": "resident"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "taxable"
+              },
+              {
+                "op": "var",
+                "name": "b1"
+              }
+            ]
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "taxable"
+              },
+              {
+                "op": "var",
+                "name": "b2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B.high",
+      "layer": "bracket",
+      "value": "high",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "status"
+              },
+              {
+                "op": "const",
+                "value": "resident"
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "taxable"
+              },
+              {
+                "op": "var",
+                "name": "b2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B.nr",
+      "layer": "bracket",
+      "value": "nr",
+      "when": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "status"
+          },
+          {
+            "op": "const",
+            "value": "non_resident"
+          }
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    "bracket",
+    "taxable",
+    "tax",
+    "net"
+  ]
+}

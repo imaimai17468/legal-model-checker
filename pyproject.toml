@@ -1,0 +1,48 @@
+[project]
+name = "lmc"
+version = "0.1.0"
+description = "Legal Model Checker: SMT-based semantic verification of formalized Japanese statutes"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "z3-solver==4.13.4.0",
+    "pydantic>=2.9,<3",
+]
+
+[project.scripts]
+lmc = "lmc.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "hypothesis>=6.120",
+    "jsonschema>=4.23",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.15,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: mutation analysis (about 1-2 minutes)"]
+
+[tool.ruff.lint.per-file-ignores]
+# Model/check generators hold long Japanese statutory quotes and compact data literals.
+"tools/*.py" = ["E501", "E701", "E231", "E702"]
+"tests/regression/*.py" = ["E501"]

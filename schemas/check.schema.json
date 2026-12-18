@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/legal-model-checker/schemas/check.schema.json",
+  "title": "Legal Model Checker check suite (schema_version 1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "suite_id": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "comparison_mode": {
+      "enum": [
+        "historical",
+        "controlled"
+      ]
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "unshared_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bridge": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/expr"
+      }
+    },
+    "controlled_constants_from": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "check_type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "structural",
+              "statutory",
+              "policy",
+              "exploratory"
+            ]
+          },
+          "check_type": {
+            "enum": [
+              "domain_nonempty",
+              "universal",
+              "existential",
+              "coverage",
+              "exclusive",
+              "reachability",
+              "monotonic",
+              "version_unique",
+              "contract",
+              "diff_universal",
+              "diff_existential",
+              "diff_domain"
+            ]
+          },
+          "hypothesis": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assume": {
+            "$ref": "#/$defs/expr"
+          },
+          "property": {
+            "$ref": "#/$defs/expr"
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "vary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "comparison_modes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "historical",
+                "controlled"
+              ]
+            }
+          },
+          "version_set": {
+            "type": "string"
+          },
+          "range": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          },
+          "expect": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/status"
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/status"
+                }
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "expr": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "const",
+            "var",
+            "and",
+            "or",
+            "not",
+            "implies",
+            "eq",
+            "neq",
+            "lt",
+            "le",
+            "gt",
+            "ge",
+            "add",
+            "sub",
+            "mul",
+            "div",
+            "mod",
+            "min",
+            "max",
+            "neg",
+            "ite",
+            "round",
+            "reunit",
+            "in"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expr"
+          }
+        },
+        "value": {},
+        "type": {
+          "enum": [
+            "Bool",
+            "Int",
+            "Rational"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "floor",
+            "ceil",
+            "half_up"
+          ]
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "to": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "reunit"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "to",
+              "reason",
+              "args"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "round"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mode",
+              "args"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "var"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "const"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "PROPERTY_HOLDS",
+        "COUNTEREXAMPLE",
+        "WITNESS",
+        "NO_WITNESS",
+        "VACUOUS",
+        "INCONCLUSIVE",
+        "UNSUPPORTED",
+        "BLOCKED",
+        "ENGINE_MISMATCH"
+      ]
+    }
+  }
+}

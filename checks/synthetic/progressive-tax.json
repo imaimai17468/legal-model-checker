@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "suite_id": "synthetic-progressive-tax",
+  "description": "合成の累進課税モデルの性質",
+  "checks": [
+    {
+      "id": "struct.coverage",
+      "kind": "structural",
+      "check_type": "coverage",
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "struct.exclusive",
+      "kind": "structural",
+      "check_type": "exclusive",
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "struct.reachability",
+      "kind": "structural",
+      "check_type": "reachability",
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "tax.nonnegative",
+      "kind": "structural",
+      "check_type": "universal",
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "tax"
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/year"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "tax.net-monotonic",
+      "kind": "policy",
+      "check_type": "monotonic",
+      "hypothesis": "居住者の総収入が増えると手取りは減らない",
+      "vary": [
+        "gross"
+      ],
+      "assume": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.status"
+              },
+              {
+                "op": "const",
+                "value": "resident"
+              }
+            ]
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.gross"
+              },
+              {
+                "op": "var",
+                "name": "b.gross"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.net"
+          },
+          {
+            "op": "var",
+            "name": "b.net"
+          }
+        ]
+      },
+      "expect": "COUNTEREXAMPLE",
+      "rationale": "税額を100円単位で切り捨てるため、総収入が1円増えたとき税額が100円増えて手取りが減る事例がある（丸めによる逆転）。合成モデルの性質として記録する。"
+    },
+    {
+      "id": "tax.nr-vs-resident",
+      "kind": "exploratory",
+      "check_type": "existential",
+      "hypothesis": "税額が総収入の20%を超える事例はあるか",
+      "property": {
+        "op": "gt",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "const",
+                "value": 5
+              },
+              {
+                "op": "var",
+                "name": "tax"
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "gross"
+          }
+        ]
+      },
+      "expect": "WITNESS"
+    }
+  ]
+}

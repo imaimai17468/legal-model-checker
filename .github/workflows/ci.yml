@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.9.15"
+      - name: Install
+        run: uv sync --locked --python 3.12
+      - name: Lint
+        run: uv run ruff check src tests tools
+      - name: Type check
+        run: uv run mypy src
+      - name: Sources and models (offline)
+        run: |
+          uv run lmc sources
+          uv run lmc validate --check-quotes models/pension/dbp-fy2020.json models/child-support/*-2021-03.json models/child-support/counterfactual-adjustment-only.json
+          uv run python tools/build_child_support_models.py --check
+      - name: Tests (including mutation analysis)
+        run: uv run pytest -q
+      - name: Check suites with expectations
+        run: |
+          uv run lmc check models/child-support/after-2021-03.json --suite checks/child-support/structural.json --suite checks/child-support/temporal.json --ci
+          uv run lmc check models/child-support/before-2021-03.json --suite checks/child-support/structural.json --ci
+          uv run lmc diff models/child-support/before-2021-03.json models/child-support/after-2021-03.json --suite checks/child-support/amendment.json --mode controlled --ci
+      - name: Replay golden results
+        run: uv run lmc replay --strict reports/golden/*.json
