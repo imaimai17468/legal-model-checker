@@ -22,7 +22,7 @@
 |---|---|---|
 | `child-support-after-structural.json` | 18 | 網羅性・排他性・到達可能性・契約・金額の健全性・単調性（4種）がすべて成立 |
 | `child-support-before-structural.json` | 18 | `struct.reachability` が COUNTEREXAMPLE。改正前は `P.reduced`（施行令第6条の4の一部制限）が到達不能 |
-| `child-support-after-temporal.json` | 7 | 版の一意性。経過措置の請求期限の内と外、期限当日の事例、第2号の開始月、開始月が本則より遅くならないこと、施行日より前に始まらないこと |
+| `child-support-after-temporal.json` | 7 | 適用するモデルの一意性。経過措置の請求期限の内と外、期限当日の事例、第2号の開始月、開始月が本則より遅くならないこと、施行日より前に始まらないこと |
 | `child-support-amendment-controlled.json` | 11 | 改正効果の再現、減少なし、対照群の不変、所得範囲の限定、相殺の事例 |
 | `child-support-amendment-historical.json` | 11 | controlled 専用の3件は UNSUPPORTED |
 | `synthetic-*.json` | 15 | 別分野の合成モデルでも同じエンジンが動く。丸めによる単調性の逆転を検出 |
@@ -31,7 +31,7 @@
 
 | 発見 | 切り分け | 対応 |
 |---|---|---|
-| 改正前モデルで `P.reduced` が到達不能 | 法令の性質。MVP の領域では年金月額相当（最小 65,140円）が常に手当額 43,160円 を上回る。公式Q&Aの「これまでは…支給されませんでした」と整合 | 版ごとの期待値として記録 |
+| 改正前モデルで `P.reduced` が到達不能 | 法令の性質。MVP の領域では年金月額相当（最小 65,140円）が常に手当額 43,160円 を上回る。公式Q&Aの「これまでは…支給されませんでした」と整合 | 改正前・改正後のモデルごとの期待値として記録 |
 | 対象月 `202100` を含む反例 | モデルの誤り（有効な年月の制約がなかった） | `dc.valid-target-month` を追加 |
 | `temporal.transition-2-start` の反例 | 仮説の前提不足。附則第2号は「いずれか遅い日」の翌月なので、受給権の取得が遅ければ開始も遅れる | Q&Aの前提（年金を既に受けている）を仮説に明示 |
 | `amendment.offset-full` の事例の雑所得が約143万円 | 外部入力の整合が制約されていない | 上限50万円でも相殺の事例があることを確認（OI-7） |
@@ -61,16 +61,16 @@
 
 | 条件 | 状態 | 根拠 |
 |---|---|---|
-| 対象法令を指定時点の一次資料から取得し、版と条文を確定した | 済 | `sources/manifest.json`、`docs/legal-scope.md`。同日施行の版の選択は記録済み |
+| 対象法令を指定時点の一次資料から取得し、対象時点と条文を確定した | 済 | `sources/manifest.json`、`docs/legal-scope.md`。同日施行の改正の選択は記録済み |
 | 未対応条件・外部依存・仮定・入力領域を明記した | 済 | 各モデルの `assumptions` / `unsupported_cases` / `domain_constraints`（理由付き）、`docs/open-issues.md` |
 | 受給資格・支給停止・併給調整・最終支給額を計算できる | 済（MVP の範囲） | `layers`（eligibility / income_restriction / obligor_restriction / pension_adjustment / start_rule）、`monthly_amount`、`payment_for_target_month` |
 | 国民年金法モデルと児童扶養手当法モデルを明示的なデータ契約で合成する | 済 | `imports`（公開出力だけを参照）、`struct.contract` |
-| 規則の意味・根拠・版・解釈を追跡できる | 済 | 全規則・定数・派生値に根拠ID。引用は自動照合。トレースに根拠を出力 |
+| 規則の意味・根拠・法令の時点・解釈を追跡できる | 済 | 全規則・定数・派生値に根拠ID。引用は自動照合。トレースに根拠を出力 |
 | 独立した仮説で SAT / UNSAT / UNKNOWN を検証できる | 済 | `checks/` は別ファイル。UNKNOWN は `INCONCLUSIVE` として扱い、テストで確認 |
 | 非空・網羅性・排他性・到達可能性を独立に検証できる | 済 | `struct.*` |
 | 公式案内の2021年改正の効果を再現できる | 済 | `amendment.new-eligible`、`amendment.official-difference`、回帰テスト |
 | 改正前後・対照群の比較、所得算定変更との相互作用を探索できる | 済 | `amendment.unaffected`、`amendment.offset*`（反実仮想モデル） |
-| 版選択の境界と、経過措置の時間的な検証が動く | 済 | `temporal.unique-version`、`temporal.transition-*` |
+| 適用するモデルの選択の境界と、経過措置の時間的な検証が動く | 済 | `temporal.unique-version`、`temporal.transition-*` |
 | SAT の反例・事例をすべて具体評価器で再計算できる | 済 | 全結果に `replay: REPRODUCED`、`lmc replay --strict` |
 | 合成モデルと規則の改変で、検証が失敗を検出する | 済 | `tests/integration/test_engine_checks.py`、ミューテーション解析 |
 | モデルを差し替えて別の規則群を検証でき、エンジンに法令固有の判定がない | 済 | 合成モデル2種（給付調整・累進課税）を同じエンジンで処理 |

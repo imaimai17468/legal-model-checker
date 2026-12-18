@@ -220,7 +220,7 @@ def valid_date_int(name: str) -> dict[str, Any]:
 
 
 def pension_model() -> dict[str, Any]:
-    snap = "after-2021-03"  # 国民年金法の該当版は改正前後で同一（manifest 参照）
+    snap = "after-2021-03"  # 国民年金法の該当する条文は改正前後で同一（manifest 参照）
     S = {
         "npa-33-1": statute(snap, NPA, "国民年金法第33条第1項",
                             "障害基礎年金の額は、七十八万九百円に改定率を乗じて得た額（その額に五十円未満の端数が"
@@ -1056,7 +1056,7 @@ def version_set() -> dict[str, Any]:
     return {
         "schema_version": 1,
         "set_id": "child-rearing-allowance",
-        "description": "児童扶養手当モデルの法令版の集合（historical な版のみ。反実仮想モデルは含めない）",
+        "description": "児童扶養手当モデルの施行期間の集合（実在した時点のモデルのみ。反実仮想モデルは含めない）",
         "versions": [
             {"version_id": "before-2021-03", "model": "before-2021-03.json"},
             {"version_id": "after-2021-03", "model": "after-2021-03.json"},

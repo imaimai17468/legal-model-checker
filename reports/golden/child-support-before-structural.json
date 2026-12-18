@@ -163,7 +163,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 25.24,
+      "elapsed_ms": 25.48,
       "smt2_path": null,
       "case": {
         "instances": {
@@ -760,7 +760,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "WITNESS",
       "expectation_met": true
@@ -928,7 +928,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 24.58,
+      "elapsed_ms": 24.49,
       "smt2_path": null,
       "case": {
         "instances": {
@@ -1499,7 +1499,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "WITNESS",
       "expectation_met": true
@@ -1668,7 +1668,7 @@
       },
       "status": "PROPERTY_HOLDS",
       "solver_result": "per-layer",
-      "elapsed_ms": 23.97,
+      "elapsed_ms": 24.03,
       "layers": [
         {
           "layer": "eligibility",
@@ -1698,7 +1698,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -1867,7 +1867,7 @@
       },
       "status": "PROPERTY_HOLDS",
       "solver_result": "per-layer",
-      "elapsed_ms": 27.79,
+      "elapsed_ms": 27.78,
       "layers": [
         {
           "layer": "eligibility",
@@ -1897,7 +1897,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -1908,7 +1908,7 @@
       "check_type": "reachability",
       "kind": "structural",
       "hypothesis": "すべての規則（例外を含む）が有効に適用される入力が存在する",
-      "rationale": "改正前モデルでは、MVP領域（本人の公的年金は障害基礎年金のみ）において年金月額相当が常に手当額を上回るため、施行令第6条の4の一部制限（P.reduced）は到達不能となることが判明した。これは公式Q&Aの『これまでは…支給されませんでした』と整合する。版ごとの期待値として記録する。",
+      "rationale": "改正前モデルでは、MVP領域（本人の公的年金は障害基礎年金のみ）において年金月額相当が常に手当額を上回るため、施行令第6条の4の一部制限（P.reduced）は到達不能となることが判明した。これは公式Q&Aの『これまでは…支給されませんでした』と整合する。改正前・改正後のモデルごとに期待値を記録する。",
       "check_sources": [],
       "model_versions": [
         "before-2021-03"
@@ -2065,7 +2065,7 @@
       },
       "status": "COUNTEREXAMPLE",
       "solver_result": "per-rule",
-      "elapsed_ms": 372.18,
+      "elapsed_ms": 376.43,
       "rules": [
         {
           "rule": "E.mother",
@@ -3257,7 +3257,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "COUNTEREXAMPLE",
       "expectation_met": true
@@ -3468,7 +3468,7 @@
       ],
       "status": "PROPERTY_HOLDS",
       "solver_result": "per-contract",
-      "elapsed_ms": 13.96,
+      "elapsed_ms": 14.21,
       "contracts": [
         {
           "contract": "pension.range:judgment_month.min",
@@ -3544,7 +3544,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -3712,14 +3712,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 15.58,
+      "elapsed_ms": 15.78,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -3889,14 +3889,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 11.35,
+      "elapsed_ms": 11.43,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -4064,14 +4064,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 34.38,
+      "elapsed_ms": 34.62,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -4239,14 +4239,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 17.61,
+      "elapsed_ms": 17.7,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -4414,14 +4414,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 14.96,
+      "elapsed_ms": 15.0,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -4589,14 +4589,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 48.19,
+      "elapsed_ms": 48.38,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -4764,7 +4764,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 74.93,
+      "elapsed_ms": 74.87,
       "smt2_path": null,
       "case": {
         "instances": {
@@ -5336,7 +5336,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "WITNESS",
       "expectation_met": true
@@ -5504,14 +5504,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 88.74,
+      "elapsed_ms": 88.59,
       "smt2_path": null,
       "status": "NO_WITNESS",
       "note": "No case exists within the stated model, domain and assumptions.",
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "NO_WITNESS",
       "expectation_met": true
@@ -5809,7 +5809,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 190.04,
+      "elapsed_ms": 188.83,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -5857,7 +5857,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -6155,7 +6155,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 294.98,
+      "elapsed_ms": 294.67,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -6203,7 +6203,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -6501,7 +6501,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 18.46,
+      "elapsed_ms": 18.63,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -6549,7 +6549,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -6847,7 +6847,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 20.69,
+      "elapsed_ms": 20.87,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -6895,7 +6895,7 @@
       "suite": {
         "suite_id": "child-support-structural",
         "path": "checks/child-support/structural.json",
-        "sha256": "7c13fd4a73d75542a6087ea5096ad39d33430978bb9b40a652cee4a41cdbaf09"
+        "sha256": "50e7c45001dd74532be47ad00017d3c5222515704245040680d8ee4d82a45f6c"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true

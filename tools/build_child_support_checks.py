@@ -32,7 +32,7 @@ structural = {
    "hypothesis":"同じ判定レイヤーで異なる値を与える規則が同時に有効にならない","expect":"PROPERTY_HOLDS"},
   {"id":"struct.reachability","kind":"structural","check_type":"reachability",
    "hypothesis":"すべての規則（例外を含む）が有効に適用される入力が存在する",
-   "rationale":"改正前モデルでは、MVP領域（本人の公的年金は障害基礎年金のみ）において年金月額相当が常に手当額を上回るため、施行令第6条の4の一部制限（P.reduced）は到達不能となることが判明した。これは公式Q&Aの『これまでは…支給されませんでした』と整合する。版ごとの期待値として記録する。",
+   "rationale":"改正前モデルでは、MVP領域（本人の公的年金は障害基礎年金のみ）において年金月額相当が常に手当額を上回るため、施行令第6条の4の一部制限（P.reduced）は到達不能となることが判明した。これは公式Q&Aの『これまでは…支給されませんでした』と整合する。改正前・改正後のモデルごとに期待値を記録する。",
    "expect":{"before-2021-03":"COUNTEREXAMPLE","default":"PROPERTY_HOLDS"}},
   {"id":"struct.contract","kind":"structural","check_type":"contract",
    "hypothesis":"児童扶養手当モデルの入力領域は、importした国民年金法モデルの入力条件（契約）を満たす","expect":"PROPERTY_HOLDS"},
@@ -164,10 +164,10 @@ t1_case = op("and", op("eq",V("eligibility"),E("eligible")), dbp_on,
              op("lt",V("eligibility_start_date"),ymd(20210301)), op("le",V("dbp_right_date"),ymd(20210301)))
 temporal = {
  "schema_version":1, "suite_id":"child-support-temporal",
- "description":"法令版の選択と、令和2年法律第40号附則第13条（経過措置）の時間的性質。改正後モデルに対して実行する。",
+ "description":"適用するモデルの選択と、令和2年法律第40号附則第13条（経過措置）の時間的性質。改正後モデルに対して実行する。",
  "checks":[
   {"id":"temporal.unique-version","kind":"structural","check_type":"version_unique",
-   "hypothesis":"2021-01-01〜2021-03-31 の各日に適用される児童扶養手当モデルの版が一意に定まる",
+   "hypothesis":"2021-01-01〜2021-03-31 の各日に適用される児童扶養手当モデルが一意に定まる",
    "version_set":"../../models/child-support/versions.json",
    "range":{"from":"2021-01-01","to":"2021-03-31"},"expect":"PROPERTY_HOLDS"},
   {"id":"temporal.transition-deadline-in","kind":"statutory","check_type":"universal",

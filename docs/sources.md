@@ -3,7 +3,7 @@
 ## 法令本文（e-Gov 法令API v2）
 
 - **固定ファイル:** `sources/child-support/<snapshot>/<law_revision_id>.xml`
-- **メタデータ:** `sources/manifest.json`（版ID・施行日・取得日時・SHA-256）
+- **メタデータ:** `sources/manifest.json`（法令履歴ID・施行日・取得日時・SHA-256）
 - **取得:** `lmc fetch --law-id ... --as-of YYYY-MM-DD --snapshot ... --group child-support`。これだけがネットワークを使うコマンドである。
 - **照合:** `lmc sources` は、固定ファイルとマニフェストのハッシュをオフラインで照合する。`lmc validate --check-quotes` は、モデルが引用した条文が固定ファイルの本文に含まれることを確かめる。
 

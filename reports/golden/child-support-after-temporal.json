@@ -5,10 +5,10 @@
       "check_id": "temporal.unique-version",
       "check_type": "version_unique",
       "kind": "structural",
-      "hypothesis": "2021-01-01〜2021-03-31 の各日に適用される児童扶養手当モデルの版が一意に定まる",
+      "hypothesis": "2021-01-01〜2021-03-31 の各日に適用される児童扶養手当モデルが一意に定まる",
       "version_set": {
         "path": "models/child-support/versions.json",
-        "sha256": "9f5d725a7cca338aa04d69f4bcb734a0afceaf60576d9f2d6abe2621b2cc25cc"
+        "sha256": "edd8316b4abe6392707779ddcb7f48656e01c78e8059fb8495eff0f2926be44e"
       },
       "models": [
         {
@@ -57,7 +57,7 @@
       "suite": {
         "suite_id": "child-support-temporal",
         "path": "checks/child-support/temporal.json",
-        "sha256": "27156a789af47a719613757c229311479bb36fb5afd748461af19b1d4931371d"
+        "sha256": "44f5554e1cad080104265aa878b3215a36066e08c21a15ff4f4ebbbf29e974b4"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -246,14 +246,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 34.18,
+      "elapsed_ms": 34.03,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-temporal",
         "path": "checks/child-support/temporal.json",
-        "sha256": "27156a789af47a719613757c229311479bb36fb5afd748461af19b1d4931371d"
+        "sha256": "44f5554e1cad080104265aa878b3215a36066e08c21a15ff4f4ebbbf29e974b4"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -442,14 +442,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 24.81,
+      "elapsed_ms": 24.69,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-temporal",
         "path": "checks/child-support/temporal.json",
-        "sha256": "27156a789af47a719613757c229311479bb36fb5afd748461af19b1d4931371d"
+        "sha256": "44f5554e1cad080104265aa878b3215a36066e08c21a15ff4f4ebbbf29e974b4"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -635,7 +635,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 109.52,
+      "elapsed_ms": 109.45,
       "smt2_path": null,
       "case": {
         "instances": {
@@ -1259,7 +1259,7 @@
       "suite": {
         "suite_id": "child-support-temporal",
         "path": "checks/child-support/temporal.json",
-        "sha256": "27156a789af47a719613757c229311479bb36fb5afd748461af19b1d4931371d"
+        "sha256": "44f5554e1cad080104265aa878b3215a36066e08c21a15ff4f4ebbbf29e974b4"
       },
       "expected_status": "WITNESS",
       "expectation_met": true
@@ -1448,14 +1448,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 18.29,
+      "elapsed_ms": 18.37,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-temporal",
         "path": "checks/child-support/temporal.json",
-        "sha256": "27156a789af47a719613757c229311479bb36fb5afd748461af19b1d4931371d"
+        "sha256": "44f5554e1cad080104265aa878b3215a36066e08c21a15ff4f4ebbbf29e974b4"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -1641,14 +1641,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 34.95,
+      "elapsed_ms": 35.17,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-temporal",
         "path": "checks/child-support/temporal.json",
-        "sha256": "27156a789af47a719613757c229311479bb36fb5afd748461af19b1d4931371d"
+        "sha256": "44f5554e1cad080104265aa878b3215a36066e08c21a15ff4f4ebbbf29e974b4"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -1834,14 +1834,14 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 35.97,
+      "elapsed_ms": 36.42,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
       "suite": {
         "suite_id": "child-support-temporal",
         "path": "checks/child-support/temporal.json",
-        "sha256": "27156a789af47a719613757c229311479bb36fb5afd748461af19b1d4931371d"
+        "sha256": "44f5554e1cad080104265aa878b3215a36066e08c21a15ff4f4ebbbf29e974b4"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true

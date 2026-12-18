@@ -204,7 +204,7 @@
       ],
       "status": "PROPERTY_HOLDS",
       "solver_result": "per-pair",
-      "elapsed_ms": 31.29,
+      "elapsed_ms": 25.35,
       "domain_differences": [
         {
           "in": "old",
@@ -587,21 +587,21 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 297.75,
+      "elapsed_ms": 229.62,
       "smt2_path": null,
       "case": {
         "instances": {
           "old": {
             "inputs": {
-              "target_month": 202012,
-              "claimant_role": "mother",
-              "child_reason": "other_parent_unknown",
+              "target_month": 202101,
+              "claimant_role": "father",
+              "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
-              "claimant_shares_livelihood_with_child": false,
-              "child_birth_year": 2002,
-              "child_birth_month": 4,
+              "claimant_shares_livelihood_with_child": true,
+              "child_birth_year": 2001,
+              "child_birth_month": 11,
               "child_birth_day": 30,
-              "child_disabled_state": false,
+              "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
@@ -628,8 +628,8 @@
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": false,
               "child_pension_disability_grade": false,
-              "claim_date": 20200401,
-              "eligibility_start_date": 20050201
+              "claim_date": 20210201,
+              "eligibility_start_date": 20040229
             },
             "outputs": {
               "eligibility": "eligible",
@@ -640,7 +640,7 @@
               "amount_after_income": 43160,
               "pension_compared_monthly": 81430,
               "monthly_amount": 0,
-              "start_month": 202005,
+              "start_month": 202103,
               "payment_for_target_month": 0
             },
             "domain_ok": true,
@@ -650,7 +650,7 @@
               {
                 "name": "child_fy_reach18",
                 "kind": "derived",
-                "value": 2020,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -713,7 +713,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202004,
+                "value": 202102,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -723,7 +723,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202012,
+                "value": 202101,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -783,7 +783,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2002,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -793,7 +793,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 4,
+                "value": 11,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -855,7 +855,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -885,7 +885,7 @@
               {
                 "name": "pension.child_fy_reach18",
                 "kind": "derived",
-                "value": 2020,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -920,16 +920,16 @@
                 "kind": "layer",
                 "value": "eligible",
                 "applicable_rules": [
-                  "E.mother"
+                  "E.father"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "E.mother",
+                    "id": "E.father",
                     "value": "eligible",
-                    "description": "第4条第1項第1号（母）",
+                    "description": "第4条第1項第2号（父）",
                     "sources": [
-                      "act-4-1-1",
+                      "act-4-1-2",
                       "act-3-1"
                     ]
                   }
@@ -938,7 +938,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -958,7 +958,7 @@
               {
                 "name": "pension.child_within_18_fy",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -1148,15 +1148,15 @@
           },
           "new": {
             "inputs": {
-              "target_month": 202012,
-              "claimant_role": "mother",
-              "child_reason": "other_parent_unknown",
+              "target_month": 202101,
+              "claimant_role": "father",
+              "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
-              "claimant_shares_livelihood_with_child": false,
-              "child_birth_year": 2002,
-              "child_birth_month": 4,
+              "claimant_shares_livelihood_with_child": true,
+              "child_birth_year": 2001,
+              "child_birth_month": 11,
               "child_birth_day": 30,
-              "child_disabled_state": false,
+              "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
@@ -1183,9 +1183,9 @@
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": false,
               "child_pension_disability_grade": false,
-              "claim_date": 20200401,
-              "eligibility_start_date": 20050201,
-              "dbp_right_date": 20080201
+              "claim_date": 20210201,
+              "eligibility_start_date": 20040229,
+              "dbp_right_date": 19920229
             },
             "outputs": {
               "eligibility": "eligible",
@@ -1196,8 +1196,8 @@
               "amount_after_income": 43160,
               "pension_compared_monthly": 0,
               "monthly_amount": 43160,
-              "start_month": 202005,
-              "payment_for_target_month": 43160
+              "start_month": 202103,
+              "payment_for_target_month": 0
             },
             "domain_ok": true,
             "domain_violations": [],
@@ -1206,7 +1206,7 @@
               {
                 "name": "child_fy_reach18",
                 "kind": "derived",
-                "value": 2020,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -1257,7 +1257,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202004,
+                "value": 202102,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -1267,7 +1267,7 @@
               {
                 "name": "transition_2_start_month",
                 "kind": "derived",
-                "value": 200803,
+                "value": 200403,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -1277,7 +1277,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202012,
+                "value": 202101,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -1337,7 +1337,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2002,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -1347,7 +1347,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 4,
+                "value": 11,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -1399,7 +1399,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -1429,7 +1429,7 @@
               {
                 "name": "pension.child_fy_reach18",
                 "kind": "derived",
-                "value": 2020,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -1464,16 +1464,16 @@
                 "kind": "layer",
                 "value": "eligible",
                 "applicable_rules": [
-                  "E.mother"
+                  "E.father"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "E.mother",
+                    "id": "E.father",
                     "value": "eligible",
-                    "description": "第4条第1項第1号（母）",
+                    "description": "第4条第1項第2号（父）",
                     "sources": [
-                      "act-4-1-1",
+                      "act-4-1-2",
                       "act-3-1"
                     ]
                   }
@@ -1492,7 +1492,7 @@
               {
                 "name": "pension.child_within_18_fy",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -1586,7 +1586,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -1740,7 +1740,7 @@
               {
                 "name": "payment_for_target_month",
                 "kind": "derived",
-                "value": 43160,
+                "value": 0,
                 "unit": "JPY/month",
                 "description": "対象月分として支給される額（支給開始月前は0）",
                 "sources": [
@@ -2164,7 +2164,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 29.6,
+      "elapsed_ms": 26.56,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -2534,7 +2534,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 283.24,
+      "elapsed_ms": 278.39,
       "smt2_path": null,
       "status": "NO_WITNESS",
       "note": "No case exists within the stated model, domain and assumptions.",
@@ -2904,7 +2904,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 24.94,
+      "elapsed_ms": 38.75,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -3276,7 +3276,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 16.54,
+      "elapsed_ms": 27.92,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -3648,7 +3648,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 35.18,
+      "elapsed_ms": 37.37,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -4030,7 +4030,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 290.87,
+      "elapsed_ms": 844.3,
       "smt2_path": null,
       "case": {
         "instances": {
@@ -4038,7 +4038,7 @@
             "inputs": {
               "target_month": 202011,
               "claimant_role": "mother",
-              "child_reason": "other_parent_unknown",
+              "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": false,
               "child_birth_year": 2000,
@@ -4053,9 +4053,9 @@
               "child_raised_by_claimant_spouse": false,
               "claimant_spouse_is_other_parent": true,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 569783,
+              "claimant_total_income_2019": 570217,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 1058732,
+              "nontaxable_pension_misc_income_2019": 1429782,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
@@ -4069,22 +4069,22 @@
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
-              "child_maintained_by_claimant": true,
-              "child_pension_disability_grade": true,
-              "claim_date": 20211231,
-              "eligibility_start_date": 20010228,
-              "dbp_right_date": 19920201
+              "child_maintained_by_claimant": false,
+              "child_pension_disability_grade": false,
+              "claim_date": 20210228,
+              "eligibility_start_date": 20210228,
+              "dbp_right_date": 20000601
             },
             "outputs": {
               "eligibility": "eligible",
-              "income_restriction": "full",
+              "income_restriction": "partial",
               "obligor_restriction": "not_restricted",
               "pension_adjustment": "reduced",
-              "income_amount": 489783,
-              "amount_after_income": 43160,
-              "pension_compared_monthly": 18740,
-              "monthly_amount": 24420,
-              "start_month": 202201,
+              "income_amount": 490217,
+              "amount_after_income": 43140,
+              "pension_compared_monthly": 0,
+              "monthly_amount": 43140,
+              "start_month": 202103,
               "payment_for_target_month": 0
             },
             "domain_ok": true,
@@ -4115,7 +4115,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 489783,
+                "value": 490217,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -4157,7 +4157,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202112,
+                "value": 202102,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -4167,7 +4167,7 @@
               {
                 "name": "transition_2_start_month",
                 "kind": "derived",
-                "value": 200103,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -4227,7 +4227,7 @@
               {
                 "name": "pension.child_maintained",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "[contract] pension.child_maintained bound by importing model: 受給権者によって生計を維持している子である",
                 "sources": [
@@ -4267,7 +4267,7 @@
               {
                 "name": "pension.child_disability_grade",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "[contract] pension.child_disability_grade bound by importing model: 子が障害等級（1級・2級）に該当する障害の状態にある",
                 "sources": [
@@ -4299,7 +4299,7 @@
               {
                 "name": "partial_stop_amount",
                 "kind": "derived",
-                "value": 0,
+                "value": 20,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -4309,7 +4309,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202201,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -4413,19 +4413,19 @@
               {
                 "name": "income_restriction",
                 "kind": "layer",
-                "value": "full",
+                "value": "partial",
                 "applicable_rules": [
-                  "I9.full"
+                  "I9.partial"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "I9.full",
-                    "value": "full",
-                    "description": "所得が全部支給の限度額未満",
+                    "id": "I9.partial",
+                    "value": "partial",
+                    "description": "一部支給停止",
                     "sources": [
                       "act-9-1",
-                      "order-2-4-1"
+                      "order-2-4-2"
                     ]
                   }
                 ]
@@ -4481,7 +4481,7 @@
               {
                 "name": "pension.addition_for_child",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -4491,7 +4491,7 @@
               {
                 "name": "amount_after_income",
                 "kind": "derived",
-                "value": 43160,
+                "value": 43140,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -4523,7 +4523,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202201,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -4534,7 +4534,7 @@
               {
                 "name": "pension.child_addition_annual",
                 "kind": "derived",
-                "value": 224900,
+                "value": 0,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -4545,7 +4545,7 @@
               {
                 "name": "adjustment_base",
                 "kind": "derived",
-                "value": 43160,
+                "value": 43140,
                 "unit": "JPY/month",
                 "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
                 "sources": [
@@ -4557,7 +4557,7 @@
               {
                 "name": "pension_compared_monthly",
                 "kind": "derived",
-                "value": 18740,
+                "value": 0,
                 "unit": "JPY/month",
                 "description": "障害基礎年金等加算額（子の加算部分の月額相当）",
                 "sources": [
@@ -4567,7 +4567,7 @@
               {
                 "name": "pension.total_annual",
                 "kind": "derived",
-                "value": 1202025,
+                "value": 977125,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -4598,7 +4598,7 @@
               {
                 "name": "pension_reduction",
                 "kind": "derived",
-                "value": 18740,
+                "value": 0,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -4610,7 +4610,7 @@
               {
                 "name": "monthly_amount",
                 "kind": "derived",
-                "value": 24420,
+                "value": 43140,
                 "unit": "JPY/month",
                 "description": "対象月の手当月額（支給開始月より前かどうかは考慮しない）",
                 "sources": [
@@ -4638,7 +4638,7 @@
             "inputs": {
               "target_month": 202011,
               "claimant_role": "mother",
-              "child_reason": "other_parent_unknown",
+              "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": false,
               "child_birth_year": 2000,
@@ -4653,9 +4653,9 @@
               "child_raised_by_claimant_spouse": false,
               "claimant_spouse_is_other_parent": true,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 569783,
+              "claimant_total_income_2019": 570217,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 1058732,
+              "nontaxable_pension_misc_income_2019": 1429782,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
@@ -4669,22 +4669,22 @@
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
-              "child_maintained_by_claimant": true,
-              "child_pension_disability_grade": true,
-              "claim_date": 20211231,
-              "eligibility_start_date": 20010228,
-              "dbp_right_date": 19920201
+              "child_maintained_by_claimant": false,
+              "child_pension_disability_grade": false,
+              "claim_date": 20210228,
+              "eligibility_start_date": 20210228,
+              "dbp_right_date": 20000601
             },
             "outputs": {
               "eligibility": "eligible",
               "income_restriction": "partial",
               "obligor_restriction": "not_restricted",
-              "pension_adjustment": "stopped",
-              "income_amount": 1548515,
-              "amount_after_income": 18740,
-              "pension_compared_monthly": 18740,
-              "monthly_amount": 0,
-              "start_month": 202201,
+              "pension_adjustment": "reduced",
+              "income_amount": 1919999,
+              "amount_after_income": 10180,
+              "pension_compared_monthly": 0,
+              "monthly_amount": 10180,
+              "start_month": 202103,
               "payment_for_target_month": 0
             },
             "domain_ok": true,
@@ -4745,7 +4745,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202112,
+                "value": 202102,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -4755,7 +4755,7 @@
               {
                 "name": "transition_2_start_month",
                 "kind": "derived",
-                "value": 200103,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -4815,7 +4815,7 @@
               {
                 "name": "pension.child_maintained",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "[contract] pension.child_maintained bound by importing model: 受給権者によって生計を維持している子である",
                 "sources": [
@@ -4855,7 +4855,7 @@
               {
                 "name": "pension.child_disability_grade",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "[contract] pension.child_disability_grade bound by importing model: 子が障害等級（1級・2級）に該当する障害の状態にある",
                 "sources": [
@@ -4887,7 +4887,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202201,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -5039,7 +5039,7 @@
               {
                 "name": "pension.addition_for_child",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -5049,7 +5049,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 1548515,
+                "value": 1919999,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -5074,7 +5074,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202201,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -5085,7 +5085,7 @@
               {
                 "name": "pension.child_addition_annual",
                 "kind": "derived",
-                "value": 224900,
+                "value": 0,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -5096,7 +5096,7 @@
               {
                 "name": "partial_stop_amount",
                 "kind": "derived",
-                "value": 24420,
+                "value": 32980,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -5126,7 +5126,7 @@
               {
                 "name": "pension_compared_monthly",
                 "kind": "derived",
-                "value": 18740,
+                "value": 0,
                 "unit": "JPY/month",
                 "description": "障害基礎年金等加算額（子の加算部分の月額相当）",
                 "sources": [
@@ -5136,7 +5136,7 @@
               {
                 "name": "pension.total_annual",
                 "kind": "derived",
-                "value": 1202025,
+                "value": 977125,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -5146,7 +5146,7 @@
               {
                 "name": "amount_after_income",
                 "kind": "derived",
-                "value": 18740,
+                "value": 10180,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -5168,7 +5168,7 @@
               {
                 "name": "adjustment_base",
                 "kind": "derived",
-                "value": 18740,
+                "value": 10180,
                 "unit": "JPY/month",
                 "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
                 "sources": [
@@ -5180,16 +5180,16 @@
               {
                 "name": "pension_adjustment",
                 "kind": "layer",
-                "value": "stopped",
+                "value": "reduced",
                 "applicable_rules": [
-                  "P.stopped"
+                  "P.reduced"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "P.stopped",
-                    "value": "stopped",
-                    "description": "比較額が手当の額以上: 全部を支給しない",
+                    "id": "P.reduced",
+                    "value": "reduced",
+                    "description": "比較額が手当の額未満: 比較額に相当する部分を支給しない",
                     "sources": [
                       "act-13-2-2",
                       "act-13-2-3",
@@ -5201,7 +5201,7 @@
               {
                 "name": "pension_reduction",
                 "kind": "derived",
-                "value": 18740,
+                "value": 0,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -5213,7 +5213,7 @@
               {
                 "name": "monthly_amount",
                 "kind": "derived",
-                "value": 0,
+                "value": 10180,
                 "unit": "JPY/month",
                 "description": "対象月の手当月額（支給開始月より前かどうかは考慮しない）",
                 "sources": [
@@ -5792,60 +5792,60 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 590.86,
+      "elapsed_ms": 672.94,
       "smt2_path": null,
       "case": {
         "instances": {
           "old": {
             "inputs": {
-              "target_month": 202103,
+              "target_month": 202012,
               "claimant_role": "mother",
               "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": false,
-              "child_birth_year": 2004,
-              "child_birth_month": 1,
-              "child_birth_day": 2,
+              "child_birth_year": 2001,
+              "child_birth_month": 5,
+              "child_birth_day": 1,
               "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
               "child_shares_livelihood_with_other_parent": false,
-              "other_parent_disabled": false,
+              "other_parent_disabled": true,
               "child_raised_by_claimant_spouse": false,
-              "claimant_spouse_is_other_parent": false,
+              "claimant_spouse_is_other_parent": true,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 569784,
+              "claimant_total_income_2019": 569999,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 1058731,
+              "nontaxable_pension_misc_income_2019": 1430001,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
               "n_dependents": 0,
               "n_elderly_dependents": 0,
               "n_specific_dependents": 0,
-              "has_obligor": false,
-              "obligor_income_2019": 0,
-              "obligor_n_dependents": 0,
+              "has_obligor": true,
+              "obligor_income_2019": 1,
+              "obligor_n_dependents": 1,
               "dbp_receivable": true,
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": true,
               "child_pension_disability_grade": true,
-              "claim_date": 20200401,
-              "eligibility_start_date": 20010228
+              "claim_date": 20210301,
+              "eligibility_start_date": 20040201
             },
             "outputs": {
               "eligibility": "eligible",
               "income_restriction": "full",
               "obligor_restriction": "not_restricted",
               "pension_adjustment": "stopped",
-              "income_amount": 489784,
+              "income_amount": 489999,
               "amount_after_income": 43160,
               "pension_compared_monthly": 100170,
               "monthly_amount": 0,
-              "start_month": 202005,
+              "start_month": 202104,
               "payment_for_target_month": 0
             },
             "domain_ok": true,
@@ -5855,7 +5855,7 @@
               {
                 "name": "child_fy_reach18",
                 "kind": "derived",
-                "value": 2021,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -5876,7 +5876,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 489784,
+                "value": 489999,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -5908,7 +5908,7 @@
               {
                 "name": "obligor_limit",
                 "kind": "derived",
-                "value": 2360000,
+                "value": 2740000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -5918,7 +5918,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202004,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -5928,7 +5928,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202103,
+                "value": 202012,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -5988,7 +5988,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2004,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -5998,7 +5998,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 1,
+                "value": 5,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -6008,7 +6008,7 @@
               {
                 "name": "pension.child_birth_day",
                 "kind": "derived",
-                "value": 2,
+                "value": 1,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_day bound by importing model: ",
                 "sources": [
@@ -6060,7 +6060,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202104,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -6090,7 +6090,7 @@
               {
                 "name": "pension.child_fy_reach18",
                 "kind": "derived",
-                "value": 2021,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -6143,7 +6143,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202104,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -6163,7 +6163,7 @@
               {
                 "name": "pension.child_within_18_fy",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -6196,16 +6196,17 @@
                 "kind": "layer",
                 "value": "not_restricted",
                 "applicable_rules": [
-                  "O.none"
+                  "O.below"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "O.none",
+                    "id": "O.below",
                     "value": "not_restricted",
-                    "description": "生計を同じくする扶養義務者等がいない",
+                    "description": "扶養義務者等の所得が限度額未満",
                     "sources": [
-                      "act-10"
+                      "act-10",
+                      "order-2-4-8"
                     ]
                   }
                 ]
@@ -6353,56 +6354,56 @@
           },
           "mid": {
             "inputs": {
-              "target_month": 202103,
+              "target_month": 202012,
               "claimant_role": "mother",
               "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": false,
-              "child_birth_year": 2004,
-              "child_birth_month": 1,
-              "child_birth_day": 2,
+              "child_birth_year": 2001,
+              "child_birth_month": 5,
+              "child_birth_day": 1,
               "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
               "child_shares_livelihood_with_other_parent": false,
-              "other_parent_disabled": false,
+              "other_parent_disabled": true,
               "child_raised_by_claimant_spouse": false,
-              "claimant_spouse_is_other_parent": false,
+              "claimant_spouse_is_other_parent": true,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 569784,
+              "claimant_total_income_2019": 569999,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 1058731,
+              "nontaxable_pension_misc_income_2019": 1430001,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
               "n_dependents": 0,
               "n_elderly_dependents": 0,
               "n_specific_dependents": 0,
-              "has_obligor": false,
-              "obligor_income_2019": 0,
-              "obligor_n_dependents": 0,
+              "has_obligor": true,
+              "obligor_income_2019": 1,
+              "obligor_n_dependents": 1,
               "dbp_receivable": true,
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": true,
               "child_pension_disability_grade": true,
-              "claim_date": 20200401,
-              "eligibility_start_date": 20010228,
-              "dbp_right_date": 19920229
+              "claim_date": 20210301,
+              "eligibility_start_date": 20040201,
+              "dbp_right_date": 20040201
             },
             "outputs": {
               "eligibility": "eligible",
               "income_restriction": "full",
               "obligor_restriction": "not_restricted",
               "pension_adjustment": "reduced",
-              "income_amount": 489784,
+              "income_amount": 489999,
               "amount_after_income": 43160,
               "pension_compared_monthly": 18740,
               "monthly_amount": 24420,
-              "start_month": 202005,
-              "payment_for_target_month": 24420
+              "start_month": 202103,
+              "payment_for_target_month": 0
             },
             "domain_ok": true,
             "domain_violations": [],
@@ -6411,7 +6412,7 @@
               {
                 "name": "child_fy_reach18",
                 "kind": "derived",
-                "value": 2021,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -6432,7 +6433,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 489784,
+                "value": 489999,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -6464,7 +6465,7 @@
               {
                 "name": "obligor_limit",
                 "kind": "derived",
-                "value": 2360000,
+                "value": 2740000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -6474,7 +6475,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202004,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -6484,7 +6485,7 @@
               {
                 "name": "transition_2_start_month",
                 "kind": "derived",
-                "value": 200103,
+                "value": 200403,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -6494,7 +6495,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202103,
+                "value": 202012,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -6554,7 +6555,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2004,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -6564,7 +6565,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 1,
+                "value": 5,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -6574,7 +6575,7 @@
               {
                 "name": "pension.child_birth_day",
                 "kind": "derived",
-                "value": 2,
+                "value": 1,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_day bound by importing model: ",
                 "sources": [
@@ -6626,7 +6627,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202104,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -6656,7 +6657,7 @@
               {
                 "name": "pension.child_fy_reach18",
                 "kind": "derived",
-                "value": 2021,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -6719,7 +6720,7 @@
               {
                 "name": "pension.child_within_18_fy",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -6752,16 +6753,17 @@
                 "kind": "layer",
                 "value": "not_restricted",
                 "applicable_rules": [
-                  "O.none"
+                  "O.below"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "O.none",
+                    "id": "O.below",
                     "value": "not_restricted",
-                    "description": "生計を同じくする扶養義務者等がいない",
+                    "description": "扶養義務者等の所得が限度額未満",
                     "sources": [
-                      "act-10"
+                      "act-10",
+                      "order-2-4-8"
                     ]
                   }
                 ]
@@ -6779,18 +6781,22 @@
               {
                 "name": "start_rule",
                 "kind": "layer",
-                "value": "regular",
+                "value": "transition_1",
                 "applicable_rules": [
+                  "S.regular",
+                  "S.transition-1"
+                ],
+                "overridden_rules": [
                   "S.regular"
                 ],
-                "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "S.regular",
-                    "value": "regular",
-                    "description": "請求日の属する月の翌月から",
+                    "id": "S.transition-1",
+                    "value": "transition_1",
+                    "description": "附則第13条第1項第1号: 令和3年3月1日前から要件該当・障害基礎年金等受給",
                     "sources": [
-                      "act-7-1"
+                      "suppl-40-13",
+                      "asm-transition"
                     ]
                   }
                 ]
@@ -6840,7 +6846,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -6942,7 +6948,7 @@
               {
                 "name": "payment_for_target_month",
                 "kind": "derived",
-                "value": 24420,
+                "value": 0,
                 "unit": "JPY/month",
                 "description": "対象月分として支給される額（支給開始月前は0）",
                 "sources": [
@@ -6953,55 +6959,55 @@
           },
           "new": {
             "inputs": {
-              "target_month": 202103,
+              "target_month": 202012,
               "claimant_role": "mother",
               "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": false,
-              "child_birth_year": 2004,
-              "child_birth_month": 1,
-              "child_birth_day": 2,
+              "child_birth_year": 2001,
+              "child_birth_month": 5,
+              "child_birth_day": 1,
               "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
               "child_shares_livelihood_with_other_parent": false,
-              "other_parent_disabled": false,
+              "other_parent_disabled": true,
               "child_raised_by_claimant_spouse": false,
-              "claimant_spouse_is_other_parent": false,
+              "claimant_spouse_is_other_parent": true,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 569784,
+              "claimant_total_income_2019": 569999,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 1058731,
+              "nontaxable_pension_misc_income_2019": 1430001,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
               "n_dependents": 0,
               "n_elderly_dependents": 0,
               "n_specific_dependents": 0,
-              "has_obligor": false,
-              "obligor_income_2019": 0,
-              "obligor_n_dependents": 0,
+              "has_obligor": true,
+              "obligor_income_2019": 1,
+              "obligor_n_dependents": 1,
               "dbp_receivable": true,
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": true,
               "child_pension_disability_grade": true,
-              "claim_date": 20200401,
-              "eligibility_start_date": 20010228,
-              "dbp_right_date": 20040201
+              "claim_date": 20210301,
+              "eligibility_start_date": 20040201,
+              "dbp_right_date": 20040229
             },
             "outputs": {
               "eligibility": "eligible",
-              "income_restriction": "partial",
+              "income_restriction": "stopped",
               "obligor_restriction": "not_restricted",
-              "pension_adjustment": "stopped",
-              "income_amount": 1548515,
-              "amount_after_income": 18740,
+              "pension_adjustment": "reduced",
+              "income_amount": 1920000,
+              "amount_after_income": 0,
               "pension_compared_monthly": 18740,
               "monthly_amount": 0,
-              "start_month": 202005,
+              "start_month": 202103,
               "payment_for_target_month": 0
             },
             "domain_ok": true,
@@ -7011,7 +7017,7 @@
               {
                 "name": "child_fy_reach18",
                 "kind": "derived",
-                "value": 2021,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -7052,7 +7058,7 @@
               {
                 "name": "obligor_limit",
                 "kind": "derived",
-                "value": 2360000,
+                "value": 2740000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -7062,7 +7068,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202004,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -7082,7 +7088,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202103,
+                "value": 202012,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -7142,7 +7148,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2004,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -7152,7 +7158,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 1,
+                "value": 5,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -7162,7 +7168,7 @@
               {
                 "name": "pension.child_birth_day",
                 "kind": "derived",
-                "value": 2,
+                "value": 1,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_day bound by importing model: ",
                 "sources": [
@@ -7204,7 +7210,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202104,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -7234,7 +7240,7 @@
               {
                 "name": "pension.child_fy_reach18",
                 "kind": "derived",
-                "value": 2021,
+                "value": 2019,
                 "unit": "1",
                 "description": "",
                 "sources": [
@@ -7297,7 +7303,7 @@
               {
                 "name": "pension.child_within_18_fy",
                 "kind": "derived",
-                "value": true,
+                "value": false,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -7310,16 +7316,17 @@
                 "kind": "layer",
                 "value": "not_restricted",
                 "applicable_rules": [
-                  "O.none"
+                  "O.below"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "O.none",
+                    "id": "O.below",
                     "value": "not_restricted",
-                    "description": "生計を同じくする扶養義務者等がいない",
+                    "description": "扶養義務者等の所得が限度額未満",
                     "sources": [
-                      "act-10"
+                      "act-10",
+                      "order-2-4-8"
                     ]
                   }
                 ]
@@ -7337,18 +7344,22 @@
               {
                 "name": "start_rule",
                 "kind": "layer",
-                "value": "regular",
+                "value": "transition_1",
                 "applicable_rules": [
+                  "S.regular",
+                  "S.transition-1"
+                ],
+                "overridden_rules": [
                   "S.regular"
                 ],
-                "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "S.regular",
-                    "value": "regular",
-                    "description": "請求日の属する月の翌月から",
+                    "id": "S.transition-1",
+                    "value": "transition_1",
+                    "description": "附則第13条第1項第1号: 令和3年3月1日前から要件該当・障害基礎年金等受給",
                     "sources": [
-                      "act-7-1"
+                      "suppl-40-13",
+                      "asm-transition"
                     ]
                   }
                 ]
@@ -7366,7 +7377,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 1548515,
+                "value": 1920000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -7391,7 +7402,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202005,
+                "value": 202103,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -7413,7 +7424,7 @@
               {
                 "name": "partial_stop_amount",
                 "kind": "derived",
-                "value": 24420,
+                "value": 32980,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -7423,16 +7434,16 @@
               {
                 "name": "income_restriction",
                 "kind": "layer",
-                "value": "partial",
+                "value": "stopped",
                 "applicable_rules": [
-                  "I9.partial"
+                  "I9.stopped"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "I9.partial",
-                    "value": "partial",
-                    "description": "一部支給停止",
+                    "id": "I9.stopped",
+                    "value": "stopped",
+                    "description": "全部支給停止",
                     "sources": [
                       "act-9-1",
                       "order-2-4-2"
@@ -7463,7 +7474,7 @@
               {
                 "name": "amount_after_income",
                 "kind": "derived",
-                "value": 18740,
+                "value": 0,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -7474,7 +7485,7 @@
               {
                 "name": "fully_stopped_by_income",
                 "kind": "derived",
-                "value": false,
+                "value": true,
                 "unit": "-",
                 "description": "",
                 "sources": [
@@ -7485,7 +7496,7 @@
               {
                 "name": "adjustment_base",
                 "kind": "derived",
-                "value": 18740,
+                "value": 43160,
                 "unit": "JPY/month",
                 "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
                 "sources": [
@@ -7497,16 +7508,16 @@
               {
                 "name": "pension_adjustment",
                 "kind": "layer",
-                "value": "stopped",
+                "value": "reduced",
                 "applicable_rules": [
-                  "P.stopped"
+                  "P.reduced"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "P.stopped",
-                    "value": "stopped",
-                    "description": "比較額が手当の額以上: 全部を支給しない",
+                    "id": "P.reduced",
+                    "value": "reduced",
+                    "description": "比較額が手当の額未満: 比較額に相当する部分を支給しない",
                     "sources": [
                       "act-13-2-2",
                       "act-13-2-3",
@@ -8112,60 +8123,60 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 411.21,
+      "elapsed_ms": 326.57,
       "smt2_path": null,
       "case": {
         "instances": {
           "old": {
             "inputs": {
-              "target_month": 202012,
+              "target_month": 202011,
               "claimant_role": "father",
               "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": true,
-              "child_birth_year": 2000,
-              "child_birth_month": 12,
-              "child_birth_day": 31,
+              "child_birth_year": 2001,
+              "child_birth_month": 4,
+              "child_birth_day": 1,
               "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
               "child_shares_livelihood_with_other_parent": false,
-              "other_parent_disabled": false,
+              "other_parent_disabled": true,
               "child_raised_by_claimant_spouse": false,
               "claimant_spouse_is_other_parent": false,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 1999999,
+              "claimant_total_income_2019": 1500000,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 440889,
+              "nontaxable_pension_misc_income_2019": 500000,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
               "n_dependents": 0,
               "n_elderly_dependents": 0,
               "n_specific_dependents": 0,
-              "has_obligor": true,
-              "obligor_income_2019": 1,
-              "obligor_n_dependents": 1,
+              "has_obligor": false,
+              "obligor_income_2019": 0,
+              "obligor_n_dependents": 0,
               "dbp_receivable": true,
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": false,
               "child_pension_disability_grade": false,
-              "claim_date": 20200201,
-              "eligibility_start_date": 20040201
+              "claim_date": 20200501,
+              "eligibility_start_date": 20040229
             },
             "outputs": {
               "eligibility": "eligible",
               "income_restriction": "partial",
               "obligor_restriction": "not_restricted",
               "pension_adjustment": "stopped",
-              "income_amount": 1919999,
-              "amount_after_income": 10180,
+              "income_amount": 1420000,
+              "amount_after_income": 21710,
               "pension_compared_monthly": 81430,
               "monthly_amount": 0,
-              "start_month": 202003,
+              "start_month": 202006,
               "payment_for_target_month": 0
             },
             "domain_ok": true,
@@ -8196,7 +8207,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 1919999,
+                "value": 1420000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -8228,7 +8239,7 @@
               {
                 "name": "obligor_limit",
                 "kind": "derived",
-                "value": 2740000,
+                "value": 2360000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -8238,7 +8249,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202002,
+                "value": 202005,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -8248,7 +8259,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202012,
+                "value": 202011,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -8308,7 +8319,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2000,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -8318,7 +8329,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 12,
+                "value": 4,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -8328,7 +8339,7 @@
               {
                 "name": "pension.child_birth_day",
                 "kind": "derived",
-                "value": 31,
+                "value": 1,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_day bound by importing model: ",
                 "sources": [
@@ -8370,7 +8381,7 @@
               {
                 "name": "partial_stop_amount",
                 "kind": "derived",
-                "value": 32980,
+                "value": 21450,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -8380,7 +8391,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202003,
+                "value": 202006,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -8463,7 +8474,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202003,
+                "value": 202006,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -8516,17 +8527,16 @@
                 "kind": "layer",
                 "value": "not_restricted",
                 "applicable_rules": [
-                  "O.below"
+                  "O.none"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "O.below",
+                    "id": "O.none",
                     "value": "not_restricted",
-                    "description": "扶養義務者等の所得が限度額未満",
+                    "description": "生計を同じくする扶養義務者等がいない",
                     "sources": [
-                      "act-10",
-                      "order-2-4-8"
+                      "act-10"
                     ]
                   }
                 ]
@@ -8554,7 +8564,7 @@
               {
                 "name": "amount_after_income",
                 "kind": "derived",
-                "value": 10180,
+                "value": 21710,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -8587,7 +8597,7 @@
               {
                 "name": "adjustment_base",
                 "kind": "derived",
-                "value": 10180,
+                "value": 21710,
                 "unit": "JPY/month",
                 "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
                 "sources": [
@@ -8638,7 +8648,7 @@
               {
                 "name": "pension_reduction",
                 "kind": "derived",
-                "value": 10180,
+                "value": 21710,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -8674,43 +8684,43 @@
           },
           "mid": {
             "inputs": {
-              "target_month": 202012,
+              "target_month": 202011,
               "claimant_role": "father",
               "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": true,
-              "child_birth_year": 2000,
-              "child_birth_month": 12,
-              "child_birth_day": 31,
+              "child_birth_year": 2001,
+              "child_birth_month": 4,
+              "child_birth_day": 1,
               "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
               "child_shares_livelihood_with_other_parent": false,
-              "other_parent_disabled": false,
+              "other_parent_disabled": true,
               "child_raised_by_claimant_spouse": false,
               "claimant_spouse_is_other_parent": false,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 1999999,
+              "claimant_total_income_2019": 1500000,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 440889,
+              "nontaxable_pension_misc_income_2019": 500000,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
               "n_dependents": 0,
               "n_elderly_dependents": 0,
               "n_specific_dependents": 0,
-              "has_obligor": true,
-              "obligor_income_2019": 1,
-              "obligor_n_dependents": 1,
+              "has_obligor": false,
+              "obligor_income_2019": 0,
+              "obligor_n_dependents": 0,
               "dbp_receivable": true,
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": false,
               "child_pension_disability_grade": false,
-              "claim_date": 20200201,
-              "eligibility_start_date": 20040201,
+              "claim_date": 20200501,
+              "eligibility_start_date": 20040229,
               "dbp_right_date": 19920201
             },
             "outputs": {
@@ -8718,12 +8728,12 @@
               "income_restriction": "partial",
               "obligor_restriction": "not_restricted",
               "pension_adjustment": "reduced",
-              "income_amount": 1919999,
-              "amount_after_income": 10180,
+              "income_amount": 1420000,
+              "amount_after_income": 21710,
               "pension_compared_monthly": 0,
-              "monthly_amount": 10180,
-              "start_month": 202003,
-              "payment_for_target_month": 10180
+              "monthly_amount": 21710,
+              "start_month": 202006,
+              "payment_for_target_month": 21710
             },
             "domain_ok": true,
             "domain_violations": [],
@@ -8753,7 +8763,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 1919999,
+                "value": 1420000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -8785,7 +8795,7 @@
               {
                 "name": "obligor_limit",
                 "kind": "derived",
-                "value": 2740000,
+                "value": 2360000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -8795,7 +8805,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202002,
+                "value": 202005,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -8815,7 +8825,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202012,
+                "value": 202011,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -8875,7 +8885,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2000,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -8885,7 +8895,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 12,
+                "value": 4,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -8895,7 +8905,7 @@
               {
                 "name": "pension.child_birth_day",
                 "kind": "derived",
-                "value": 31,
+                "value": 1,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_day bound by importing model: ",
                 "sources": [
@@ -8937,7 +8947,7 @@
               {
                 "name": "partial_stop_amount",
                 "kind": "derived",
-                "value": 32980,
+                "value": 21450,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -8947,7 +8957,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202003,
+                "value": 202006,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -9073,17 +9083,16 @@
                 "kind": "layer",
                 "value": "not_restricted",
                 "applicable_rules": [
-                  "O.below"
+                  "O.none"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "O.below",
+                    "id": "O.none",
                     "value": "not_restricted",
-                    "description": "扶養義務者等の所得が限度額未満",
+                    "description": "生計を同じくする扶養義務者等がいない",
                     "sources": [
-                      "act-10",
-                      "order-2-4-8"
+                      "act-10"
                     ]
                   }
                 ]
@@ -9130,7 +9139,7 @@
               {
                 "name": "amount_after_income",
                 "kind": "derived",
-                "value": 10180,
+                "value": 21710,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -9162,7 +9171,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202003,
+                "value": 202006,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -9184,7 +9193,7 @@
               {
                 "name": "adjustment_base",
                 "kind": "derived",
-                "value": 10180,
+                "value": 21710,
                 "unit": "JPY/month",
                 "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
                 "sources": [
@@ -9249,7 +9258,7 @@
               {
                 "name": "monthly_amount",
                 "kind": "derived",
-                "value": 10180,
+                "value": 21710,
                 "unit": "JPY/month",
                 "description": "対象月の手当月額（支給開始月より前かどうかは考慮しない）",
                 "sources": [
@@ -9264,7 +9273,7 @@
               {
                 "name": "payment_for_target_month",
                 "kind": "derived",
-                "value": 10180,
+                "value": 21710,
                 "unit": "JPY/month",
                 "description": "対象月分として支給される額（支給開始月前は0）",
                 "sources": [
@@ -9275,55 +9284,55 @@
           },
           "new": {
             "inputs": {
-              "target_month": 202012,
+              "target_month": 202011,
               "claimant_role": "father",
               "child_reason": "cabinet_order_other",
               "claimant_cares_for_child": true,
               "claimant_shares_livelihood_with_child": true,
-              "child_birth_year": 2000,
-              "child_birth_month": 12,
-              "child_birth_day": 31,
+              "child_birth_year": 2001,
+              "child_birth_month": 4,
+              "child_birth_day": 1,
               "child_disabled_state": true,
               "child_resides_in_japan": true,
               "claimant_resides_in_japan": true,
               "child_in_foster_care": false,
               "child_shares_livelihood_with_other_parent": false,
-              "other_parent_disabled": false,
+              "other_parent_disabled": true,
               "child_raised_by_claimant_spouse": false,
               "claimant_spouse_is_other_parent": false,
               "other_parent_eligible_same_child": false,
-              "claimant_total_income_2019": 1999999,
+              "claimant_total_income_2019": 1500000,
               "support_received_2019": 0,
-              "nontaxable_pension_misc_income_2019": 440889,
+              "nontaxable_pension_misc_income_2019": 500000,
               "deduction_misc_2019": 0,
               "n_disabled_deduction": 0,
               "n_special_disabled_deduction": 0,
               "n_dependents": 0,
               "n_elderly_dependents": 0,
               "n_specific_dependents": 0,
-              "has_obligor": true,
-              "obligor_income_2019": 1,
-              "obligor_n_dependents": 1,
+              "has_obligor": false,
+              "obligor_income_2019": 0,
+              "obligor_n_dependents": 0,
               "dbp_receivable": true,
               "dbp_fully_suspended": false,
               "dbp_partially_suspended": false,
               "dbp_grade": "grade1",
               "child_maintained_by_claimant": false,
               "child_pension_disability_grade": false,
-              "claim_date": 20200201,
-              "eligibility_start_date": 20040201,
-              "dbp_right_date": 19920201
+              "claim_date": 20200501,
+              "eligibility_start_date": 20040229,
+              "dbp_right_date": 19920331
             },
             "outputs": {
               "eligibility": "eligible",
               "income_restriction": "stopped",
               "obligor_restriction": "not_restricted",
               "pension_adjustment": "reduced",
-              "income_amount": 2360888,
+              "income_amount": 1920000,
               "amount_after_income": 0,
               "pension_compared_monthly": 0,
               "monthly_amount": 0,
-              "start_month": 202003,
+              "start_month": 202006,
               "payment_for_target_month": 0
             },
             "domain_ok": true,
@@ -9374,7 +9383,7 @@
               {
                 "name": "obligor_limit",
                 "kind": "derived",
-                "value": 2740000,
+                "value": 2360000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -9384,7 +9393,7 @@
               {
                 "name": "claim_month",
                 "kind": "derived",
-                "value": 202002,
+                "value": 202005,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -9404,7 +9413,7 @@
               {
                 "name": "pension.judgment_month",
                 "kind": "derived",
-                "value": 202012,
+                "value": 202011,
                 "unit": "YYYYMM",
                 "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
                 "sources": [
@@ -9464,7 +9473,7 @@
               {
                 "name": "pension.child_birth_year",
                 "kind": "derived",
-                "value": 2000,
+                "value": 2001,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_year bound by importing model: ",
                 "sources": [
@@ -9474,7 +9483,7 @@
               {
                 "name": "pension.child_birth_month",
                 "kind": "derived",
-                "value": 12,
+                "value": 4,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_month bound by importing model: ",
                 "sources": [
@@ -9484,7 +9493,7 @@
               {
                 "name": "pension.child_birth_day",
                 "kind": "derived",
-                "value": 31,
+                "value": 1,
                 "unit": "1",
                 "description": "[contract] pension.child_birth_day bound by importing model: ",
                 "sources": [
@@ -9526,7 +9535,7 @@
               {
                 "name": "regular_start_month",
                 "kind": "derived",
-                "value": 202003,
+                "value": 202006,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -9632,17 +9641,16 @@
                 "kind": "layer",
                 "value": "not_restricted",
                 "applicable_rules": [
-                  "O.below"
+                  "O.none"
                 ],
                 "overridden_rules": [],
                 "effective_rules": [
                   {
-                    "id": "O.below",
+                    "id": "O.none",
                     "value": "not_restricted",
-                    "description": "扶養義務者等の所得が限度額未満",
+                    "description": "生計を同じくする扶養義務者等がいない",
                     "sources": [
-                      "act-10",
-                      "order-2-4-8"
+                      "act-10"
                     ]
                   }
                 ]
@@ -9689,7 +9697,7 @@
               {
                 "name": "income_amount",
                 "kind": "derived",
-                "value": 2360888,
+                "value": 1920000,
                 "unit": "JPY/year",
                 "description": "",
                 "sources": [
@@ -9714,7 +9722,7 @@
               {
                 "name": "start_month",
                 "kind": "derived",
-                "value": 202003,
+                "value": 202006,
                 "unit": "YYYYMM",
                 "description": "",
                 "sources": [
@@ -9736,7 +9744,7 @@
               {
                 "name": "partial_stop_amount",
                 "kind": "derived",
-                "value": 43150,
+                "value": 32980,
                 "unit": "JPY/month",
                 "description": "",
                 "sources": [
@@ -10293,7 +10301,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 354.4,
+      "elapsed_ms": 300.18,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",

@@ -44,7 +44,7 @@ def render_result(res: dict[str, Any]) -> str:
             for mm in res["replay"].get("mismatches", []):
                 lines.append(f"    ! {mm}")
     if res.get("case") and res.get("check_type") == "version_unique":
-        lines.append(f"  日付 {res['case']['date']} の適用版: {res['case']['matching_versions']}")
+        lines.append(f"  日付 {res['case']['date']} に適用されるモデル: {res['case']['matching_versions']}")
     for sub in res.get("layers", []):
         lines.append(f"  - layer {sub['layer']}: {sub['status']}")
     unreachable = res.get("unreachable_rules")

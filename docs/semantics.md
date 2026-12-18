@@ -56,7 +56,7 @@
 | `reachability` | 規則ごとに `D ∧ A ∧ R ∧ effective(r)` | 規則に `WITNESS` | 規則に `NO_WITNESS`。全体は `COUNTEREXAMPLE` |
 | `monotonic` | 同じモデルの2つのコピー a, b。`vary` 以外の入力を等しくし、`… ∧ ¬P` | `COUNTEREXAMPLE` | `PROPERTY_HOLDS` |
 | `contract` | import 先の入力条件ごとに `D ∧ R ∧ ¬obligation` | `COUNTEREXAMPLE` | `PROPERTY_HOLDS` |
-| `version_unique` | 暦上有効な日付 d で、d を含む版の数が1でない | `COUNTEREXAMPLE`（日付を示す） | `PROPERTY_HOLDS` |
+| `version_unique` | 暦上有効な日付 d で、d を施行期間に含むモデルの数が1でない | `COUNTEREXAMPLE`（日付を示す） | `PROPERTY_HOLDS` |
 | `diff_universal` / `diff_existential` | 複数モデルを共有入力で合成する（下記） | universal / existential と同じ | 同左 |
 | `diff_domain` | `D_a(x) ∧ ¬∃y. D_b(x, y)`。y は b だけが持つ入力 | 差がある | 差がない |
 
