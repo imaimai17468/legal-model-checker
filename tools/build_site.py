@@ -387,7 +387,6 @@ def build(out_dir: Path) -> Path:
     page = TEMPLATE.format(
         css=CSS, script=SCRIPT, repo=REPO_URL, commit=esc(commit),
         title=TITLE, description=DESCRIPTION, site=SITE_URL, og_image=OG_IMAGE,
-        before_amount=yen(int(vb["monthly_amount"])), after_amount=yen(int(va["monthly_amount"])),
         allowance=yen(allowance),
         before_pension=yen(int(vb["pension_compared_monthly"])),
         after_pension=yen(int(va["pension_compared_monthly"])),
@@ -440,7 +439,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="{site}{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="障害基礎年金を受給する母の手当月額。改正前は{before_amount}円、改正後は{after_amount}円">
+<meta property="og:image:alt" content="{title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
