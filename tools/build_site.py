@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,8 @@ from lmc.model.loader import Model, load_model
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/imaimai17468/legal-model-checker"
+SITE_URL = "https://imaimai17468.github.io/legal-model-checker/"
+OG_IMAGE = "og-image.png"  # drawn by tools/build_og_image.py
 
 STATUS_PLAIN = {
     "PROPERTY_HOLDS": "成り立つ",
@@ -383,6 +386,8 @@ def build(out_dir: Path) -> Path:
 
     page = TEMPLATE.format(
         css=CSS, script=SCRIPT, repo=REPO_URL, commit=esc(commit),
+        title=TITLE, description=DESCRIPTION, site=SITE_URL, og_image=OG_IMAGE,
+        before_amount=yen(int(vb["monthly_amount"])), after_amount=yen(int(va["monthly_amount"])),
         allowance=yen(allowance),
         before_pension=yen(int(vb["pension_compared_monthly"])),
         after_pension=yen(int(va["pension_compared_monthly"])),
@@ -409,21 +414,42 @@ def build(out_dir: Path) -> Path:
     path = out_dir / "index.html"
     path.write_text(page, encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+    shutil.copyfile(ROOT / "site-assets" / OG_IMAGE, out_dir / OG_IMAGE)
     return path
 
+
+TITLE = "法令の形式検証を条文の意味まで含めて試す"
+DESCRIPTION = ("児童扶養手当法の2021年改正（障害基礎年金との併給調整）を形式モデルとして記述し、"
+               "SMT ソルバー Z3 で検証した結果。改正効果の相殺、適用される入力のない規則、"
+               "監護等児童の数と手当額を図で示す。")
 
 TEMPLATE = """<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>法令の形式検証を条文の意味まで含めて試す</title>
-<meta name="description" content="2021年3月施行の児童扶養手当法の改正を題材に、受給要件と手当額の算定を形式モデルとして記述し、SMT ソルバーで検証した結果。">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{site}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Legal Model Checker">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{site}">
+<meta property="og:image" content="{site}{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="障害基礎年金を受給する母の手当月額。改正前は{before_amount}円、改正後は{after_amount}円">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{site}{og_image}">
 <style>{css}</style>
 </head>
 <body>
 <main>
-<h1>法令の形式検証を条文の意味まで含めて試す</h1>
+<h1>{title}</h1>
 <p class="lead">2021年3月施行の児童扶養手当法の改正（障害基礎年金との併給調整の見直し）を題材に、受給要件と手当額の算定を、事実を入力すると法的効果と金額が定まる形式モデルとして記述し、入力領域全体について性質を SMT ソルバー Z3 で検証した。検証の対象は条文間の参照の整合ではなく、条文が定める金額と効果である。</p>
 <p class="notice">研究目的の検証であり、個別の受給資格や金額を判断するものではない。法制実務の専門家によるレビューは受けていない。結果はモデルに記述した範囲と明示した仮定の下でのみ成り立つ。</p>
 

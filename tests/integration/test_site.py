@@ -16,3 +16,5 @@ def test_site_builds_from_artifacts(tmp_path: Path) -> None:
     assert "24,420" in page and "18,740" in page and "83,880" in page
     assert "{" not in page.split("<script>")[0].split("</style>")[1]  # no unfilled placeholders
     assert "/Users/" not in page and "/private/" not in page
+    assert (tmp_path / "og-image.png").is_file()
+    assert 'property="og:image" content="https://' in page
