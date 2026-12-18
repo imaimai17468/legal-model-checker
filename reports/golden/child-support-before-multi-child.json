@@ -182,7 +182,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 75.27,
+      "elapsed_ms": 83.18,
       "smt2_path": null,
       "case": {
         "instances": {
@@ -1069,7 +1069,7 @@
       "suite": {
         "suite_id": "child-support-multi-child",
         "path": "checks/child-support/multi-child.json",
-        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+        "sha256": "408a60ed144f24508c6017c4c239ba1e82a660772e668729d02582488a3d6870"
       },
       "expected_status": "WITNESS",
       "expectation_met": true
@@ -1407,7 +1407,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 76.99,
+      "elapsed_ms": 72.27,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -1466,7 +1466,7 @@
       "suite": {
         "suite_id": "child-support-multi-child",
         "path": "checks/child-support/multi-child.json",
-        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+        "sha256": "408a60ed144f24508c6017c4c239ba1e82a660772e668729d02582488a3d6870"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -1804,7 +1804,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 96.66,
+      "elapsed_ms": 91.21,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -1863,7 +1863,7 @@
       "suite": {
         "suite_id": "child-support-multi-child",
         "path": "checks/child-support/multi-child.json",
-        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+        "sha256": "408a60ed144f24508c6017c4c239ba1e82a660772e668729d02582488a3d6870"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -1873,7 +1873,7 @@
       "check_id": "multi.13-2-4-margin",
       "check_type": "monotonic",
       "kind": "exploratory",
-      "hypothesis": "監護等児童が2人の手当月額と1人の手当月額の差が、100円未満になる事例はあるか（扶養親族等の数は同じ）",
+      "hypothesis": "監護等児童が2人で手当が支給される場合、その手当月額は1人の場合より100円以上多い（扶養親族等の数は同じ）",
       "rationale": "所得による一部支給停止と子の加算の上限の組み合わせで、差が最も小さくなる所を確かめる。性質が成り立たないことを示す仮説ではないので、反例は差が小さい事例を示す。",
       "check_sources": [],
       "model_versions": [
@@ -2199,7 +2199,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 453.74,
+      "elapsed_ms": 437.8,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -2258,7 +2258,7 @@
       "suite": {
         "suite_id": "child-support-multi-child",
         "path": "checks/child-support/multi-child.json",
-        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+        "sha256": "408a60ed144f24508c6017c4c239ba1e82a660772e668729d02582488a3d6870"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -2594,7 +2594,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 110.73,
+      "elapsed_ms": 107.91,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -2653,7 +2653,7 @@
       "suite": {
         "suite_id": "child-support-multi-child",
         "path": "checks/child-support/multi-child.json",
-        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+        "sha256": "408a60ed144f24508c6017c4c239ba1e82a660772e668729d02582488a3d6870"
       },
       "expected_status": "PROPERTY_HOLDS",
       "expectation_met": true
@@ -2841,12 +2841,12 @@
       },
       "status": "VACUOUS",
       "solver_result": "unsat",
-      "elapsed_ms": 4.62,
+      "elapsed_ms": 4.56,
       "note": "The domain together with the check assumptions is empty.",
       "suite": {
         "suite_id": "child-support-multi-child",
         "path": "checks/child-support/multi-child.json",
-        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+        "sha256": "408a60ed144f24508c6017c4c239ba1e82a660772e668729d02582488a3d6870"
       },
       "expected_status": "VACUOUS",
       "expectation_met": true
