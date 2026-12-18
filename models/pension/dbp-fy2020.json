@@ -3,7 +3,7 @@
   "model_id": "national-pension-disability-basic",
   "version_id": "fy2020",
   "kind": "statute",
-  "description": "国民年金法 障害基礎年金の年額と子の加算（令和2年度、子1人）。児童扶養手当モデルから import される。",
+  "description": "国民年金法 障害基礎年金の年額と子の加算（令和2年度、子3人まで）。児童扶養手当モデルから import される。",
   "effective_period": {
     "from": "2020-04-01",
     "to": "2021-03-31"
@@ -67,7 +67,7 @@
       "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/334AC0000000141_20210101_502AC0000000008",
       "file": "child-support/after-2021-03/334AC0000000141_20210101_502AC0000000008.xml",
       "sha256": "4c6f0711f18ace0f65445f8d10592e14d2347b4db499ab3ef066bf38f0af0eca",
-      "interpretation": "子の加算。MVPは子1人のため224,700円×改定率（子の加算用）。生計維持は外部の認定済み事実。",
+      "interpretation": "子の加算。2人までは224,700円×改定率、3人目以降は74,900円×改定率（子の加算用の改定率）。生計維持は外部の認定済み事実。",
       "review_status": "interpretation_review_needed"
     },
     "kaitei-r2": {
@@ -122,6 +122,12 @@
       "kind": "model_assumption",
       "title": "障害等級認定、受給権の有無、支給停止の有無、生計維持は外部の認定済み事実として入力する。",
       "interpretation": "障害等級認定、受給権の有無、支給停止の有無、生計維持は外部の認定済み事実として入力する。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-addition-order": {
+      "kind": "model_assumption",
+      "title": "第33条の2第1項は2人までの子に224,700円×改定率を加算すると定めるが、どの子に当てるかは定めない。番号の小さい加算対象の子から割り当てる。子ごとの額の多重集合は割り当て方によらない。",
+      "interpretation": "第33条の2第1項は2人までの子に224,700円×改定率を加算すると定めるが、どの子に当てるかは定めない。番号の小さい加算対象の子から割り当てる。子ごとの額の多重集合は割り当て方によらない。",
       "review_status": "interpretation_review_needed"
     }
   },
@@ -200,6 +206,84 @@
         "asm-external"
       ],
       "description": "子が障害等級（1級・2級）に該当する障害の状態にある"
+    },
+    "child2_present": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "2人目の子がいる"
+    },
+    "child2_maintained": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "2人目の子が受給権者によって生計を維持されている"
+    },
+    "child2_birth_year": {
+      "type": "Int",
+      "min": 1990,
+      "max": 2021
+    },
+    "child2_birth_month": {
+      "type": "Int",
+      "min": 1,
+      "max": 12
+    },
+    "child2_birth_day": {
+      "type": "Int",
+      "min": 1,
+      "max": 31
+    },
+    "child2_disability_grade": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "2人目の子が障害等級に該当する障害の状態にある"
+    },
+    "child3_present": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "3人目の子がいる"
+    },
+    "child3_maintained": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "3人目の子が受給権者によって生計を維持されている"
+    },
+    "child3_birth_year": {
+      "type": "Int",
+      "min": 1990,
+      "max": 2021
+    },
+    "child3_birth_month": {
+      "type": "Int",
+      "min": 1,
+      "max": 12
+    },
+    "child3_birth_day": {
+      "type": "Int",
+      "min": 1,
+      "max": 31
+    },
+    "child3_disability_grade": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-external"
+      ],
+      "description": "3人目の子が障害等級に該当する障害の状態にある"
     }
   },
   "constants": {
@@ -218,6 +302,15 @@
       "sources": [
         "npa-33-2-1"
       ]
+    },
+    "child_addition_third_statute": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "value": 74900,
+      "sources": [
+        "npa-33-2-1"
+      ],
+      "description": "3人目以降の子の加算（改定率を乗じる前）"
     },
     "kaitei_ritsu": {
       "type": "Rational",
@@ -494,6 +587,500 @@
           {
             "op": "var",
             "name": "partially_suspended"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-birth-date-2",
+      "reason": "暦上存在する生年月日に限る",
+      "sources": [
+        "asm-age"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_day"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_day"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child2_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "child2_birth_year"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child2_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child2_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-birth-date-3",
+      "reason": "暦上存在する生年月日に限る",
+      "sources": [
+        "asm-age"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_day"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_day"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child3_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "child3_birth_year"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child3_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child3_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.child3-needs-child2",
+      "reason": "3人目の子がいるときは2人目の子もいる（入力の正規化）",
+      "sources": [
+        "asm-external"
+      ],
+      "expr": {
+        "op": "implies",
+        "args": [
+          {
+            "op": "var",
+            "name": "child3_present"
+          },
+          {
+            "op": "var",
+            "name": "child2_present"
           }
         ]
       }
@@ -884,12 +1471,541 @@
         ]
       }
     },
-    "child_addition_annual": {
+    "addition_amount_first_two": {
       "type": "Int",
       "unit": "JPY/year",
       "sources": [
         "npa-33-2-1",
         "kaitei-r2"
+      ],
+      "expr": {
+        "op": "round",
+        "mode": "half_up",
+        "step": 100,
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_addition_statute"
+              },
+              {
+                "op": "var",
+                "name": "kaitei_ritsu_child"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "addition_amount_third": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2-1",
+        "kaitei-r2"
+      ],
+      "expr": {
+        "op": "round",
+        "mode": "half_up",
+        "step": 100,
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "var",
+                "name": "child_addition_third_statute"
+              },
+              {
+                "op": "var",
+                "name": "kaitei_ritsu_child"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child2_fy_reach18": {
+      "type": "Int",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_year"
+              },
+              {
+                "op": "const",
+                "value": 18
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child2_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child2_birth_month"
+                          },
+                          {
+                            "op": "const",
+                            "value": 4
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child2_birth_day"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child2_within_18_fy": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "judgment_fy"
+          },
+          {
+            "op": "var",
+            "name": "child2_fy_reach18"
+          }
+        ]
+      }
+    },
+    "child2_under_20": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "reunit",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "judgment_month"
+                      }
+                    ],
+                    "to": "1",
+                    "reason": "YYYYMM を日付整数比較に用いるため単位を外す"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 10000
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child2_birth_year"
+                      },
+                      {
+                        "op": "const",
+                        "value": 20
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "var",
+                    "name": "child2_birth_month"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "child2_birth_day"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "addition_for_child2": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "var",
+            "name": "receivable"
+          },
+          {
+            "op": "var",
+            "name": "child2_present"
+          },
+          {
+            "op": "var",
+            "name": "child2_maintained"
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_within_18_fy"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "child2_under_20"
+                  },
+                  {
+                    "op": "var",
+                    "name": "child2_disability_grade"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child3_fy_reach18": {
+      "type": "Int",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_year"
+              },
+              {
+                "op": "const",
+                "value": 18
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child3_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child3_birth_month"
+                          },
+                          {
+                            "op": "const",
+                            "value": 4
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child3_birth_day"
+                          },
+                          {
+                            "op": "const",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 1
+              },
+              {
+                "op": "const",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child3_within_18_fy": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "judgment_fy"
+          },
+          {
+            "op": "var",
+            "name": "child3_fy_reach18"
+          }
+        ]
+      }
+    },
+    "child3_under_20": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1",
+        "asm-age"
+      ],
+      "expr": {
+        "op": "lt",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "reunit",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "judgment_month"
+                      }
+                    ],
+                    "to": "1",
+                    "reason": "YYYYMM を日付整数比較に用いるため単位を外す"
+                  }
+                ]
+              },
+              {
+                "op": "const",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 10000
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child3_birth_year"
+                      },
+                      {
+                        "op": "const",
+                        "value": 20
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "const",
+                    "value": 100
+                  },
+                  {
+                    "op": "var",
+                    "name": "child3_birth_month"
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "child3_birth_day"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "addition_for_child3": {
+      "type": "Bool",
+      "sources": [
+        "npa-33-2-1"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "var",
+            "name": "receivable"
+          },
+          {
+            "op": "var",
+            "name": "child3_present"
+          },
+          {
+            "op": "var",
+            "name": "child3_maintained"
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_within_18_fy"
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "child3_under_20"
+                  },
+                  {
+                    "op": "var",
+                    "name": "child3_disability_grade"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "child1_addition_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2-1"
       ],
       "expr": {
         "op": "ite",
@@ -899,22 +2015,79 @@
             "name": "addition_for_child"
           },
           {
-            "op": "round",
-            "mode": "half_up",
-            "step": 100,
+            "op": "var",
+            "name": "addition_amount_first_two"
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/year"
+          }
+        ]
+      }
+    },
+    "child2_addition_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2-1"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "var",
+            "name": "addition_for_child2"
+          },
+          {
+            "op": "var",
+            "name": "addition_amount_first_two"
+          },
+          {
+            "op": "const",
+            "value": 0,
+            "unit": "JPY/year"
+          }
+        ]
+      }
+    },
+    "child3_addition_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2-1",
+        "asm-addition-order"
+      ],
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "var",
+            "name": "addition_for_child3"
+          },
+          {
+            "op": "ite",
             "args": [
               {
-                "op": "mul",
+                "op": "and",
                 "args": [
                   {
                     "op": "var",
-                    "name": "child_addition_statute"
+                    "name": "addition_for_child"
                   },
                   {
                     "op": "var",
-                    "name": "kaitei_ritsu_child"
+                    "name": "addition_for_child2"
                   }
                 ]
+              },
+              {
+                "op": "var",
+                "name": "addition_amount_third"
+              },
+              {
+                "op": "var",
+                "name": "addition_amount_first_two"
               }
             ]
           },
@@ -922,6 +2095,31 @@
             "op": "const",
             "value": 0,
             "unit": "JPY/year"
+          }
+        ]
+      }
+    },
+    "child_addition_annual": {
+      "type": "Int",
+      "unit": "JPY/year",
+      "sources": [
+        "npa-33-2-1"
+      ],
+      "description": "子の加算の合計（年額）",
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "var",
+            "name": "child1_addition_annual"
+          },
+          {
+            "op": "var",
+            "name": "child2_addition_annual"
+          },
+          {
+            "op": "var",
+            "name": "child3_addition_annual"
           }
         ]
       }
@@ -976,14 +2174,18 @@
     "child_addition_annual",
     "total_annual",
     "can_receive",
-    "addition_for_child"
+    "addition_for_child",
+    "child1_addition_annual",
+    "child2_addition_annual",
+    "child3_addition_annual"
   ],
   "assumptions": [
     {
       "id": "A-pension-1",
-      "text": "子は1人。子の加算は第1子の額（224,700円×改定率）のみ。",
+      "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
       "sources": [
-        "npa-33-2-1"
+        "npa-33-2-1",
+        "asm-addition-order"
       ]
     },
     {
@@ -997,7 +2199,7 @@
   "unsupported_cases": [
     {
       "id": "U-pension-1",
-      "text": "第3子以降の加算、複数の子",
+      "text": "4人以上の子",
       "excluded_by": null
     },
     {

@@ -58,7 +58,7 @@
       },
       "status": "PROPERTY_HOLDS",
       "solver_result": "per-layer",
-      "elapsed_ms": 2.19,
+      "elapsed_ms": 2.17,
       "layers": [
         {
           "layer": "bracket",
@@ -133,7 +133,7 @@
       },
       "status": "PROPERTY_HOLDS",
       "solver_result": "per-layer",
-      "elapsed_ms": 1.78,
+      "elapsed_ms": 1.77,
       "layers": [
         {
           "layer": "bracket",
@@ -207,7 +207,7 @@
       },
       "status": "PROPERTY_HOLDS",
       "solver_result": "per-rule",
-      "elapsed_ms": 2.35,
+      "elapsed_ms": 2.32,
       "rules": [
         {
           "rule": "B.low",
@@ -340,7 +340,7 @@
         "nonempty": true
       },
       "solver_result": "unsat",
-      "elapsed_ms": 2.38,
+      "elapsed_ms": 2.37,
       "smt2_path": null,
       "status": "PROPERTY_HOLDS",
       "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
@@ -433,7 +433,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 4.66,
+      "elapsed_ms": 4.81,
       "smt2_path": null,
       "case": {
         "instances": {
@@ -643,7 +643,7 @@
         "nonempty": true
       },
       "solver_result": "sat",
-      "elapsed_ms": 2.35,
+      "elapsed_ms": 2.29,
       "smt2_path": null,
       "case": {
         "instances": {

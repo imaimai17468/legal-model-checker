@@ -11,10 +11,22 @@
     "structural:payment.income-stop-zero": "PROPERTY_HOLDS",
     "structural:payment.adjustment-bounds": "PROPERTY_HOLDS",
     "structural:payment.upper-bound": "PROPERTY_HOLDS",
+    "structural:payment.upper-bound-2": "PROPERTY_HOLDS",
+    "structural:payment.upper-bound-3": "PROPERTY_HOLDS",
     "structural:payment.partial-positive": "PROPERTY_HOLDS",
     "structural:payment.partial-min": "WITNESS",
     "structural:payment.partial-below-official-min": "NO_WITNESS",
+    "structural:monotonic.income.lemma-stop-base": "PROPERTY_HOLDS",
+    "structural:monotonic.income.lemma-stop-first": "PROPERTY_HOLDS",
+    "structural:monotonic.income.lemma-stop-second": "PROPERTY_HOLDS",
+    "structural:monotonic.income.lemma-stop-total": "PROPERTY_HOLDS",
+    "structural:monotonic.income.lemma-after-income": "PROPERTY_HOLDS",
     "structural:monotonic.income": "PROPERTY_HOLDS",
+    "structural:monotonic.support.lemma-stop-base": "PROPERTY_HOLDS",
+    "structural:monotonic.support.lemma-stop-first": "PROPERTY_HOLDS",
+    "structural:monotonic.support.lemma-stop-second": "PROPERTY_HOLDS",
+    "structural:monotonic.support.lemma-stop-total": "PROPERTY_HOLDS",
+    "structural:monotonic.support.lemma-after-income": "PROPERTY_HOLDS",
     "structural:monotonic.support": "PROPERTY_HOLDS",
     "structural:monotonic.nontaxable-pension": "PROPERTY_HOLDS",
     "structural:monotonic.dependents": "PROPERTY_HOLDS",
@@ -58,7 +70,15 @@
           "baseline": "PROPERTY_HOLDS",
           "mutant": "COUNTEREXAMPLE"
         },
+        "structural:monotonic.income.lemma-after-income": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
         "structural:monotonic.income": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "COUNTEREXAMPLE"
+        },
+        "structural:monotonic.support.lemma-after-income": {
           "baseline": "PROPERTY_HOLDS",
           "mutant": "COUNTEREXAMPLE"
         },
@@ -166,6 +186,10 @@
     "income-for-all": {
       "description": "非課税年金を第13条の2第3項の適用の有無にかかわらず所得に算入",
       "detected_by": {
+        "structural:monotonic.nontaxable-pension": {
+          "baseline": "PROPERTY_HOLDS",
+          "mutant": "INCONCLUSIVE"
+        },
         "amendment:amendment.decreased": {
           "baseline": "NO_WITNESS",
           "mutant": "WITNESS"

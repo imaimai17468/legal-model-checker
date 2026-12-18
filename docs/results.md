@@ -6,7 +6,7 @@
 
 | 項目 | 結果 |
 |---|---|
-| `uv run pytest -q` | 100 passed（unit / integration / differential / regression / mutation） |
+| `uv run pytest -q` | 109 passed（unit / integration / differential / regression / mutation） |
 | `uv run ruff check src tests tools` | 違反なし |
 | `uv run mypy src`（strict） | 違反なし |
 | `lmc validate --check-quotes`（4モデル） | 条文の引用はすべて固定原文と一致 |
@@ -20,11 +20,13 @@
 
 | ファイル | チェック数 | 注目点 |
 |---|---|---|
-| `child-support-after-structural.json` | 18 | 網羅性・排他性・到達可能性・契約・金額の健全性・単調性（4種）がすべて成立 |
-| `child-support-before-structural.json` | 18 | `struct.reachability` が COUNTEREXAMPLE。改正前は `P.reduced`（施行令第6条の4の一部制限）が到達不能 |
+| `child-support-after-structural.json` | 30 | 網羅性・排他性・到達可能性・契約・金額の健全性（児童数ごとの上限を含む）・単調性（4種）がすべて成立。単調性のうち所得と養育費は1円刻みの形にし、補題10件を前提に加えて証明した |
+| `child-support-before-structural.json` | 30 | `struct.reachability` が COUNTEREXAMPLE。改正前は `P.reduced`（施行令第6条の4の一部制限）が到達不能 |
 | `child-support-after-temporal.json` | 7 | 適用するモデルの一意性。経過措置の請求期限の内と外、期限当日の事例、第2号の開始月、開始月が本則より遅くならないこと、施行日より前に始まらないこと |
 | `child-support-amendment-controlled.json` | 11 | 改正効果の再現、減少なし、対照群の不変、所得範囲の限定、相殺の事例 |
 | `child-support-amendment-historical.json` | 11 | controlled 専用の3件は UNSUPPORTED |
+| `child-support-after-multi-child.json` | 6 | 第13条の2第4項（2人以上の手当額は1人の場合を下回らない）が扶養親族等の数の二つの解釈で成立。上限に達しない事例では2人で90円、1人で0円となる（COUNTEREXAMPLE、期待どおり）。3人とも子の加算がある場合の減額 14,250円は1人の場合の 18,740円より小さい（WITNESS） |
+| `child-support-before-multi-child.json` | 6 | 改正前は全部停止のため上記の差が生じない。3人目の事例は VACUOUS（期待どおり） |
 | `synthetic-*.json` | 15 | 別分野の合成モデルでも同じエンジンが動く。丸めによる単調性の逆転を検出 |
 
 ## 検証の過程で見つかったこと
@@ -36,6 +38,8 @@
 | `temporal.transition-2-start` の反例 | 仮説の前提不足。附則第2号は「いずれか遅い日」の翌月なので、受給権の取得が遅ければ開始も遅れる | Q&Aの前提（年金を既に受けている）を仮説に明示 |
 | `amendment.offset-full` の事例の雑所得が約143万円 | 外部入力の整合が制約されていない | 上限50万円でも相殺の事例があることを確認（OI-7） |
 | `monotonic.support` がタイムアウト | エンジンの性能（実数と ToInt） | 丸めを整数除算に変換（OI-11） |
+| 監護等児童を3人まで扱うと `monotonic.income` が300秒でも判定不能 | エンジンの性能（二つの写しの非線形な比較） | 1円刻みの形に直し、中間値の単調性を補題として先に証明して前提に加えた（OI-11、`docs/semantics.md` の補題） |
+| ミューテーション `adjust-whole-pension` が検出されない | ミュータントの書き換え対象が児童別の式に変わり、モデルを変えていなかった | 年金全体額と比べる式に置き換え、モデルを変えないミュータントをエラーにした |
 | ミューテーション `no-income-inclusion` が検出されない | チェック群の穴 | `amendment.income-includes-nontaxable` を追加 |
 | `diff_domain` が片方だけの入力を自由変数として扱っていた | エンジンの誤り | 存在量化で扱うよう修正 |
 

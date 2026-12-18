@@ -160,6 +160,13 @@
                 }
               }
             ]
+          },
+          "lemmas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ids of checks in the same suite, proven over the same scope, whose properties are assumed once proven"
           }
         },
         "additionalProperties": false

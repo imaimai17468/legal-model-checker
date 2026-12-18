@@ -53,6 +53,9 @@ def render_result(res: dict[str, Any]) -> str:
         lines.append(f"  到達可能な規則: {n - len(unreachable)}/{n}")
         for rid in unreachable:
             lines.append(f"    到達不能: {rid}")
+    for lm in res.get("lemmas", []):
+        used = "加えた" if lm["used"] == "yes" else "加えていない"
+        lines.append(f"  補題 {lm['lemma']}: {lm['status']}（前提に{used}）")
     for c in res.get("contracts", []):
         lines.append(f"  - contract {c['contract']}: {c['status']}")
     for d in res.get("domain_differences", []):

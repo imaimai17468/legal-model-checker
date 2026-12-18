@@ -20,21 +20,24 @@ def _render_paragraphs(article: ET.Element) -> list[str]:
         for row in para.iter("TableRow"):
             cells = [" ".join(_text(c).split()) for c in row.findall("TableColumn")]
             lines.append("    | " + " | ".join(cells) + " |")
-        for item in para.iter("Item"):
-            title = item.find("ItemTitle")
-            isent = item.find("ItemSentence")
-            lines.append(
-                f"    ({_text(title) if title is not None else ''}) "
-                f"{_text(isent) if isent is not None else ''}"
-            )
-            for sub in item.iter("Subitem1"):
-                st = sub.find("Subitem1Title")
-                ss = sub.find("Subitem1Sentence")
-                lines.append(
-                    f"      ({_text(st) if st is not None else ''}) "
-                    f"{_text(ss) if ss is not None else ''}"
-                )
+        for item in para.findall("Item"):
+            _render_item(item, "Item", 4, lines)
     return lines
+
+
+def _render_item(el: ET.Element, tag: str, indent: int, lines: list[str]) -> None:
+    """Render an Item or SubitemN and, recursively, every deeper Subitem level."""
+    title = el.find(f"{tag}Title")
+    sent = el.find(f"{tag}Sentence")
+    lines.append(
+        " " * indent
+        + f"({_text(title) if title is not None else ''}) "
+        + f"{_text(sent) if sent is not None else ''}"
+    )
+    level = 1 if tag == "Item" else int(tag.removeprefix("Subitem")) + 1
+    child_tag = f"Subitem{level}"
+    for child in el.findall(child_tag):
+        _render_item(child, child_tag, indent + 2, lines)
 
 
 def render_law(path: Path) -> str:

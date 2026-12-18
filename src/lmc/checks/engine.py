@@ -82,9 +82,11 @@ class Scope:
     def lookup(self, name: str) -> SymbolInfo:
         if "." in name:
             alias, sym = name.split(".", 1)
-            if alias not in self.models:
+            if alias in self.models:
+                return self.models[alias].symbol(sym)
+            if "" not in self.models:
                 raise KeyError(name)
-            return self.models[alias].symbol(sym)
+            # A dotted name in a single-model scope is an imported symbol (alias.output).
         if "" in self.models:
             return self.models[""].symbol(name)
         if name in self.shared:
@@ -95,7 +97,8 @@ class Scope:
     def resolve_z3(self, name: str) -> z3.ExprRef:
         if "." in name:
             alias, sym = name.split(".", 1)
-            return self.instances[alias].vars[sym]
+            if alias in self.instances:
+                return self.instances[alias].vars[sym]
         if "" in self.instances:
             return self.instances[""].vars[name]
         return self.shared_vars[name]
@@ -246,8 +249,38 @@ def _domain_info(scope: Scope, assume: Node | None) -> dict[str, Any]:
     }
 
 
+LEMMA_KEYS = ("check_type", "vary", "assume", "models")
+
+
+def lemma_constraints(check: dict[str, Any], scope: Scope, suite_checks: dict[str, dict[str, Any]],
+                      proven: dict[str, str]) -> tuple[list[z3.BoolRef], list[dict[str, str]]]:
+    """Properties of lemma checks that were proven earlier in the same run.
+
+    A lemma is sound to assume only if it was proven over exactly the same scope: same check type,
+    same varied inputs, same assumption and same models.  Lemmas that did not hold are not used.
+    """
+    out: list[z3.BoolRef] = []
+    used: list[dict[str, str]] = []
+    for lid in check.get("lemmas", []):
+        lemma = suite_checks.get(lid)
+        if lemma is None:
+            raise ModelError(f"{check['id']}: unknown lemma {lid!r}")
+        for key in LEMMA_KEYS:
+            if lemma.get(key) != check.get(key):
+                raise ModelError(f"{check['id']}: lemma {lid} differs in '{key}'; a lemma must be "
+                                 "proven over the same scope")
+        status = proven.get(lid)
+        used.append({"lemma": lid, "status": status or "NOT_RUN",
+                     "used": "yes" if status == "PROPERTY_HOLDS" else "no"})
+        if status == "PROPERTY_HOLDS":
+            out.append(compile_node(scope.parse(lemma["property"], f"{lid}.property"),
+                                    scope.resolve_z3))
+    return out, used
+
+
 def run_property_check(
-    check: dict[str, Any], scope: Scope, cfg: RunConfig, existential: bool
+    check: dict[str, Any], scope: Scope, cfg: RunConfig, existential: bool,
+    lemmas: list[z3.BoolRef] | None = None,
 ) -> dict[str, Any]:
     res = _base_result(check, scope, cfg)
     cid = check["id"]
@@ -273,7 +306,7 @@ def run_property_check(
         return res
 
     goal = p if existential else z3.Not(p)
-    r, zm, reason, elapsed, smt2 = _solve(base + [a, goal], cfg, cid)
+    r, zm, reason, elapsed, smt2 = _solve(base + [a, *(lemmas or []), goal], cfg, cid)
     res["solver_result"] = str(r)
     res["elapsed_ms"] = round(elapsed + t0, 2)
     res["smt2_path"] = smt2
@@ -620,6 +653,11 @@ def run_single_suite(model: Model, suite_path: Path, cfg: RunConfig,
                      only: set[str] | None = None) -> list[dict[str, Any]]:
     suite = load_suite(suite_path)
     results: list[dict[str, Any]] = []
+    suite_checks = {c["id"]: c for c in suite["checks"]}
+    proven: dict[str, str] = {}
+    if only:  # lemmas of selected checks are run too
+        only = set(only) | {lid for c in suite["checks"] if c["id"] in only
+                            for lid in c.get("lemmas", [])}
     for check in suite["checks"]:
         if only and check["id"] not in only:
             continue
@@ -629,7 +667,7 @@ def run_single_suite(model: Model, suite_path: Path, cfg: RunConfig,
         if ct == "version_unique":
             res = run_version_unique(check, suite_path.parent, cfg)
         elif ct == "monotonic":
-            res = run_monotonic(model, check, cfg)
+            res = run_monotonic(model, check, cfg, suite_checks, proven)
         else:
             scope = Scope({"": model})
             scope.build()
@@ -643,18 +681,24 @@ def run_single_suite(model: Model, suite_path: Path, cfg: RunConfig,
                 res = run_property_check(check, scope, cfg, existential=True)
             else:
                 res = run_property_check(check, scope, cfg, existential=(ct == "existential"))
+        proven[check["id"]] = res["status"]
         results.append(_attach_suite_meta(res, suite_path, suite, check))
     return results
 
 
-def run_monotonic(model: Model, check: dict[str, Any], cfg: RunConfig) -> dict[str, Any]:
+def run_monotonic(model: Model, check: dict[str, Any], cfg: RunConfig,
+                  suite_checks: dict[str, dict[str, Any]] | None = None,
+                  proven: dict[str, str] | None = None) -> dict[str, Any]:
     vary = set(check.get("vary", []))
     unknown = vary - set(model.inputs)
     if not vary or unknown:
         raise ModelError(f"{check['id']}: 'vary' must list existing inputs (unknown: {unknown})")
     scope = Scope({"a": model, "b": model}, shared=set(model.inputs) - vary)
     scope.build()
-    res = run_property_check(check, scope, cfg, existential=False)
+    lemmas, used = lemma_constraints(check, scope, suite_checks or {}, proven or {})
+    res = run_property_check(check, scope, cfg, existential=False, lemmas=lemmas)
+    if used:
+        res["lemmas"] = used
     res["vary"] = sorted(vary)
     res["fixed_inputs"] = sorted(scope.shared)
     return res

@@ -56,10 +56,12 @@ def m_stop_limit(m: dict[str, Any]) -> None:
 
 
 def m_adjust_whole_pension(m: dict[str, Any]) -> None:
-    d = m["derived"]["pension_compared_monthly"]
-    d["expr"] = _walk_replace(d["expr"], lambda o: o == {"op": "var",
-                                                          "name": "pension.child_addition_annual"},
-                              lambda o: {"op": "var", "name": "pension.total_annual"})
+    # 子の加算部分（児童別の額と上限）ではなく、年金全体の月額相当と比べる
+    m["derived"]["pension_compared_monthly"]["expr"] = {
+        "op": "round", "mode": "half_up", "step": 10, "args": [{"op": "div", "args": [
+            {"op": "reunit", "to": "JPY/month", "reason": "mutant", "args": [
+                {"op": "var", "name": "pension.total_annual"}]},
+            {"op": "const", "value": 12}]}]}
 
 
 def m_drop_foster_override(m: dict[str, Any]) -> None:
@@ -160,7 +162,10 @@ def analyse(tmp: Path, names: list[str] | None = None) -> dict[str, Any]:
         raw = copy.deepcopy(base_raw)
         raw["kind"] = "mutated"
         raw["version_id"] = f"mutated-{name}"
+        before_mutation = copy.deepcopy(raw)
         fn(raw)
+        if raw == before_mutation:
+            raise AssertionError(f"mutant {name} did not change the model")
         statuses = run_suites(tmp / name, raw)
         killed = {k: {"baseline": baseline.get(k), "mutant": v}
                   for k, v in statuses.items() if baseline.get(k) != v}

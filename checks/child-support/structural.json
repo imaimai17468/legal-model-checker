@@ -234,6 +234,19 @@
       "kind": "statutory",
       "check_type": "universal",
       "hypothesis": "児童1人の手当月額は、施行令第2条の2で読み替えた手当額 43,160円 を超えない",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "n_children"
+          },
+          {
+            "op": "const",
+            "value": 1
+          }
+        ]
+      },
       "property": {
         "op": "le",
         "args": [
@@ -244,6 +257,74 @@
           {
             "op": "const",
             "value": 43160,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.upper-bound-2",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "監護等児童2人の手当月額は、43,160円と第一加算額 10,190円の合計 53,350円 を超えない（法第5条第2項、施行令第2条の2）",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "n_children"
+          },
+          {
+            "op": "const",
+            "value": 2
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "monthly_amount"
+          },
+          {
+            "op": "const",
+            "value": 53350,
+            "unit": "JPY/month"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "payment.upper-bound-3",
+      "kind": "statutory",
+      "check_type": "universal",
+      "hypothesis": "監護等児童3人の手当月額は、53,350円と第二加算額 6,110円の合計 59,460円 を超えない（法第5条第2項、施行令第2条の2）",
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "n_children"
+          },
+          {
+            "op": "const",
+            "value": 3
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "monthly_amount"
+          },
+          {
+            "op": "const",
+            "value": 59460,
             "unit": "JPY/month"
           }
         ]
@@ -353,26 +434,285 @@
       "expect": "NO_WITNESS"
     },
     {
-      "id": "monotonic.income",
-      "kind": "policy",
+      "id": "monotonic.income.lemma-stop-base",
+      "kind": "structural",
       "check_type": "monotonic",
-      "hypothesis": "他の事実を固定して本人の総所得金額等合計額が増えると、手当月額は増加しない",
+      "hypothesis": "（補題）総所得金額等合計額が1円増えると、基本額一部支給停止額は減らない",
       "vary": [
         "claimant_total_income_2019"
       ],
       "assume": {
-        "op": "lt",
+        "op": "eq",
         "args": [
           {
             "op": "var",
-            "name": "a.claimant_total_income_2019"
+            "name": "b.claimant_total_income_2019"
           },
           {
-            "op": "var",
-            "name": "b.claimant_total_income_2019"
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.claimant_total_income_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
           }
         ]
       },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.partial_stop_amount"
+          },
+          {
+            "op": "var",
+            "name": "b.partial_stop_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.income.lemma-stop-first",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）総所得金額等合計額が1円増えると、第一加算額一部支給停止額は減らない",
+      "vary": [
+        "claimant_total_income_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.claimant_total_income_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.claimant_total_income_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.first_addition_stop"
+          },
+          {
+            "op": "var",
+            "name": "b.first_addition_stop"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.income.lemma-stop-second",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）総所得金額等合計額が1円増えると、第二加算額一部支給停止額は減らない",
+      "vary": [
+        "claimant_total_income_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.claimant_total_income_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.claimant_total_income_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.second_addition_stop"
+          },
+          {
+            "op": "var",
+            "name": "b.second_addition_stop"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.income.lemma-stop-total",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）総所得金額等合計額が1円増えると、一部支給停止額の合計は減らない",
+      "lemmas": [
+        "monotonic.income.lemma-stop-base",
+        "monotonic.income.lemma-stop-first",
+        "monotonic.income.lemma-stop-second"
+      ],
+      "vary": [
+        "claimant_total_income_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.claimant_total_income_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.claimant_total_income_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.total_partial_stop"
+          },
+          {
+            "op": "var",
+            "name": "b.total_partial_stop"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.income.lemma-after-income",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）総所得金額等合計額が1円増えると、所得制限後の額は増えない",
+      "lemmas": [
+        "monotonic.income.lemma-stop-base",
+        "monotonic.income.lemma-stop-first",
+        "monotonic.income.lemma-stop-second",
+        "monotonic.income.lemma-stop-total"
+      ],
+      "vary": [
+        "claimant_total_income_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.claimant_total_income_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.claimant_total_income_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.amount_after_income"
+          },
+          {
+            "op": "var",
+            "name": "b.amount_after_income"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.income",
+      "kind": "policy",
+      "check_type": "monotonic",
+      "hypothesis": "他の事実を固定して本人の総所得金額等合計額が増えると、手当月額は増加しない",
+      "rationale": "総所得金額等合計額は整数（円）なので、1円増やしたときに手当月額が増えないことをすべての所得で示せば、推移律により任意の増加について成り立つ（整数上の帰納法）。監護等児童を3人までに広げたあと、任意の増加を直接扱う問いは300秒で判定できなかったため、この形に改め、一部支給停止額と所得制限後の額の単調性を補題として先に証明する。",
+      "vary": [
+        "claimant_total_income_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.claimant_total_income_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.claimant_total_income_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "lemmas": [
+        "monotonic.income.lemma-stop-base",
+        "monotonic.income.lemma-stop-first",
+        "monotonic.income.lemma-stop-second",
+        "monotonic.income.lemma-stop-total",
+        "monotonic.income.lemma-after-income"
+      ],
       "property": {
         "op": "ge",
         "args": [
@@ -389,26 +729,285 @@
       "expect": "PROPERTY_HOLDS"
     },
     {
-      "id": "monotonic.support",
-      "kind": "policy",
+      "id": "monotonic.support.lemma-stop-base",
+      "kind": "structural",
       "check_type": "monotonic",
-      "hypothesis": "他の事実を固定して養育費等の額が増えると、手当月額は増加しない",
+      "hypothesis": "（補題）養育費等の額が1円増えると、基本額一部支給停止額は減らない",
       "vary": [
         "support_received_2019"
       ],
       "assume": {
-        "op": "lt",
+        "op": "eq",
         "args": [
           {
             "op": "var",
-            "name": "a.support_received_2019"
+            "name": "b.support_received_2019"
           },
           {
-            "op": "var",
-            "name": "b.support_received_2019"
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.support_received_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
           }
         ]
       },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.partial_stop_amount"
+          },
+          {
+            "op": "var",
+            "name": "b.partial_stop_amount"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.support.lemma-stop-first",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）養育費等の額が1円増えると、第一加算額一部支給停止額は減らない",
+      "vary": [
+        "support_received_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.support_received_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.support_received_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.first_addition_stop"
+          },
+          {
+            "op": "var",
+            "name": "b.first_addition_stop"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.support.lemma-stop-second",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）養育費等の額が1円増えると、第二加算額一部支給停止額は減らない",
+      "vary": [
+        "support_received_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.support_received_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.support_received_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.second_addition_stop"
+          },
+          {
+            "op": "var",
+            "name": "b.second_addition_stop"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.support.lemma-stop-total",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）養育費等の額が1円増えると、一部支給停止額の合計は減らない",
+      "lemmas": [
+        "monotonic.support.lemma-stop-base",
+        "monotonic.support.lemma-stop-first",
+        "monotonic.support.lemma-stop-second"
+      ],
+      "vary": [
+        "support_received_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.support_received_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.support_received_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "le",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.total_partial_stop"
+          },
+          {
+            "op": "var",
+            "name": "b.total_partial_stop"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.support.lemma-after-income",
+      "kind": "structural",
+      "check_type": "monotonic",
+      "hypothesis": "（補題）養育費等の額が1円増えると、所得制限後の額は増えない",
+      "lemmas": [
+        "monotonic.support.lemma-stop-base",
+        "monotonic.support.lemma-stop-first",
+        "monotonic.support.lemma-stop-second",
+        "monotonic.support.lemma-stop-total"
+      ],
+      "vary": [
+        "support_received_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.support_received_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.support_received_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "property": {
+        "op": "ge",
+        "args": [
+          {
+            "op": "var",
+            "name": "a.amount_after_income"
+          },
+          {
+            "op": "var",
+            "name": "b.amount_after_income"
+          }
+        ]
+      },
+      "expect": "PROPERTY_HOLDS"
+    },
+    {
+      "id": "monotonic.support",
+      "kind": "policy",
+      "check_type": "monotonic",
+      "hypothesis": "他の事実を固定して養育費等の額が増えると、手当月額は増加しない",
+      "rationale": "養育費等の額は整数（円）なので、1円増やしたときに手当月額が増えないことをすべての額で示せば、推移律により任意の増加について成り立つ（整数上の帰納法）。監護等児童を3人までに広げたあと、任意の増加を直接扱う問いは判定できなかったため、この形に改めた。",
+      "vary": [
+        "support_received_2019"
+      ],
+      "assume": {
+        "op": "eq",
+        "args": [
+          {
+            "op": "var",
+            "name": "b.support_received_2019"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "op": "var",
+                "name": "a.support_received_2019"
+              },
+              {
+                "op": "const",
+                "value": 1,
+                "unit": "JPY/year"
+              }
+            ]
+          }
+        ]
+      },
+      "lemmas": [
+        "monotonic.support.lemma-stop-base",
+        "monotonic.support.lemma-stop-first",
+        "monotonic.support.lemma-stop-second",
+        "monotonic.support.lemma-stop-total",
+        "monotonic.support.lemma-after-income"
+      ],
       "property": {
         "op": "ge",
         "args": [

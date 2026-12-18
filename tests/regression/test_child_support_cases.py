@@ -117,6 +117,24 @@ def test_ineligible_examples() -> None:
                child_reason="other_parent_disabled")["eligibility"] == "eligible"
 
 
+@pytest.mark.parametrize("changes, expected", [
+    # derived: 53,350 − round10(18,741 + min(18,741, 5,000)) = 53,350 − 23,740
+    ({"n_children": 2, "child2_maintained_by_claimant": True}, 29610),
+    # derived: 2人目に子の加算がない → 第一順位児童は0円、第二順位児童 18,741 → 上限 5,000
+    ({"n_children": 2, "child2_maintained_by_claimant": False}, 48350),
+    # derived: 3人目の加算 75,000円（月額 6,250）が最も低い → 6,250 + 5,000 + 3,000 = 14,250
+    ({"n_children": 3, "child2_maintained_by_claimant": True, "child3_maintained_by_claimant": True}, 45210),
+])
+def test_multiple_children_after(changes: dict[str, Any], expected: int) -> None:
+    assert run(AFTER, **changes)["monthly_amount"] == expected
+
+
+def test_multiple_children_before_still_stopped() -> None:
+    # 改正前は子の加算を含む年金全体と比べるため、子が増えても全部停止のまま
+    assert run(BEFORE, n_children=3, child2_maintained_by_claimant=True,
+               child3_maintained_by_claimant=True)["monthly_amount"] == 0
+
+
 def test_generated_models_are_up_to_date() -> None:
     r = subprocess.run([sys.executable, str(ROOT / "tools/build_child_support_models.py"),
                         "--check"], capture_output=True, text=True)

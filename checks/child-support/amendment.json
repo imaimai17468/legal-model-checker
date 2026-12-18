@@ -85,6 +85,19 @@
             "args": [
               {
                 "op": "var",
+                "name": "n_children"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
                 "name": "new.eligibility"
               },
               {

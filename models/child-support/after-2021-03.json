@@ -53,6 +53,72 @@
         "child_disability_grade": {
           "op": "var",
           "name": "child_pension_disability_grade"
+        },
+        "child2_present": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "var",
+              "name": "n_children"
+            },
+            {
+              "op": "const",
+              "value": 2
+            }
+          ]
+        },
+        "child2_maintained": {
+          "op": "var",
+          "name": "child2_maintained_by_claimant"
+        },
+        "child2_birth_year": {
+          "op": "var",
+          "name": "child2_birth_year"
+        },
+        "child2_birth_month": {
+          "op": "var",
+          "name": "child2_birth_month"
+        },
+        "child2_birth_day": {
+          "op": "var",
+          "name": "child2_birth_day"
+        },
+        "child2_disability_grade": {
+          "op": "var",
+          "name": "child2_pension_disability_grade"
+        },
+        "child3_present": {
+          "op": "ge",
+          "args": [
+            {
+              "op": "var",
+              "name": "n_children"
+            },
+            {
+              "op": "const",
+              "value": 3
+            }
+          ]
+        },
+        "child3_maintained": {
+          "op": "var",
+          "name": "child3_maintained_by_claimant"
+        },
+        "child3_birth_year": {
+          "op": "var",
+          "name": "child3_birth_year"
+        },
+        "child3_birth_month": {
+          "op": "var",
+          "name": "child3_birth_month"
+        },
+        "child3_birth_day": {
+          "op": "var",
+          "name": "child3_birth_day"
+        },
+        "child3_disability_grade": {
+          "op": "var",
+          "name": "child3_pension_disability_grade"
         }
       },
       "sources": [
@@ -178,6 +244,62 @@
       "interpretation": "令和2年4月以降の手当額 43,160円。",
       "review_status": "source_checked"
     },
+    "act-5-2": {
+      "kind": "statute",
+      "law_id": "336AC0000000238",
+      "law_title": "児童扶養手当法",
+      "revision_id": "336AC0000000238_20210301_502AC0000000040",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:56+00:00",
+      "location": "児童扶養手当法第5条第2項",
+      "quote": [
+        "（以下「監護等児童」という。）が二人以上である父、母又は養育者に支給する手当の額は、前項の規定にかかわらず",
+        "基本額対象監護等児童及び第一加算額対象監護等児童以外の監護等児童をいう。"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336AC0000000238_20210301_502AC0000000040",
+      "file": "child-support/after-2021-03/336AC0000000238_20210301_502AC0000000040.xml",
+      "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
+      "interpretation": "監護等児童が2人以上のときの加算額。2人目は第一加算額、3人目以降は1人につき第二加算額。",
+      "review_status": "source_checked"
+    },
+    "order-2-2-add": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第2条の2第2項・第3項",
+      "quote": [
+        "法第五条第二項第一号中「一万円」とあるのは、「一万百九十円」と読み替えて",
+        "法第五条第二項第二号中「六千円」とあるのは、「六千百十円」と読み替えて"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "令和2年4月以降の加算額。第一加算額 10,190円、第二加算額 6,110円。",
+      "review_status": "source_checked"
+    },
+    "order-2-4-45": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第2条の4第2項（表）・第4項・第5項",
+      "quote": [
+        "基本額一部支給停止額に第一加算額一部支給停止額を加えて得た額",
+        "〇・〇〇三五五二四を乗じて得た額",
+        "〇・〇〇二一二五九を乗じて得た額",
+        "次項及び第五項において同じ。"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "監護等児童が2人以上のときの一部支給停止額。控除額は第3項と同じ（次項及び第五項において同じ）。",
+      "review_status": "source_checked"
+    },
     "act-7-1": {
       "kind": "statute",
       "law_id": "336AC0000000238",
@@ -256,7 +378,7 @@
       "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
       "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
       "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
-      "interpretation": "一部支給の所得上限（これ以上は全部停止）。監護等児童1人は基本額一部支給停止額のみ。",
+      "interpretation": "一部支給の所得上限（これ以上は全部停止）。一部支給停止額は監護等児童の数に応じて第四欄の額を用いる。",
       "review_status": "source_checked"
     },
     "order-2-4-3": {
@@ -357,8 +479,14 @@
     },
     "asm-scope": {
       "kind": "model_assumption",
-      "title": "MVPの対象: 国内居住、対象児童1人、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。",
-      "interpretation": "MVPの対象: 国内居住、対象児童1人、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。",
+      "title": "MVPの対象: 国内居住、監護等児童は3人まで、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。",
+      "interpretation": "MVPの対象: 国内居住、監護等児童は3人まで、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。",
+      "review_status": "interpretation_review_needed"
+    },
+    "asm-multi-child": {
+      "kind": "model_assumption",
+      "title": "支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実として入力する。2人目以降の児童は監護等児童であるものとし、子の加算の判定に要る事実（生年月日、生計維持、障害等級）だけを入力する。",
+      "interpretation": "支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実として入力する。2人目以降の児童は監護等児童であるものとし、子の加算の判定に要る事実（生年月日、生計維持、障害等級）だけを入力する。",
       "review_status": "interpretation_review_needed"
     },
     "cfa-qa": {
@@ -404,6 +532,26 @@
       "sha256": "01ab5c7c8a292967816a33fd493a0f6b983c4700d200d5b755c8820fd6006874",
       "interpretation": "子の加算部分に限った支給制限。",
       "review_status": "source_checked"
+    },
+    "order-6-6-caps": {
+      "kind": "regulation",
+      "law_id": "336CO0000000405",
+      "law_title": "児童扶養手当法施行令",
+      "revision_id": "336CO0000000405_20210301_502CO0000000318",
+      "effective_from": "2021-03-01",
+      "retrieved_at": "2026-12-18T02:07:57+00:00",
+      "location": "児童扶養手当法施行令第6条の6第2項第3号",
+      "quote": [
+        "イに規定する児童別障害基礎年金等加算額は、支給要件該当児童ごとの障害基礎年金等の給付（法第十三条の二第三項に規定する加算に係る部分に限る。）の額を合算して計算する。",
+        "第一順位児童（支給要件該当児童のうちロ本文の規定によつて計算した児童別障害基礎年金等加算額が最も低い額である者",
+        "五千円",
+        "三千円"
+      ],
+      "url": "https://laws.e-gov.go.jp/api/2/law_file/xml/336CO0000000405_20210301_502CO0000000318",
+      "file": "child-support/after-2021-03/336CO0000000405_20210301_502CO0000000318.xml",
+      "sha256": "f635b884a7f038f903cb6a9e6fc8b7d67293206d1ea8ff9a8fdcac40b8c5b83f",
+      "interpretation": "児童別の子の加算額（月額）を低い順に並べ、最も低い児童は上限なし、次の児童は5,000円、それ以外は3,000円を上限として合算する。第2号の十二で除す計算は児童ごとに行うと解した。",
+      "review_status": "interpretation_review_needed"
     },
     "order-6-6": {
       "kind": "regulation",
@@ -539,6 +687,17 @@
         "asm-external"
       ],
       "description": "児童と生計を同じくする"
+    },
+    "n_children": {
+      "type": "Int",
+      "min": 1,
+      "max": 3,
+      "origin": "external_fact",
+      "sources": [
+        "act-5-2",
+        "asm-multi-child"
+      ],
+      "description": "監護等児童の数（第5条第2項）"
     },
     "child_birth_year": {
       "type": "Int",
@@ -812,6 +971,68 @@
         "act-7-1"
       ]
     },
+    "child2_birth_year": {
+      "type": "Int",
+      "min": 1990,
+      "max": 2021
+    },
+    "child2_birth_month": {
+      "type": "Int",
+      "min": 1,
+      "max": 12
+    },
+    "child2_birth_day": {
+      "type": "Int",
+      "min": 1,
+      "max": 31
+    },
+    "child2_maintained_by_claimant": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-multi-child"
+      ],
+      "description": "2人目の児童が国民年金法上、受給資格者によって生計を維持されている"
+    },
+    "child2_pension_disability_grade": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-multi-child"
+      ],
+      "description": "2人目の児童が国民年金法の障害等級に該当する障害の状態にある"
+    },
+    "child3_birth_year": {
+      "type": "Int",
+      "min": 1990,
+      "max": 2021
+    },
+    "child3_birth_month": {
+      "type": "Int",
+      "min": 1,
+      "max": 12
+    },
+    "child3_birth_day": {
+      "type": "Int",
+      "min": 1,
+      "max": 31
+    },
+    "child3_maintained_by_claimant": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-multi-child"
+      ],
+      "description": "3人目の児童が国民年金法上、受給資格者によって生計を維持されている"
+    },
+    "child3_pension_disability_grade": {
+      "type": "Bool",
+      "origin": "external_fact",
+      "sources": [
+        "asm-multi-child"
+      ],
+      "description": "3人目の児童が国民年金法の障害等級に該当する障害の状態にある"
+    },
     "dbp_right_date": {
       "type": "Int",
       "unit": "YYYYMMDD",
@@ -874,6 +1095,38 @@
         "order-2-4-1"
       ]
     },
+    "first_addition": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "value": 10190,
+      "sources": [
+        "act-5-2",
+        "order-2-2-add"
+      ]
+    },
+    "second_addition": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "value": 6110,
+      "sources": [
+        "act-5-2",
+        "order-2-2-add"
+      ]
+    },
+    "first_addition_rate": {
+      "type": "Rational",
+      "value": "0.0035524",
+      "sources": [
+        "order-2-4-45"
+      ]
+    },
+    "second_addition_rate": {
+      "type": "Rational",
+      "value": "0.0021259",
+      "sources": [
+        "order-2-4-45"
+      ]
+    },
     "partial_rate": {
       "type": "Rational",
       "value": "0.0230559",
@@ -926,6 +1179,22 @@
       "value": 2360000,
       "sources": [
         "order-2-4-8"
+      ]
+    },
+    "second_rank_cap": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "value": 5000,
+      "sources": [
+        "order-6-6-caps"
+      ]
+    },
+    "other_rank_cap": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "value": 3000,
+      "sources": [
+        "order-6-6-caps"
       ]
     },
     "transition_enforcement_date": {
@@ -1241,6 +1510,574 @@
                       {
                         "op": "const",
                         "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-birth-date-2",
+      "reason": "暦上存在する生年月日に限る",
+      "sources": [
+        "asm-month"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_day"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child2_birth_day"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child2_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "child2_birth_year"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child2_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child2_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child2_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.valid-birth-date-3",
+      "reason": "暦上存在する生年月日に限る",
+      "sources": [
+        "asm-month"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_month"
+              },
+              {
+                "op": "const",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_day"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "args": [
+              {
+                "op": "var",
+                "name": "child3_birth_day"
+              },
+              {
+                "op": "ite",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child3_birth_month"
+                      },
+                      {
+                        "op": "const",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "mod",
+                                "args": [
+                                  {
+                                    "op": "var",
+                                    "name": "child3_birth_year"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 4
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "const",
+                                "value": 0
+                              }
+                            ]
+                          },
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "neq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child3_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 100
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "eq",
+                                "args": [
+                                  {
+                                    "op": "mod",
+                                    "args": [
+                                      {
+                                        "op": "var",
+                                        "name": "child3_birth_year"
+                                      },
+                                      {
+                                        "op": "const",
+                                        "value": 400
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "const",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 29
+                      },
+                      {
+                        "op": "const",
+                        "value": 28
+                      }
+                    ]
+                  },
+                  {
+                    "op": "ite",
+                    "args": [
+                      {
+                        "op": "or",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 4
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 6
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 9
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child3_birth_month"
+                              },
+                              {
+                                "op": "const",
+                                "value": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "const",
+                        "value": 30
+                      },
+                      {
+                        "op": "const",
+                        "value": 31
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc.absent-children-normalized",
+      "reason": "監護等児童の数を超える番号の児童の事実は使わないので、偽に固定する（入力の正規化）",
+      "sources": [
+        "asm-multi-child"
+      ],
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "implies",
+            "args": [
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "n_children"
+                  },
+                  {
+                    "op": "const",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child2_maintained_by_claimant"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child2_pension_disability_grade"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "implies",
+            "args": [
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "n_children"
+                  },
+                  {
+                    "op": "const",
+                    "value": 3
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child3_maintained_by_claimant"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child3_pension_disability_grade"
                       }
                     ]
                   }
@@ -3644,12 +4481,269 @@
         ]
       }
     },
+    "allowance_amount": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "act-5-1",
+        "act-5-2",
+        "order-2-2",
+        "order-2-2-add"
+      ],
+      "description": "手当の額（第5条。監護等児童の数に応じた加算を含む）",
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "var",
+            "name": "allowance_full"
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "n_children"
+                  },
+                  {
+                    "op": "const",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "first_addition"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "n_children"
+                  },
+                  {
+                    "op": "const",
+                    "value": 3
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "second_addition"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "first_addition_stop": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-2-4-45"
+      ],
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "reunit",
+            "args": [
+              {
+                "op": "round",
+                "mode": "half_up",
+                "step": 10,
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "first_addition_rate"
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "income_amount"
+                          },
+                          {
+                            "op": "var",
+                            "name": "limit_full"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "to": "JPY/month",
+            "reason": "施行令第2条の4第4項・第5項は年額の所得に率を乗じた額を月額の一部支給停止額とする",
+            "sources": [
+              "order-2-4-45"
+            ]
+          },
+          {
+            "op": "var",
+            "name": "partial_add"
+          }
+        ]
+      }
+    },
+    "second_addition_stop": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-2-4-45"
+      ],
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "reunit",
+            "args": [
+              {
+                "op": "round",
+                "mode": "half_up",
+                "step": 10,
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "second_addition_rate"
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "income_amount"
+                          },
+                          {
+                            "op": "var",
+                            "name": "limit_full"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "to": "JPY/month",
+            "reason": "施行令第2条の4第4項・第5項は年額の所得に率を乗じた額を月額の一部支給停止額とする",
+            "sources": [
+              "order-2-4-45"
+            ]
+          },
+          {
+            "op": "var",
+            "name": "partial_add"
+          }
+        ]
+      }
+    },
+    "total_partial_stop": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-2-4-2",
+        "order-2-4-45"
+      ],
+      "description": "施行令第2条の4第2項の表の第四欄（監護等児童の数に応じた一部支給停止額）",
+      "expr": {
+        "op": "add",
+        "args": [
+          {
+            "op": "var",
+            "name": "partial_stop_amount"
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "ge",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "n_children"
+                  },
+                  {
+                    "op": "const",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "first_addition_stop"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "n_children"
+                  },
+                  {
+                    "op": "const",
+                    "value": 3
+                  }
+                ]
+              },
+              {
+                "op": "var",
+                "name": "second_addition_stop"
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "unit": "JPY/month"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "amount_after_income": {
       "type": "Int",
       "unit": "JPY/month",
       "sources": [
         "act-9-1",
-        "order-2-4-3"
+        "order-2-4-3",
+        "order-2-4-45"
       ],
       "expr": {
         "op": "ite",
@@ -3669,7 +4763,7 @@
           },
           {
             "op": "var",
-            "name": "allowance_full"
+            "name": "allowance_amount"
           },
           {
             "op": "ite",
@@ -3692,11 +4786,11 @@
                 "args": [
                   {
                     "op": "var",
-                    "name": "allowance_full"
+                    "name": "allowance_amount"
                   },
                   {
                     "op": "var",
-                    "name": "partial_stop_amount"
+                    "name": "total_partial_stop"
                   }
                 ]
               },
@@ -3822,7 +4916,7 @@
           },
           {
             "op": "var",
-            "name": "allowance_full"
+            "name": "allowance_amount"
           }
         ]
       }
@@ -3837,11 +4931,309 @@
         "name": "pension_can_receive"
       }
     },
+    "child1_addition_monthly": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-6-6",
+        "order-6-6-caps"
+      ],
+      "description": "1人目の児童の児童別障害基礎年金等加算額（上限をかける前）",
+      "expr": {
+        "op": "div",
+        "args": [
+          {
+            "op": "reunit",
+            "args": [
+              {
+                "op": "var",
+                "name": "pension.child1_addition_annual"
+              }
+            ],
+            "to": "JPY/month",
+            "reason": "施行令第6条の6第2項第2号: 年額を十二で除して月額とする",
+            "sources": [
+              "order-6-6"
+            ]
+          },
+          {
+            "op": "const",
+            "value": 12
+          }
+        ]
+      }
+    },
+    "child2_addition_monthly": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-6-6",
+        "order-6-6-caps"
+      ],
+      "description": "2人目の児童の児童別障害基礎年金等加算額（上限をかける前）",
+      "expr": {
+        "op": "div",
+        "args": [
+          {
+            "op": "reunit",
+            "args": [
+              {
+                "op": "var",
+                "name": "pension.child2_addition_annual"
+              }
+            ],
+            "to": "JPY/month",
+            "reason": "施行令第6条の6第2項第2号: 年額を十二で除して月額とする",
+            "sources": [
+              "order-6-6"
+            ]
+          },
+          {
+            "op": "const",
+            "value": 12
+          }
+        ]
+      }
+    },
+    "child3_addition_monthly": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-6-6",
+        "order-6-6-caps"
+      ],
+      "description": "3人目の児童の児童別障害基礎年金等加算額（上限をかける前）",
+      "expr": {
+        "op": "div",
+        "args": [
+          {
+            "op": "reunit",
+            "args": [
+              {
+                "op": "var",
+                "name": "pension.child3_addition_annual"
+              }
+            ],
+            "to": "JPY/month",
+            "reason": "施行令第6条の6第2項第2号: 年額を十二で除して月額とする",
+            "sources": [
+              "order-6-6"
+            ]
+          },
+          {
+            "op": "const",
+            "value": 12
+          }
+        ]
+      }
+    },
+    "capped_addition_total": {
+      "type": "Int",
+      "unit": "JPY/month",
+      "sources": [
+        "order-6-6-caps"
+      ],
+      "description": "児童別障害基礎年金等加算額を低い順に並べ、第一順位児童は上限なし、第二順位児童は5,000円、それ以外は3,000円を上限として合算した額",
+      "expr": {
+        "op": "ite",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "var",
+                "name": "n_children"
+              },
+              {
+                "op": "const",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "var",
+            "name": "child1_addition_monthly"
+          },
+          {
+            "op": "ite",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "var",
+                    "name": "n_children"
+                  },
+                  {
+                    "op": "const",
+                    "value": 2
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child1_addition_monthly"
+                      },
+                      {
+                        "op": "var",
+                        "name": "child2_addition_monthly"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child1_addition_monthly"
+                          },
+                          {
+                            "op": "var",
+                            "name": "child2_addition_monthly"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "name": "second_rank_cap"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "child1_addition_monthly"
+                      },
+                      {
+                        "op": "var",
+                        "name": "child2_addition_monthly"
+                      },
+                      {
+                        "op": "var",
+                        "name": "child3_addition_monthly"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "add",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child1_addition_monthly"
+                              },
+                              {
+                                "op": "var",
+                                "name": "child2_addition_monthly"
+                              },
+                              {
+                                "op": "var",
+                                "name": "child3_addition_monthly"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "min",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child1_addition_monthly"
+                              },
+                              {
+                                "op": "var",
+                                "name": "child2_addition_monthly"
+                              },
+                              {
+                                "op": "var",
+                                "name": "child3_addition_monthly"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "max",
+                            "args": [
+                              {
+                                "op": "var",
+                                "name": "child1_addition_monthly"
+                              },
+                              {
+                                "op": "var",
+                                "name": "child2_addition_monthly"
+                              },
+                              {
+                                "op": "var",
+                                "name": "child3_addition_monthly"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "name": "second_rank_cap"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "var",
+                            "name": "child1_addition_monthly"
+                          },
+                          {
+                            "op": "var",
+                            "name": "child2_addition_monthly"
+                          },
+                          {
+                            "op": "var",
+                            "name": "child3_addition_monthly"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "var",
+                        "name": "other_rank_cap"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
     "pension_compared_monthly": {
       "type": "Int",
       "unit": "JPY/month",
       "sources": [
-        "order-6-6"
+        "order-6-6",
+        "order-6-6-caps"
       ],
       "description": "障害基礎年金等加算額（子の加算部分の月額相当）",
       "expr": {
@@ -3850,27 +5242,8 @@
         "step": 10,
         "args": [
           {
-            "op": "div",
-            "args": [
-              {
-                "op": "reunit",
-                "args": [
-                  {
-                    "op": "var",
-                    "name": "pension.child_addition_annual"
-                  }
-                ],
-                "to": "JPY/month",
-                "reason": "施行令第6条の6第2項第2号: 年額を十二で除して月額とする",
-                "sources": [
-                  "order-6-6"
-                ]
-              },
-              {
-                "op": "const",
-                "value": 12
-              }
-            ]
+            "op": "var",
+            "name": "capped_addition_total"
           }
         ]
       }
@@ -5542,6 +6915,7 @@
     "income_restriction",
     "obligor_restriction",
     "pension_adjustment",
+    "allowance_amount",
     "income_amount",
     "amount_after_income",
     "pension_compared_monthly",
@@ -5552,9 +6926,10 @@
   "assumptions": [
     {
       "id": "A-1",
-      "text": "対象児童は1人（監護等児童1人、加算額なし）。",
+      "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
       "sources": [
-        "asm-scope"
+        "asm-scope",
+        "asm-multi-child"
       ]
     },
     {
@@ -5611,7 +6986,7 @@
     },
     {
       "id": "U-4",
-      "text": "養育者、複数児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+      "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
       "excluded_by": null
     }
   ]

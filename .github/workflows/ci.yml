@@ -29,7 +29,8 @@ jobs:
       - name: Check suites with expectations
         run: |
           uv run lmc check models/child-support/after-2021-03.json --suite checks/child-support/structural.json --suite checks/child-support/temporal.json --ci
-          uv run lmc check models/child-support/before-2021-03.json --suite checks/child-support/structural.json --ci
+          uv run lmc check models/child-support/before-2021-03.json --suite checks/child-support/structural.json --suite checks/child-support/multi-child.json --ci
+          uv run lmc check models/child-support/after-2021-03.json --suite checks/child-support/multi-child.json --ci
           uv run lmc diff models/child-support/before-2021-03.json models/child-support/after-2021-03.json --suite checks/child-support/amendment.json --mode controlled --ci
       - name: Replay golden results
         run: uv run lmc replay --strict reports/golden/*.json

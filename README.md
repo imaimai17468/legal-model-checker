@@ -108,6 +108,14 @@ uv run lmc fetch --law-id 336AC0000000238 --as-of 2021-03-01 --snapshot after-20
 | `amendment.unaffected` | PROPERTY_HOLDS | 障害基礎年金を受けない対照群では変化しない |
 | `struct.reachability`（改正前） | COUNTEREXAMPLE | 改正前は年金月額相当が常に手当額を上回り、施行令第6条の4の一部制限は到達不能（公式Q&Aの説明と整合） |
 
+監護等児童が複数の場合については、児童扶養手当法第13条の2第4項が政令に求める性質（監護等児童が2人以上の受給資格者の手当額が、1人の場合を下回らない）を検証した。結果は次のとおり。
+
+| チェック | 結果 | 内容 |
+|---|---|---|
+| `multi.13-2-4` | PROPERTY_HOLDS | 監護等児童3人までの範囲で、改正後の施行令は第13条の2第4項の性質を満たす |
+| `multi.13-2-4-margin` | COUNTEREXAMPLE | 2人の手当月額と1人の手当月額の差が100円未満（90円）になる事例がある |
+| `multi.third-child-smaller-reduction` | WITNESS | 3人とも子の加算の対象のとき、子の加算による減額（14,250円）が1人の場合（18,740円）より小さい |
+
 すべての結果と DoD の対応は [docs/results.md](docs/results.md) にある。
 
 ## ディレクトリ

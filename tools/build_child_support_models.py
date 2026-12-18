@@ -174,9 +174,15 @@ def model_assumption(text: str) -> dict[str, Any]:
 
 # --- pension model -----------------------------------------------------------------------------
 
-def birth_fy_reach18(prefix: str = "") -> dict[str, Any]:
-    by, bm, bd = V(prefix + "child_birth_year"), V(prefix + "child_birth_month"), V(
-        prefix + "child_birth_day")
+def child_fields(i: int) -> tuple[str, str, str]:
+    """Input names of the birth date of the i-th child (child 1 keeps the original names)."""
+    base = "child" if i == 1 else f"child{i}"
+    return f"{base}_birth_year", f"{base}_birth_month", f"{base}_birth_day"
+
+
+def birth_fy_reach18(prefix: str = "", i: int = 1) -> dict[str, Any]:
+    y, m, d = child_fields(i)
+    by, bm, bd = V(prefix + y), V(prefix + m), V(prefix + d)
     early = OR(op("lt", bm, C(4)), AND(EQ(bm, C(4)), EQ(bd, C(1))))
     return op("sub", op("add", by, C(18)), ITE(early, C(1), C(0)))
 
@@ -186,10 +192,10 @@ def fiscal_year_of_month(ym: Any) -> dict[str, Any]:
     return op("sub", year, ITE(op("lt", op("mod", ym, C(100)), C(4)), C(1), C(0)))
 
 
-def under20_at_month_start(ym: Any, prefix: str = "") -> dict[str, Any]:
+def under20_at_month_start(ym: Any, prefix: str = "", i: int = 1) -> dict[str, Any]:
     # 二十歳に達する日（誕生日の前日）より前 ⇔ 月初日の翌日 < 20回目の誕生日
-    by, bm, bd = V(prefix + "child_birth_year"), V(prefix + "child_birth_month"), V(
-        prefix + "child_birth_day")
+    y, m, d = child_fields(i)
+    by, bm, bd = V(prefix + y), V(prefix + m), V(prefix + d)
     birthday20 = op("add", op("mul", C(10000), op("add", by, C(20))), op("mul", C(100), bm), bd)
     month_day2 = op("add", op("mul", C(100), op("reunit", ym, to="1",
                                                   reason="YYYYMM を日付整数比較に用いるため単位を外す")),
@@ -244,7 +250,8 @@ def pension_model() -> dict[str, Any]:
                               "七百円に改定率を乗じて得た額とし、それらの額に五十円未満の端数が生じたときは、これを切り"
                               "捨て、五十円以上百円未満の端数が生じたときは、これを百円に切り上げるものとする。）を加算"
                               "した額とする。",
-                              "子の加算。MVPは子1人のため224,700円×改定率（子の加算用）。生計維持は外部の認定済み事実。",
+                              "子の加算。2人までは224,700円×改定率、3人目以降は74,900円×改定率（子の加算用の改定率）。"
+                              "生計維持は外部の認定済み事実。",
                               review="interpretation_review_needed"),
         "kaitei-r2": statute(snap, KAITEI, "国民年金法による改定率の改定等に関する政令 第1条",
                              "令和二年度における国民年金法第二十七条に規定する改定率は、一・〇〇一とする。",
@@ -256,6 +263,9 @@ def pension_model() -> dict[str, Any]:
             "対象月の判定は月の初日時点で行う。"),
         "asm-external": model_assumption(
             "障害等級認定、受給権の有無、支給停止の有無、生計維持は外部の認定済み事実として入力する。"),
+        "asm-addition-order": model_assumption(
+            "第33条の2第1項は2人までの子に224,700円×改定率を加算すると定めるが、どの子に当てるかは定めない。"
+            "番号の小さい加算対象の子から割り当てる。子ごとの額の多重集合は割り当て方によらない。"),
     }
     inputs = {
         "judgment_month": {"type": "Int", "unit": YM, "min": 202004, "max": 202103,
@@ -279,11 +289,28 @@ def pension_model() -> dict[str, Any]:
                                    "sources": ["asm-external"],
                                    "description": "子が障害等級（1級・2級）に該当する障害の状態にある"},
     }
+    for i in (2, 3):
+        y, m, d = child_fields(i)
+        inputs[f"child{i}_present"] = {"type": "Bool", "origin": "external_fact",
+                                       "sources": ["asm-external"],
+                                       "description": f"{i}人目の子がいる"}
+        inputs[f"child{i}_maintained"] = {"type": "Bool", "origin": "external_fact",
+                                          "sources": ["asm-external"],
+                                          "description": f"{i}人目の子が受給権者によって生計を維持されている"}
+        inputs[y] = {"type": "Int", "min": 1990, "max": 2021}
+        inputs[m] = {"type": "Int", "min": 1, "max": 12}
+        inputs[d] = {"type": "Int", "min": 1, "max": 31}
+        inputs[f"child{i}_disability_grade"] = {"type": "Bool", "origin": "external_fact",
+                                                "sources": ["asm-external"],
+                                                "description": f"{i}人目の子が障害等級に該当する障害の状態にある"}
     constants = {
         "base_amount_statute": {"type": "Int", "unit": JPY_Y, "value": 780900,
                                 "sources": ["npa-33-1"]},
         "child_addition_statute": {"type": "Int", "unit": JPY_Y, "value": 224700,
                                    "sources": ["npa-33-2-1"]},
+        "child_addition_third_statute": {"type": "Int", "unit": JPY_Y, "value": 74900,
+                                         "sources": ["npa-33-2-1"],
+                                         "description": "3人目以降の子の加算（改定率を乗じる前）"},
         "kaitei_ritsu": {"type": "Rational", "value": "1.001", "sources": ["kaitei-r2"]},
         "kaitei_ritsu_child": {"type": "Rational", "value": "1.001",
                                "sources": ["kaitei-r2", "mhlw-2020-press", "mhlw-2020-amounts"],
@@ -313,23 +340,61 @@ def pension_model() -> dict[str, Any]:
             "expr": AND(V("receivable"), V("child_maintained"),
                         OR(V("child_within_18_fy"),
                            AND(V("child_under_20"), V("child_disability_grade"))))},
-        "child_addition_annual": {
+        "addition_amount_first_two": {
             "type": "Int", "unit": JPY_Y, "sources": ["npa-33-2-1", "kaitei-r2"],
-            "expr": ITE(V("addition_for_child"),
-                        ROUND(op("mul", V("child_addition_statute"), V("kaitei_ritsu_child")), 100,
-                              "half_up"),
+            "expr": ROUND(op("mul", V("child_addition_statute"), V("kaitei_ritsu_child")), 100,
+                          "half_up")},
+        "addition_amount_third": {
+            "type": "Int", "unit": JPY_Y, "sources": ["npa-33-2-1", "kaitei-r2"],
+            "expr": ROUND(op("mul", V("child_addition_third_statute"), V("kaitei_ritsu_child")), 100,
+                          "half_up")},
+    }
+    for i in (2, 3):
+        derived[f"child{i}_fy_reach18"] = {"type": "Int", "sources": ["npa-33-2-1", "asm-age"],
+                                           "expr": birth_fy_reach18(i=i)}
+        derived[f"child{i}_within_18_fy"] = {
+            "type": "Bool", "sources": ["npa-33-2-1", "asm-age"],
+            "expr": op("le", V("judgment_fy"), V(f"child{i}_fy_reach18"))}
+        derived[f"child{i}_under_20"] = {"type": "Bool", "sources": ["npa-33-2-1", "asm-age"],
+                                         "expr": under20_at_month_start(V("judgment_month"), i=i)}
+        derived[f"addition_for_child{i}"] = {
+            "type": "Bool", "sources": ["npa-33-2-1"],
+            "expr": AND(V("receivable"), V(f"child{i}_present"), V(f"child{i}_maintained"),
+                        OR(V(f"child{i}_within_18_fy"),
+                           AND(V(f"child{i}_under_20"), V(f"child{i}_disability_grade"))))}
+    # そのうち二人までは224,700円×改定率、3人目以降は74,900円×改定率。加算対象の子に番号順で割り当てる
+    # （どの子に割り当てても額の多重集合は同じ。asm-addition-order）。
+    derived.update({
+        "child1_addition_annual": {
+            "type": "Int", "unit": JPY_Y, "sources": ["npa-33-2-1"],
+            "expr": ITE(V("addition_for_child"), V("addition_amount_first_two"), C(0, JPY_Y))},
+        "child2_addition_annual": {
+            "type": "Int", "unit": JPY_Y, "sources": ["npa-33-2-1"],
+            "expr": ITE(V("addition_for_child2"), V("addition_amount_first_two"), C(0, JPY_Y))},
+        "child3_addition_annual": {
+            "type": "Int", "unit": JPY_Y, "sources": ["npa-33-2-1", "asm-addition-order"],
+            "expr": ITE(V("addition_for_child3"),
+                        ITE(AND(V("addition_for_child"), V("addition_for_child2")),
+                            V("addition_amount_third"), V("addition_amount_first_two")),
                         C(0, JPY_Y))},
+        "child_addition_annual": {
+            "type": "Int", "unit": JPY_Y, "sources": ["npa-33-2-1"],
+            "description": "子の加算の合計（年額）",
+            "expr": op("add", V("child1_addition_annual"), V("child2_addition_annual"),
+                       V("child3_addition_annual"))},
         "total_annual": {"type": "Int", "unit": JPY_Y, "sources": ["npa-33-2-1"],
                          "expr": op("add", V("basic_annual"), V("child_addition_annual"))},
+    })
+    derived.update({
         "can_receive": {"type": "Bool", "sources": ["asm-external"],
                         "expr": AND(V("receivable"), NOT(V("fully_suspended")))},
-    }
+    })
     return {
         "schema_version": 1,
         "model_id": "national-pension-disability-basic",
         "version_id": "fy2020",
         "kind": "statute",
-        "description": "国民年金法 障害基礎年金の年額と子の加算（令和2年度、子1人）。"
+        "description": "国民年金法 障害基礎年金の年額と子の加算（令和2年度、子3人まで）。"
                        "児童扶養手当モデルから import される。",
         "effective_period": {"from": "2020-04-01", "to": "2021-03-31"},
         "judgment_input": "judgment_month",
@@ -342,18 +407,26 @@ def pension_model() -> dict[str, Any]:
              "expr": valid_date_parts("child_birth_year", "child_birth_month", "child_birth_day")},
             {"id": "dc.no-partial-suspension", "reason": "一部支給停止（第36条の3等）はMVP対象外",
              "sources": ["asm-external"], "expr": NOT(V("partially_suspended"))},
+            {"id": "dc.valid-birth-date-2", "reason": "暦上存在する生年月日に限る", "sources": ["asm-age"],
+             "expr": valid_date_parts(*child_fields(2))},
+            {"id": "dc.valid-birth-date-3", "reason": "暦上存在する生年月日に限る", "sources": ["asm-age"],
+             "expr": valid_date_parts(*child_fields(3))},
+            {"id": "dc.child3-needs-child2", "reason": "3人目の子がいるときは2人目の子もいる（入力の正規化）",
+             "sources": ["asm-external"],
+             "expr": op("implies", V("child3_present"), V("child2_present"))},
         ],
         "derived": derived,
         "outputs": ["basic_annual", "child_addition_annual", "total_annual", "can_receive",
-                    "addition_for_child"],
+                    "addition_for_child", "child1_addition_annual", "child2_addition_annual",
+                    "child3_addition_annual"],
         "assumptions": [
-            {"id": "A-pension-1", "text": "子は1人。子の加算は第1子の額（224,700円×改定率）のみ。",
-             "sources": ["npa-33-2-1"]},
+            {"id": "A-pension-1", "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+             "sources": ["npa-33-2-1", "asm-addition-order"]},
             {"id": "A-pension-2", "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
              "sources": ["mhlw-2020-press"]},
         ],
         "unsupported_cases": [
-            {"id": "U-pension-1", "text": "第3子以降の加算、複数の子", "excluded_by": None},
+            {"id": "U-pension-1", "text": "4人以上の子", "excluded_by": None},
             {"id": "U-pension-2", "text": "一部支給停止（20歳前障害の所得制限等）",
              "excluded_by": "dc.no-partial-suspension"},
         ],
@@ -398,6 +471,22 @@ def child_support_model(variant: str) -> dict[str, Any]:
                              "令和二年四月以降の月分の児童扶養手当（以下「手当」という。）については、法第五条第一項中"
                              "「四万千百円」とあるのは、「四万三千百六十円」と読み替えて",
                              "令和2年4月以降の手当額 43,160円。", kind="regulation"),
+        "act-5-2": statute(snap, ACT, "児童扶養手当法第5条第2項",
+                           ["（以下「監護等児童」という。）が二人以上である父、母又は養育者に支給する手当の額は、前項の規定にかかわらず",
+                            "基本額対象監護等児童及び第一加算額対象監護等児童以外の監護等児童をいう。"],
+                           "監護等児童が2人以上のときの加算額。2人目は第一加算額、3人目以降は1人につき第二加算額。"),
+        "order-2-2-add": statute(snap, ORDER, "児童扶養手当法施行令第2条の2第2項・第3項",
+                                 ["法第五条第二項第一号中「一万円」とあるのは、「一万百九十円」と読み替えて",
+                                  "法第五条第二項第二号中「六千円」とあるのは、「六千百十円」と読み替えて"],
+                                 "令和2年4月以降の加算額。第一加算額 10,190円、第二加算額 6,110円。",
+                                 kind="regulation"),
+        "order-2-4-45": statute(snap, ORDER, "児童扶養手当法施行令第2条の4第2項（表）・第4項・第5項",
+                                ["基本額一部支給停止額に第一加算額一部支給停止額を加えて得た額",
+                                 "〇・〇〇三五五二四を乗じて得た額",
+                                 "〇・〇〇二一二五九を乗じて得た額",
+                                 "次項及び第五項において同じ。"],
+                                "監護等児童が2人以上のときの一部支給停止額。控除額は第3項と同じ（次項及び第五項において同じ）。",
+                                kind="regulation"),
         "act-7-1": statute(snap, ACT, "児童扶養手当法第7条第1項",
                            "手当の支給は、受給資格者が前条の規定による認定の請求をした日の属する月の翌月",
                            "支給開始月。"),
@@ -419,7 +508,7 @@ def child_support_model(variant: str) -> dict[str, Any]:
         "order-2-4-2": statute(snap, ORDER, "児童扶養手当法施行令第2条の4第2項（表）",
                                ["一、九二〇、〇〇〇円",
                                 "一、九二〇、〇〇〇円に当該扶養親族等又は児童一人につき三八〇、〇〇〇円を加算した額"],
-                               "一部支給の所得上限（これ以上は全部停止）。監護等児童1人は基本額一部支給停止額のみ。",
+                               "一部支給の所得上限（これ以上は全部停止）。一部支給停止額は監護等児童の数に応じて第四欄の額を用いる。",
                                kind="regulation"),
         "order-2-4-3": statute(snap, ORDER, "児童扶養手当法施行令第2条の4第3項",
                                "〇・〇二三〇五五九を乗じて得た額（その額に、五円未満の端数があるときはこれを切り捨てる"
@@ -455,7 +544,10 @@ def child_support_model(variant: str) -> dict[str, Any]:
             "監護・生計同一・障害の状態・住所・里親委託・課税上の所得金額・控除額・扶養親族数は、"
             "外部の認定済み事実または課税資料に基づく値として入力し、エンジンは推定しない。"),
         "asm-scope": model_assumption(
-            "MVPの対象: 国内居住、対象児童1人、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。"),
+            "MVPの対象: 国内居住、監護等児童は3人まで、受給資格者は父または母、本人の公的年金は障害基礎年金のみ。"),
+        "asm-multi-child": model_assumption(
+            "支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実として入力する。"
+            "2人目以降の児童は監護等児童であるものとし、子の加算の判定に要る事実（生年月日、生計維持、障害等級）だけを入力する。"),
         "cfa-qa": OFFICIAL_CFA_QA,
     }
     if variant == "before":
@@ -482,6 +574,15 @@ def child_support_model(variant: str) -> dict[str, Any]:
                                   "当該障害基礎年金等の給付（子を有する者に係る加算に係る部分に限る。）の額に相当する額を"
                                   "支給しない。",
                                   "子の加算部分に限った支給制限。")
+        S["order-6-6-caps"] = statute(
+            snap, ORDER, "児童扶養手当法施行令第6条の6第2項第3号",
+            ["イに規定する児童別障害基礎年金等加算額は、支給要件該当児童ごとの障害基礎年金等の給付（法第十三条の二第三項に"
+             "規定する加算に係る部分に限る。）の額を合算して計算する。",
+             "第一順位児童（支給要件該当児童のうちロ本文の規定によつて計算した児童別障害基礎年金等加算額が最も低い額である者",
+             "五千円", "三千円"],
+            "児童別の子の加算額（月額）を低い順に並べ、最も低い児童は上限なし、次の児童は5,000円、それ以外は3,000円を上限として合算する。"
+            "第2号の十二で除す計算は児童ごとに行うと解した。",
+            kind="regulation", review="interpretation_review_needed")
         S["order-6-6"] = statute(
             snap, ORDER, "児童扶養手当法施行令第6条の6",
             ["障害基礎年金等加算額（障害基礎年金等の給付のうち同項に規定する加算に係る部分の額をいう。以下この項において"
@@ -533,6 +634,9 @@ def child_support_model(variant: str) -> dict[str, Any]:
         "claimant_shares_livelihood_with_child": {"type": "Bool", "origin": "external_fact",
                                                   "sources": ["asm-external"],
                                                   "description": "児童と生計を同じくする"},
+        "n_children": {"type": "Int", "min": 1, "max": 3, "origin": "external_fact",
+                       "sources": ["act-5-2", "asm-multi-child"],
+                       "description": "監護等児童の数（第5条第2項）"},
         "child_birth_year": {"type": "Int", "min": 1990, "max": 2021},
         "child_birth_month": {"type": "Int", "min": 1, "max": 12},
         "child_birth_day": {"type": "Int", "min": 1, "max": 31},
@@ -608,6 +712,17 @@ def child_support_model(variant: str) -> dict[str, Any]:
         "eligibility_start_date": {"type": "Int", "unit": YMD, "min": 20000101, "max": 20211231,
                                    "description": "支給要件に該当するに至った日", "sources": ["act-7-1"]},
     }
+    for i in (2, 3):
+        y, m, d = child_fields(i)
+        inputs[y] = {"type": "Int", "min": 1990, "max": 2021}
+        inputs[m] = {"type": "Int", "min": 1, "max": 12}
+        inputs[d] = {"type": "Int", "min": 1, "max": 31}
+        inputs[f"child{i}_maintained_by_claimant"] = {
+            "type": "Bool", "origin": "external_fact", "sources": ["asm-multi-child"],
+            "description": f"{i}人目の児童が国民年金法上、受給資格者によって生計を維持されている"}
+        inputs[f"child{i}_pension_disability_grade"] = {
+            "type": "Bool", "origin": "external_fact", "sources": ["asm-multi-child"],
+            "description": f"{i}人目の児童が国民年金法の障害等級に該当する障害の状態にある"}
     if after_adjust:
         inputs["dbp_right_date"] = {"type": "Int", "unit": YMD, "min": 19900101, "max": 20211231,
                                     "description": "障害基礎年金等の受給権を有するに至った日",
@@ -630,6 +745,12 @@ def child_support_model(variant: str) -> dict[str, Any]:
         "per_elderly": {"type": "Int", "unit": JPY_Y, "value": 100000, "sources": ["order-2-4-1"]},
         "per_specific": {"type": "Int", "unit": JPY_Y, "value": 150000,
                          "sources": ["order-2-4-1"]},
+        "first_addition": {"type": "Int", "unit": JPY_M, "value": 10190,
+                           "sources": ["act-5-2", "order-2-2-add"]},
+        "second_addition": {"type": "Int", "unit": JPY_M, "value": 6110,
+                            "sources": ["act-5-2", "order-2-2-add"]},
+        "first_addition_rate": {"type": "Rational", "value": "0.0035524", "sources": ["order-2-4-45"]},
+        "second_addition_rate": {"type": "Rational", "value": "0.0021259", "sources": ["order-2-4-45"]},
         "partial_rate": {"type": "Rational", "value": "0.0230559", "sources": ["order-2-4-3"]},
         "partial_add": {"type": "Int", "unit": JPY_M, "value": 10, "sources": ["order-2-4-3"]},
         "flat_deduction": {"type": "Int", "unit": JPY_Y, "value": 80000,
@@ -643,6 +764,10 @@ def child_support_model(variant: str) -> dict[str, Any]:
                                "sources": ["order-2-4-8"]},
     }
     if after_adjust:
+        constants["second_rank_cap"] = {"type": "Int", "unit": JPY_M, "value": 5000,
+                                        "sources": ["order-6-6-caps"]}
+        constants["other_rank_cap"] = {"type": "Int", "unit": JPY_M, "value": 3000,
+                                       "sources": ["order-6-6-caps"]}
         constants["transition_enforcement_date"] = {"type": "Int", "unit": YMD, "value": 20210301,
                                                     "sources": ["suppl-40-13"]}
         constants["transition_deadline"] = {"type": "Int", "unit": YMD, "value": 20210630,
@@ -695,11 +820,37 @@ def child_support_model(variant: str) -> dict[str, Any]:
                                  reason="施行令第2条の4第3項は年額の所得に率を乗じた額を月額の一部支給停止額とする",
                                  sources=["order-2-4-3"]),
                        V("partial_add"))},
+        "allowance_amount": {
+            "type": "Int", "unit": JPY_M, "sources": ["act-5-1", "act-5-2", "order-2-2", "order-2-2-add"],
+            "description": "手当の額（第5条。監護等児童の数に応じた加算を含む）",
+            "expr": op("add", V("allowance_full"),
+                       ITE(op("ge", V("n_children"), C(2)), V("first_addition"), C(0, JPY_M)),
+                       ITE(EQ(V("n_children"), C(3)), V("second_addition"), C(0, JPY_M)))},
+        "first_addition_stop": {
+            "type": "Int", "unit": JPY_M, "sources": ["order-2-4-45"],
+            "expr": op("add", op("reunit", ROUND(op("mul", V("first_addition_rate"),
+                                     op("sub", V("income_amount"), V("limit_full"))), 10, "half_up"),
+                 to=JPY_M, reason="施行令第2条の4第4項・第5項は年額の所得に率を乗じた額を月額の一部支給停止額とする",
+                 sources=["order-2-4-45"]),
+       V("partial_add"))},
+        "second_addition_stop": {
+            "type": "Int", "unit": JPY_M, "sources": ["order-2-4-45"],
+            "expr": op("add", op("reunit", ROUND(op("mul", V("second_addition_rate"),
+                                     op("sub", V("income_amount"), V("limit_full"))), 10, "half_up"),
+                 to=JPY_M, reason="施行令第2条の4第4項・第5項は年額の所得に率を乗じた額を月額の一部支給停止額とする",
+                 sources=["order-2-4-45"]),
+       V("partial_add"))},
+        "total_partial_stop": {
+            "type": "Int", "unit": JPY_M, "sources": ["order-2-4-2", "order-2-4-45"],
+            "description": "施行令第2条の4第2項の表の第四欄（監護等児童の数に応じた一部支給停止額）",
+            "expr": op("add", V("partial_stop_amount"),
+                       ITE(op("ge", V("n_children"), C(2)), V("first_addition_stop"), C(0, JPY_M)),
+                       ITE(EQ(V("n_children"), C(3)), V("second_addition_stop"), C(0, JPY_M)))},
         "amount_after_income": {
-            "type": "Int", "unit": JPY_M, "sources": ["act-9-1", "order-2-4-3"],
-            "expr": ITE(is_("income_restriction", "full"), V("allowance_full"),
+            "type": "Int", "unit": JPY_M, "sources": ["act-9-1", "order-2-4-3", "order-2-4-45"],
+            "expr": ITE(is_("income_restriction", "full"), V("allowance_amount"),
                         ITE(is_("income_restriction", "partial"),
-                            op("sub", V("allowance_full"), V("partial_stop_amount")),
+                            op("sub", V("allowance_amount"), V("total_partial_stop")),
                             C(0, JPY_M)))},
         "obligor_limit": {"type": "Int", "unit": JPY_Y, "sources": ["order-2-4-8"],
                           "expr": op("add", V("obligor_limit_base"),
@@ -711,19 +862,38 @@ def child_support_model(variant: str) -> dict[str, Any]:
             "type": "Int", "unit": JPY_M, "sources": pension_srcs,
             "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
             "expr": ITE(AND(is_("income_restriction", "partial"), NOT(V("fully_stopped_by_income"))),
-                        V("amount_after_income"), V("allowance_full"))},
+                        V("amount_after_income"), V("allowance_amount"))},
     }
     if after_adjust:
         derived["article_13_2_3_applies"] = {
             "type": "Bool", "sources": ["act-13-2-3"],
             "expr": V("pension_can_receive")}
+        for i in (1, 2, 3):
+            derived[f"child{i}_addition_monthly"] = {
+                "type": "Int", "unit": JPY_M, "sources": ["order-6-6", "order-6-6-caps"],
+                "description": f"{i}人目の児童の児童別障害基礎年金等加算額（上限をかける前）",
+                "expr": op("div", op("reunit", V(f"pension.child{i}_addition_annual"), to=JPY_M,
+                                     reason="施行令第6条の6第2項第2号: 年額を十二で除して月額とする",
+                                     sources=["order-6-6"]),
+                           C(12))}
+        m1, m2, m3 = (V(f"child{i}_addition_monthly") for i in (1, 2, 3))
+        lo3 = op("min", m1, m2, m3)
+        hi3 = op("max", m1, m2, m3)
+        derived["capped_addition_total"] = {
+            "type": "Int", "unit": JPY_M, "sources": ["order-6-6-caps"],
+            "description": "児童別障害基礎年金等加算額を低い順に並べ、第一順位児童は上限なし、第二順位児童は5,000円、"
+                           "それ以外は3,000円を上限として合算した額",
+            "expr": ITE(EQ(V("n_children"), C(1)), m1,
+                        ITE(EQ(V("n_children"), C(2)),
+                            op("add", op("min", m1, m2),
+                               op("min", op("max", m1, m2), V("second_rank_cap"))),
+                            op("add", lo3,
+                               op("min", op("sub", op("add", m1, m2, m3), lo3, hi3), V("second_rank_cap")),
+                               op("min", hi3, V("other_rank_cap")))))}
         derived["pension_compared_monthly"] = {
-            "type": "Int", "unit": JPY_M, "sources": ["order-6-6"],
+            "type": "Int", "unit": JPY_M, "sources": ["order-6-6", "order-6-6-caps"],
             "description": "障害基礎年金等加算額（子の加算部分の月額相当）",
-            "expr": ROUND(op("div", op("reunit", V("pension.child_addition_annual"), to=JPY_M,
-                                        reason="施行令第6条の6第2項第2号: 年額を十二で除して月額とする",
-                                        sources=["order-6-6"]),
-                             C(12)), 10, "half_up")}
+            "expr": ROUND(V("capped_addition_total"), 10, "half_up")}
         derived["pension_rule_applies"] = {"type": "Bool", "sources": ["act-13-2-3"],
                                            "expr": V("article_13_2_3_applies")}
     else:
@@ -929,6 +1099,12 @@ def child_support_model(variant: str) -> dict[str, Any]:
         "child_birth_day": V("child_birth_day"),
         "child_disability_grade": V("child_pension_disability_grade"),
     }
+    for i in (2, 3):
+        y, m, d = child_fields(i)
+        bind[f"child{i}_present"] = op("ge", V("n_children"), C(i))
+        bind[f"child{i}_maintained"] = V(f"child{i}_maintained_by_claimant")
+        bind[y], bind[m], bind[d] = V(y), V(m), V(d)
+        bind[f"child{i}_disability_grade"] = V(f"child{i}_pension_disability_grade")
 
     birth_int = op("add", op("mul", C(10000), V("child_birth_year")),
                    op("mul", C(100), V("child_birth_month")), V("child_birth_day"))
@@ -941,6 +1117,17 @@ def child_support_model(variant: str) -> dict[str, Any]:
                      op("le", op("mod", V("target_month"), C(100, YM)), C(12, YM)))},
         {"id": "dc.valid-birth-date", "reason": "暦上存在する生年月日に限る", "sources": ["asm-month"],
          "expr": valid_date_parts("child_birth_year", "child_birth_month", "child_birth_day")},
+        {"id": "dc.valid-birth-date-2", "reason": "暦上存在する生年月日に限る", "sources": ["asm-month"],
+         "expr": valid_date_parts(*child_fields(2))},
+        {"id": "dc.valid-birth-date-3", "reason": "暦上存在する生年月日に限る", "sources": ["asm-month"],
+         "expr": valid_date_parts(*child_fields(3))},
+        {"id": "dc.absent-children-normalized",
+         "reason": "監護等児童の数を超える番号の児童の事実は使わないので、偽に固定する（入力の正規化）",
+         "sources": ["asm-multi-child"],
+         "expr": AND(op("implies", op("lt", V("n_children"), C(2)),
+                        AND(NOT(V("child2_maintained_by_claimant")), NOT(V("child2_pension_disability_grade")))),
+                     op("implies", op("lt", V("n_children"), C(3)),
+                        AND(NOT(V("child3_maintained_by_claimant")), NOT(V("child3_pension_disability_grade")))))},
         {"id": "dc.child-born", "reason": "対象月の末日までに出生している児童に限る",
          "sources": ["asm-month"], "expr": op("le", birth_int, month_end)},
         {"id": "dc.valid-claim-date", "reason": "暦上存在する日付に限る", "sources": ["act-7-1"],
@@ -1002,7 +1189,8 @@ def child_support_model(variant: str) -> dict[str, Any]:
     }
     version_id, kind, period, desc = variant_meta[variant]
     assumptions = [
-        {"id": "A-1", "text": "対象児童は1人（監護等児童1人、加算額なし）。", "sources": ["asm-scope"]},
+        {"id": "A-1", "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+         "sources": ["asm-scope", "asm-multi-child"]},
         {"id": "A-2", "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
          "sources": ["asm-month"]},
         {"id": "A-3", "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から"
@@ -1023,7 +1211,7 @@ def child_support_model(variant: str) -> dict[str, Any]:
         {"id": "U-2", "text": "障害基礎年金の一部支給停止", "excluded_by": "dc.no-dbp-partial-suspension"},
         {"id": "U-3", "text": "障害基礎年金以外の公的年金給付・遺族補償等", "excluded_by":
             "dc.no-nontaxable-without-dbp"},
-        {"id": "U-4", "text": "養育者、複数児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、"
+        {"id": "U-4", "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、"
                               "扶養義務者の老人扶養親族加算", "excluded_by": None},
     ]
     return {
@@ -1044,7 +1232,7 @@ def child_support_model(variant: str) -> dict[str, Any]:
         "layers": layers,
         "rules": rules,
         "outputs": ["eligibility", "income_restriction", "obligor_restriction",
-                    "pension_adjustment", "income_amount", "amount_after_income",
+                    "pension_adjustment", "allowance_amount", "income_amount", "amount_after_income",
                     "pension_compared_monthly", "monthly_amount", "start_month",
                     "payment_for_target_month"],
         "assumptions": assumptions,

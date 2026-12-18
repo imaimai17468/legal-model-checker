@@ -40,6 +40,8 @@ def test_eval_json(capsys: pytest.CaptureFixture[str]) -> None:
     ("models/child-support/before-2021-03.json", "checks/child-support/structural.json"),
     ("models/child-support/after-2021-03.json", "checks/child-support/structural.json"),
     ("models/child-support/after-2021-03.json", "checks/child-support/temporal.json"),
+    ("models/child-support/before-2021-03.json", "checks/child-support/multi-child.json"),
+    ("models/child-support/after-2021-03.json", "checks/child-support/multi-child.json"),
 ])
 def test_check_suites_meet_expectations(model: str, suite: str, tmp_path: Path) -> None:
     out = tmp_path / "r.json"

@@ -1,0 +1,2855 @@
+{
+  "results": [
+    {
+      "schema_version": 1,
+      "check_id": "multi.domain-nonempty",
+      "check_type": "domain_nonempty",
+      "kind": "structural",
+      "hypothesis": "監護等児童3人がいずれも子の加算の対象となり、受給資格者が障害基礎年金を受けている入力が存在する",
+      "rationale": null,
+      "check_sources": [],
+      "model_versions": [
+        "before-2021-03"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ]
+      },
+      "unsupported_cases": {
+        "model": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "before-2021-03: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "before-2021-03: depends on 6 explicit model assumptions"
+      ],
+      "domain": {
+        "constraints": [
+          "range:target_month",
+          "range:target_month",
+          "enum:claimant_role",
+          "enum:child_reason",
+          "range:n_children",
+          "range:n_children",
+          "range:child_birth_year",
+          "range:child_birth_year",
+          "range:child_birth_month",
+          "range:child_birth_month",
+          "range:child_birth_day",
+          "range:child_birth_day",
+          "range:claimant_total_income_2019",
+          "range:claimant_total_income_2019",
+          "range:support_received_2019",
+          "range:support_received_2019",
+          "range:nontaxable_pension_misc_income_2019",
+          "range:nontaxable_pension_misc_income_2019",
+          "range:deduction_misc_2019",
+          "range:deduction_misc_2019",
+          "range:n_disabled_deduction",
+          "range:n_disabled_deduction",
+          "range:n_special_disabled_deduction",
+          "range:n_special_disabled_deduction",
+          "range:n_dependents",
+          "range:n_dependents",
+          "range:n_elderly_dependents",
+          "range:n_elderly_dependents",
+          "range:n_specific_dependents",
+          "range:n_specific_dependents",
+          "range:obligor_income_2019",
+          "range:obligor_income_2019",
+          "range:obligor_n_dependents",
+          "range:obligor_n_dependents",
+          "enum:dbp_grade",
+          "range:claim_date",
+          "range:claim_date",
+          "range:eligibility_start_date",
+          "range:eligibility_start_date",
+          "range:child2_birth_year",
+          "range:child2_birth_year",
+          "range:child2_birth_month",
+          "range:child2_birth_month",
+          "range:child2_birth_day",
+          "range:child2_birth_day",
+          "range:child3_birth_year",
+          "range:child3_birth_year",
+          "range:child3_birth_month",
+          "range:child3_birth_month",
+          "range:child3_birth_day",
+          "range:child3_birth_day",
+          "dc.valid-target-month",
+          "dc.valid-birth-date",
+          "dc.valid-birth-date-2",
+          "dc.valid-birth-date-3",
+          "dc.absent-children-normalized",
+          "dc.child-born",
+          "dc.valid-claim-date",
+          "dc.valid-eligibility-date",
+          "dc.claim-after-eligibility",
+          "dc.reason-consistent",
+          "dc.dependents-breakdown",
+          "dc.no-obligor-income-when-absent",
+          "dc.no-4-2-adjustment",
+          "dc.no-dbp-partial-suspension",
+          "dc.no-nontaxable-without-dbp"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "sat",
+      "elapsed_ms": 75.27,
+      "smt2_path": null,
+      "case": {
+        "instances": {
+          "model": {
+            "inputs": {
+              "target_month": 202011,
+              "claimant_role": "mother",
+              "child_reason": "other_parent_disabled",
+              "claimant_cares_for_child": true,
+              "claimant_shares_livelihood_with_child": false,
+              "n_children": 3,
+              "child_birth_year": 2000,
+              "child_birth_month": 12,
+              "child_birth_day": 31,
+              "child_disabled_state": true,
+              "child_resides_in_japan": true,
+              "claimant_resides_in_japan": true,
+              "child_in_foster_care": false,
+              "child_shares_livelihood_with_other_parent": false,
+              "other_parent_disabled": true,
+              "child_raised_by_claimant_spouse": false,
+              "claimant_spouse_is_other_parent": true,
+              "other_parent_eligible_same_child": false,
+              "claimant_total_income_2019": 0,
+              "support_received_2019": 0,
+              "nontaxable_pension_misc_income_2019": 0,
+              "deduction_misc_2019": 0,
+              "n_disabled_deduction": 0,
+              "n_special_disabled_deduction": 0,
+              "n_dependents": 0,
+              "n_elderly_dependents": 0,
+              "n_specific_dependents": 0,
+              "has_obligor": true,
+              "obligor_income_2019": 1,
+              "obligor_n_dependents": 1,
+              "dbp_receivable": true,
+              "dbp_fully_suspended": false,
+              "dbp_partially_suspended": false,
+              "dbp_grade": "grade1",
+              "child_maintained_by_claimant": true,
+              "child_pension_disability_grade": false,
+              "claim_date": 20200229,
+              "eligibility_start_date": 20200229,
+              "child2_birth_year": 2000,
+              "child2_birth_month": 9,
+              "child2_birth_day": 2,
+              "child2_maintained_by_claimant": true,
+              "child2_pension_disability_grade": false,
+              "child3_birth_year": 2000,
+              "child3_birth_month": 2,
+              "child3_birth_day": 29,
+              "child3_maintained_by_claimant": true,
+              "child3_pension_disability_grade": false
+            },
+            "outputs": {
+              "eligibility": "eligible",
+              "income_restriction": "full",
+              "obligor_restriction": "not_restricted",
+              "pension_adjustment": "stopped",
+              "allowance_amount": 59460,
+              "income_amount": -80000,
+              "amount_after_income": 59460,
+              "pension_compared_monthly": 81430,
+              "monthly_amount": 0,
+              "start_month": 202003,
+              "payment_for_target_month": 0
+            },
+            "domain_ok": true,
+            "domain_violations": [],
+            "diagnostics": [],
+            "trace": [
+              {
+                "name": "child_fy_reach18",
+                "kind": "derived",
+                "value": 2018,
+                "unit": "1",
+                "description": "",
+                "sources": [
+                  "act-3-1",
+                  "asm-month"
+                ]
+              },
+              {
+                "name": "target_fy",
+                "kind": "derived",
+                "value": 2020,
+                "unit": "1",
+                "description": "",
+                "sources": [
+                  "asm-month"
+                ]
+              },
+              {
+                "name": "income_amount",
+                "kind": "derived",
+                "value": -80000,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "order-old-4-1",
+                  "order-old-4-2",
+                  "suppl-270-5"
+                ]
+              },
+              {
+                "name": "limit_full",
+                "kind": "derived",
+                "value": 490000,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "order-2-4-1"
+                ]
+              },
+              {
+                "name": "limit_stop",
+                "kind": "derived",
+                "value": 1920000,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "order-2-4-2"
+                ]
+              },
+              {
+                "name": "allowance_amount",
+                "kind": "derived",
+                "value": 59460,
+                "unit": "JPY/month",
+                "description": "手当の額（第5条。監護等児童の数に応じた加算を含む）",
+                "sources": [
+                  "act-5-1",
+                  "act-5-2",
+                  "order-2-2",
+                  "order-2-2-add"
+                ]
+              },
+              {
+                "name": "obligor_limit",
+                "kind": "derived",
+                "value": 2740000,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "order-2-4-8"
+                ]
+              },
+              {
+                "name": "claim_month",
+                "kind": "derived",
+                "value": 202002,
+                "unit": "YYYYMM",
+                "description": "",
+                "sources": [
+                  "act-7-1"
+                ]
+              },
+              {
+                "name": "pension.judgment_month",
+                "kind": "derived",
+                "value": 202011,
+                "unit": "YYYYMM",
+                "description": "[contract] pension.judgment_month bound by importing model: 年金額を判定する月（令和2年度に限る）",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.receivable",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "[contract] pension.receivable bound by importing model: 障害基礎年金の受給権を有する",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.fully_suspended",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "[contract] pension.fully_suspended bound by importing model: その全額につき支給が停止されている",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.partially_suspended",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "[contract] pension.partially_suspended bound by importing model: 一部支給停止（第36条の3等）がある（MVP対象外）",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.grade",
+                "kind": "derived",
+                "value": "grade1",
+                "unit": "-",
+                "description": "[contract] pension.grade bound by importing model: 障害等級",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child_maintained",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "[contract] pension.child_maintained bound by importing model: 受給権者によって生計を維持している子である",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child_birth_year",
+                "kind": "derived",
+                "value": 2000,
+                "unit": "1",
+                "description": "[contract] pension.child_birth_year bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child_birth_month",
+                "kind": "derived",
+                "value": 12,
+                "unit": "1",
+                "description": "[contract] pension.child_birth_month bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child_birth_day",
+                "kind": "derived",
+                "value": 31,
+                "unit": "1",
+                "description": "[contract] pension.child_birth_day bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child_disability_grade",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "[contract] pension.child_disability_grade bound by importing model: 子が障害等級（1級・2級）に該当する障害の状態にある",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child2_present",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "[contract] pension.child2_present bound by importing model: 2人目の子がいる",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child2_maintained",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "[contract] pension.child2_maintained bound by importing model: 2人目の子が受給権者によって生計を維持されている",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child2_birth_year",
+                "kind": "derived",
+                "value": 2000,
+                "unit": "1",
+                "description": "[contract] pension.child2_birth_year bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child2_birth_month",
+                "kind": "derived",
+                "value": 9,
+                "unit": "1",
+                "description": "[contract] pension.child2_birth_month bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child2_birth_day",
+                "kind": "derived",
+                "value": 2,
+                "unit": "1",
+                "description": "[contract] pension.child2_birth_day bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child2_disability_grade",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "[contract] pension.child2_disability_grade bound by importing model: 2人目の子が障害等級に該当する障害の状態にある",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child3_present",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "[contract] pension.child3_present bound by importing model: 3人目の子がいる",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child3_maintained",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "[contract] pension.child3_maintained bound by importing model: 3人目の子が受給権者によって生計を維持されている",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child3_birth_year",
+                "kind": "derived",
+                "value": 2000,
+                "unit": "1",
+                "description": "[contract] pension.child3_birth_year bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child3_birth_month",
+                "kind": "derived",
+                "value": 2,
+                "unit": "1",
+                "description": "[contract] pension.child3_birth_month bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child3_birth_day",
+                "kind": "derived",
+                "value": 29,
+                "unit": "1",
+                "description": "[contract] pension.child3_birth_day bound by importing model: ",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child3_disability_grade",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "[contract] pension.child3_disability_grade bound by importing model: 3人目の子が障害等級に該当する障害の状態にある",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.basic_grade2_annual",
+                "kind": "derived",
+                "value": 781700,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-1",
+                  "pension:kaitei-r2"
+                ]
+              },
+              {
+                "name": "pension.addition_amount_first_two",
+                "kind": "derived",
+                "value": 224900,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:kaitei-r2"
+                ]
+              },
+              {
+                "name": "pension.addition_amount_third",
+                "kind": "derived",
+                "value": 75000,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:kaitei-r2"
+                ]
+              },
+              {
+                "name": "child_is_jido",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "act-3-1",
+                  "asm-month"
+                ]
+              },
+              {
+                "name": "partial_stop_amount",
+                "kind": "derived",
+                "value": -13130,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": [
+                  "order-2-4-3"
+                ]
+              },
+              {
+                "name": "first_addition_stop",
+                "kind": "derived",
+                "value": -2010,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": [
+                  "order-2-4-45"
+                ]
+              },
+              {
+                "name": "second_addition_stop",
+                "kind": "derived",
+                "value": -1200,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": [
+                  "order-2-4-45"
+                ]
+              },
+              {
+                "name": "regular_start_month",
+                "kind": "derived",
+                "value": 202003,
+                "unit": "YYYYMM",
+                "description": "",
+                "sources": [
+                  "act-7-1"
+                ]
+              },
+              {
+                "name": "pension.judgment_fy",
+                "kind": "derived",
+                "value": 2020,
+                "unit": "1",
+                "description": "",
+                "sources": [
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.can_receive",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:asm-external"
+                ]
+              },
+              {
+                "name": "pension.child_fy_reach18",
+                "kind": "derived",
+                "value": 2018,
+                "unit": "1",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.child_under_20",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.child2_fy_reach18",
+                "kind": "derived",
+                "value": 2018,
+                "unit": "1",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.child2_under_20",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.child3_fy_reach18",
+                "kind": "derived",
+                "value": 2017,
+                "unit": "1",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.child3_under_20",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.basic_annual",
+                "kind": "derived",
+                "value": 977125,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2",
+                  "pension:npa-17"
+                ]
+              },
+              {
+                "name": "eligibility",
+                "kind": "layer",
+                "value": "eligible",
+                "applicable_rules": [
+                  "E.mother"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "E.mother",
+                    "value": "eligible",
+                    "description": "第4条第1項第1号（母）",
+                    "sources": [
+                      "act-4-1-1",
+                      "act-3-1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "total_partial_stop",
+                "kind": "derived",
+                "value": -16340,
+                "unit": "JPY/month",
+                "description": "施行令第2条の4第2項の表の第四欄（監護等児童の数に応じた一部支給停止額）",
+                "sources": [
+                  "order-2-4-2",
+                  "order-2-4-45"
+                ]
+              },
+              {
+                "name": "start_month",
+                "kind": "derived",
+                "value": 202003,
+                "unit": "YYYYMM",
+                "description": "",
+                "sources": [
+                  "act-7-1"
+                ]
+              },
+              {
+                "name": "pension_can_receive",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.child_within_18_fy",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.child2_within_18_fy",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "pension.child3_within_18_fy",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-age"
+                ]
+              },
+              {
+                "name": "income_restriction",
+                "kind": "layer",
+                "value": "full",
+                "applicable_rules": [
+                  "I9.full"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "I9.full",
+                    "value": "full",
+                    "description": "所得が全部支給の限度額未満",
+                    "sources": [
+                      "act-9-1",
+                      "order-2-4-1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "obligor_restriction",
+                "kind": "layer",
+                "value": "not_restricted",
+                "applicable_rules": [
+                  "O.below"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "O.below",
+                    "value": "not_restricted",
+                    "description": "扶養義務者等の所得が限度額未満",
+                    "sources": [
+                      "act-10",
+                      "order-2-4-8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "pension_rule_applies",
+                "kind": "derived",
+                "value": true,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "act-13-2-2"
+                ]
+              },
+              {
+                "name": "pension.addition_for_child",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1"
+                ]
+              },
+              {
+                "name": "pension.addition_for_child2",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1"
+                ]
+              },
+              {
+                "name": "pension.addition_for_child3",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1"
+                ]
+              },
+              {
+                "name": "amount_after_income",
+                "kind": "derived",
+                "value": 59460,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": [
+                  "act-9-1",
+                  "order-2-4-3",
+                  "order-2-4-45"
+                ]
+              },
+              {
+                "name": "fully_stopped_by_income",
+                "kind": "derived",
+                "value": false,
+                "unit": "-",
+                "description": "",
+                "sources": [
+                  "act-9-1",
+                  "act-10"
+                ]
+              },
+              {
+                "name": "pension.child1_addition_annual",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1"
+                ]
+              },
+              {
+                "name": "pension.child2_addition_annual",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1"
+                ]
+              },
+              {
+                "name": "pension.child3_addition_annual",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1",
+                  "pension:asm-addition-order"
+                ]
+              },
+              {
+                "name": "adjustment_base",
+                "kind": "derived",
+                "value": 59460,
+                "unit": "JPY/month",
+                "description": "併給調整の比較対象額（施行令第1項第1号: 一部停止後の額、第2号: 手当の額）",
+                "sources": [
+                  "act-13-2-2",
+                  "order-6-4"
+                ]
+              },
+              {
+                "name": "pension.child_addition_annual",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/year",
+                "description": "子の加算の合計（年額）",
+                "sources": [
+                  "pension:npa-33-2-1"
+                ]
+              },
+              {
+                "name": "pension.total_annual",
+                "kind": "derived",
+                "value": 977125,
+                "unit": "JPY/year",
+                "description": "",
+                "sources": [
+                  "pension:npa-33-2-1"
+                ]
+              },
+              {
+                "name": "pension_compared_monthly",
+                "kind": "derived",
+                "value": 81430,
+                "unit": "JPY/month",
+                "description": "公的年金給付等合算額（子の加算を含む障害基礎年金の月額相当）",
+                "sources": [
+                  "order-6-4"
+                ]
+              },
+              {
+                "name": "pension_adjustment",
+                "kind": "layer",
+                "value": "stopped",
+                "applicable_rules": [
+                  "P.stopped"
+                ],
+                "overridden_rules": [],
+                "effective_rules": [
+                  {
+                    "id": "P.stopped",
+                    "value": "stopped",
+                    "description": "比較額が手当の額以上: 全部を支給しない",
+                    "sources": [
+                      "act-13-2-2",
+                      "order-6-4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "pension_reduction",
+                "kind": "derived",
+                "value": 59460,
+                "unit": "JPY/month",
+                "description": "",
+                "sources": [
+                  "act-13-2-2",
+                  "order-6-4"
+                ]
+              },
+              {
+                "name": "monthly_amount",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/month",
+                "description": "対象月の手当月額（支給開始月より前かどうかは考慮しない）",
+                "sources": [
+                  "act-5-1",
+                  "act-9-1",
+                  "act-10",
+                  "act-13-2-2",
+                  "order-6-4"
+                ]
+              },
+              {
+                "name": "payment_for_target_month",
+                "kind": "derived",
+                "value": 0,
+                "unit": "JPY/month",
+                "description": "対象月分として支給される額（支給開始月前は0）",
+                "sources": [
+                  "act-7-1"
+                ]
+              }
+            ]
+          }
+        },
+        "shared_inputs": []
+      },
+      "replay": {
+        "status": "REPRODUCED",
+        "mismatches": []
+      },
+      "status": "WITNESS",
+      "note": "One example satisfying the stated conditions under the model's assumptions (not necessarily minimal).",
+      "suite": {
+        "suite_id": "child-support-multi-child",
+        "path": "checks/child-support/multi-child.json",
+        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+      },
+      "expected_status": "WITNESS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "multi.13-2-4",
+      "check_type": "monotonic",
+      "kind": "statutory",
+      "hypothesis": "監護等児童が2人以上の受給資格者の手当月額は、同じ受給資格者で監護等児童が1人の場合の手当月額を下回らない（扶養親族等の数は1人の場合が2人以上の場合以下）",
+      "rationale": "比較の相手は、同じ受給資格者で監護等児童が1人目の児童だけの場合とする。児童の番号は任意なので、どの児童が残る場合も網羅される。1人の場合の子の加算は国民年金法に従って計算し直す（1人目なので224,900円）。扶養親族等の数は、減った児童が扶養親族等だった場合を含めるため、1人の場合が2人以上の場合以下であればよいとした。",
+      "check_sources": [
+        "児童扶養手当法第13条の2第4項「監護等児童が二人以上である受給資格者に支給される手当の額が監護等児童が一人である受給資格者に支給される手当の額を下回ることのないようにするものとする」"
+      ],
+      "model_versions": [
+        "before-2021-03",
+        "before-2021-03"
+      ],
+      "models": [
+        {
+          "alias": "a",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        },
+        {
+          "alias": "b",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "a": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ]
+      },
+      "unsupported_cases": {
+        "a": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ],
+        "b": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "a: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "a: depends on 6 explicit model assumptions",
+        "b: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "b: depends on 6 explicit model assumptions"
+      ],
+      "domain": {
+        "constraints": [
+          "a:range:target_month",
+          "a:range:target_month",
+          "a:enum:claimant_role",
+          "a:enum:child_reason",
+          "a:range:n_children",
+          "a:range:n_children",
+          "a:range:child_birth_year",
+          "a:range:child_birth_year",
+          "a:range:child_birth_month",
+          "a:range:child_birth_month",
+          "a:range:child_birth_day",
+          "a:range:child_birth_day",
+          "a:range:claimant_total_income_2019",
+          "a:range:claimant_total_income_2019",
+          "a:range:support_received_2019",
+          "a:range:support_received_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:n_disabled_deduction",
+          "a:range:n_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_dependents",
+          "a:range:n_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_n_dependents",
+          "a:range:obligor_n_dependents",
+          "a:enum:dbp_grade",
+          "a:range:claim_date",
+          "a:range:claim_date",
+          "a:range:eligibility_start_date",
+          "a:range:eligibility_start_date",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_day",
+          "a:range:child2_birth_day",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_day",
+          "a:range:child3_birth_day",
+          "a:dc.valid-target-month",
+          "a:dc.valid-birth-date",
+          "a:dc.valid-birth-date-2",
+          "a:dc.valid-birth-date-3",
+          "a:dc.absent-children-normalized",
+          "a:dc.child-born",
+          "a:dc.valid-claim-date",
+          "a:dc.valid-eligibility-date",
+          "a:dc.claim-after-eligibility",
+          "a:dc.reason-consistent",
+          "a:dc.dependents-breakdown",
+          "a:dc.no-obligor-income-when-absent",
+          "a:dc.no-4-2-adjustment",
+          "a:dc.no-dbp-partial-suspension",
+          "a:dc.no-nontaxable-without-dbp",
+          "b:range:target_month",
+          "b:range:target_month",
+          "b:enum:claimant_role",
+          "b:enum:child_reason",
+          "b:range:n_children",
+          "b:range:n_children",
+          "b:range:child_birth_year",
+          "b:range:child_birth_year",
+          "b:range:child_birth_month",
+          "b:range:child_birth_month",
+          "b:range:child_birth_day",
+          "b:range:child_birth_day",
+          "b:range:claimant_total_income_2019",
+          "b:range:claimant_total_income_2019",
+          "b:range:support_received_2019",
+          "b:range:support_received_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:n_disabled_deduction",
+          "b:range:n_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_dependents",
+          "b:range:n_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_n_dependents",
+          "b:range:obligor_n_dependents",
+          "b:enum:dbp_grade",
+          "b:range:claim_date",
+          "b:range:claim_date",
+          "b:range:eligibility_start_date",
+          "b:range:eligibility_start_date",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_day",
+          "b:range:child2_birth_day",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_day",
+          "b:range:child3_birth_day",
+          "b:dc.valid-target-month",
+          "b:dc.valid-birth-date",
+          "b:dc.valid-birth-date-2",
+          "b:dc.valid-birth-date-3",
+          "b:dc.absent-children-normalized",
+          "b:dc.child-born",
+          "b:dc.valid-claim-date",
+          "b:dc.valid-eligibility-date",
+          "b:dc.claim-after-eligibility",
+          "b:dc.reason-consistent",
+          "b:dc.dependents-breakdown",
+          "b:dc.no-obligor-income-when-absent",
+          "b:dc.no-4-2-adjustment",
+          "b:dc.no-dbp-partial-suspension",
+          "b:dc.no-nontaxable-without-dbp"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 76.99,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "vary": [
+        "child2_birth_day",
+        "child2_birth_month",
+        "child2_birth_year",
+        "child2_maintained_by_claimant",
+        "child2_pension_disability_grade",
+        "child3_birth_day",
+        "child3_birth_month",
+        "child3_birth_year",
+        "child3_maintained_by_claimant",
+        "child3_pension_disability_grade",
+        "n_children",
+        "n_dependents",
+        "n_elderly_dependents",
+        "n_specific_dependents"
+      ],
+      "fixed_inputs": [
+        "child_birth_day",
+        "child_birth_month",
+        "child_birth_year",
+        "child_disabled_state",
+        "child_in_foster_care",
+        "child_maintained_by_claimant",
+        "child_pension_disability_grade",
+        "child_raised_by_claimant_spouse",
+        "child_reason",
+        "child_resides_in_japan",
+        "child_shares_livelihood_with_other_parent",
+        "claim_date",
+        "claimant_cares_for_child",
+        "claimant_resides_in_japan",
+        "claimant_role",
+        "claimant_shares_livelihood_with_child",
+        "claimant_spouse_is_other_parent",
+        "claimant_total_income_2019",
+        "dbp_fully_suspended",
+        "dbp_grade",
+        "dbp_partially_suspended",
+        "dbp_receivable",
+        "deduction_misc_2019",
+        "eligibility_start_date",
+        "has_obligor",
+        "n_disabled_deduction",
+        "n_special_disabled_deduction",
+        "nontaxable_pension_misc_income_2019",
+        "obligor_income_2019",
+        "obligor_n_dependents",
+        "other_parent_disabled",
+        "other_parent_eligible_same_child",
+        "support_received_2019",
+        "target_month"
+      ],
+      "suite": {
+        "suite_id": "child-support-multi-child",
+        "path": "checks/child-support/multi-child.json",
+        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "multi.13-2-4-same-dependents",
+      "check_type": "monotonic",
+      "kind": "statutory",
+      "hypothesis": "扶養親族等の数を同じにしたとき、監護等児童が2人以上の受給資格者の手当月額は、監護等児童が1人の場合の手当月額を下回らない",
+      "rationale": "比較の相手は、同じ受給資格者で監護等児童が1人目の児童だけの場合とする。児童の番号は任意なので、どの児童が残る場合も網羅される。1人の場合の子の加算は国民年金法に従って計算し直す（1人目なので224,900円）。",
+      "check_sources": [
+        "児童扶養手当法第13条の2第4項「監護等児童が二人以上である受給資格者に支給される手当の額が監護等児童が一人である受給資格者に支給される手当の額を下回ることのないようにするものとする」"
+      ],
+      "model_versions": [
+        "before-2021-03",
+        "before-2021-03"
+      ],
+      "models": [
+        {
+          "alias": "a",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        },
+        {
+          "alias": "b",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "a": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ]
+      },
+      "unsupported_cases": {
+        "a": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ],
+        "b": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "a: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "a: depends on 6 explicit model assumptions",
+        "b: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "b: depends on 6 explicit model assumptions"
+      ],
+      "domain": {
+        "constraints": [
+          "a:range:target_month",
+          "a:range:target_month",
+          "a:enum:claimant_role",
+          "a:enum:child_reason",
+          "a:range:n_children",
+          "a:range:n_children",
+          "a:range:child_birth_year",
+          "a:range:child_birth_year",
+          "a:range:child_birth_month",
+          "a:range:child_birth_month",
+          "a:range:child_birth_day",
+          "a:range:child_birth_day",
+          "a:range:claimant_total_income_2019",
+          "a:range:claimant_total_income_2019",
+          "a:range:support_received_2019",
+          "a:range:support_received_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:n_disabled_deduction",
+          "a:range:n_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_dependents",
+          "a:range:n_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_n_dependents",
+          "a:range:obligor_n_dependents",
+          "a:enum:dbp_grade",
+          "a:range:claim_date",
+          "a:range:claim_date",
+          "a:range:eligibility_start_date",
+          "a:range:eligibility_start_date",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_day",
+          "a:range:child2_birth_day",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_day",
+          "a:range:child3_birth_day",
+          "a:dc.valid-target-month",
+          "a:dc.valid-birth-date",
+          "a:dc.valid-birth-date-2",
+          "a:dc.valid-birth-date-3",
+          "a:dc.absent-children-normalized",
+          "a:dc.child-born",
+          "a:dc.valid-claim-date",
+          "a:dc.valid-eligibility-date",
+          "a:dc.claim-after-eligibility",
+          "a:dc.reason-consistent",
+          "a:dc.dependents-breakdown",
+          "a:dc.no-obligor-income-when-absent",
+          "a:dc.no-4-2-adjustment",
+          "a:dc.no-dbp-partial-suspension",
+          "a:dc.no-nontaxable-without-dbp",
+          "b:range:target_month",
+          "b:range:target_month",
+          "b:enum:claimant_role",
+          "b:enum:child_reason",
+          "b:range:n_children",
+          "b:range:n_children",
+          "b:range:child_birth_year",
+          "b:range:child_birth_year",
+          "b:range:child_birth_month",
+          "b:range:child_birth_month",
+          "b:range:child_birth_day",
+          "b:range:child_birth_day",
+          "b:range:claimant_total_income_2019",
+          "b:range:claimant_total_income_2019",
+          "b:range:support_received_2019",
+          "b:range:support_received_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:n_disabled_deduction",
+          "b:range:n_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_dependents",
+          "b:range:n_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_n_dependents",
+          "b:range:obligor_n_dependents",
+          "b:enum:dbp_grade",
+          "b:range:claim_date",
+          "b:range:claim_date",
+          "b:range:eligibility_start_date",
+          "b:range:eligibility_start_date",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_day",
+          "b:range:child2_birth_day",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_day",
+          "b:range:child3_birth_day",
+          "b:dc.valid-target-month",
+          "b:dc.valid-birth-date",
+          "b:dc.valid-birth-date-2",
+          "b:dc.valid-birth-date-3",
+          "b:dc.absent-children-normalized",
+          "b:dc.child-born",
+          "b:dc.valid-claim-date",
+          "b:dc.valid-eligibility-date",
+          "b:dc.claim-after-eligibility",
+          "b:dc.reason-consistent",
+          "b:dc.dependents-breakdown",
+          "b:dc.no-obligor-income-when-absent",
+          "b:dc.no-4-2-adjustment",
+          "b:dc.no-dbp-partial-suspension",
+          "b:dc.no-nontaxable-without-dbp"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 96.66,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "vary": [
+        "child2_birth_day",
+        "child2_birth_month",
+        "child2_birth_year",
+        "child2_maintained_by_claimant",
+        "child2_pension_disability_grade",
+        "child3_birth_day",
+        "child3_birth_month",
+        "child3_birth_year",
+        "child3_maintained_by_claimant",
+        "child3_pension_disability_grade",
+        "n_children"
+      ],
+      "fixed_inputs": [
+        "child_birth_day",
+        "child_birth_month",
+        "child_birth_year",
+        "child_disabled_state",
+        "child_in_foster_care",
+        "child_maintained_by_claimant",
+        "child_pension_disability_grade",
+        "child_raised_by_claimant_spouse",
+        "child_reason",
+        "child_resides_in_japan",
+        "child_shares_livelihood_with_other_parent",
+        "claim_date",
+        "claimant_cares_for_child",
+        "claimant_resides_in_japan",
+        "claimant_role",
+        "claimant_shares_livelihood_with_child",
+        "claimant_spouse_is_other_parent",
+        "claimant_total_income_2019",
+        "dbp_fully_suspended",
+        "dbp_grade",
+        "dbp_partially_suspended",
+        "dbp_receivable",
+        "deduction_misc_2019",
+        "eligibility_start_date",
+        "has_obligor",
+        "n_dependents",
+        "n_disabled_deduction",
+        "n_elderly_dependents",
+        "n_special_disabled_deduction",
+        "n_specific_dependents",
+        "nontaxable_pension_misc_income_2019",
+        "obligor_income_2019",
+        "obligor_n_dependents",
+        "other_parent_disabled",
+        "other_parent_eligible_same_child",
+        "support_received_2019",
+        "target_month"
+      ],
+      "suite": {
+        "suite_id": "child-support-multi-child",
+        "path": "checks/child-support/multi-child.json",
+        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "multi.13-2-4-margin",
+      "check_type": "monotonic",
+      "kind": "exploratory",
+      "hypothesis": "監護等児童が2人の手当月額と1人の手当月額の差が、100円未満になる事例はあるか（扶養親族等の数は同じ）",
+      "rationale": "所得による一部支給停止と子の加算の上限の組み合わせで、差が最も小さくなる所を確かめる。性質が成り立たないことを示す仮説ではないので、反例は差が小さい事例を示す。",
+      "check_sources": [],
+      "model_versions": [
+        "before-2021-03",
+        "before-2021-03"
+      ],
+      "models": [
+        {
+          "alias": "a",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        },
+        {
+          "alias": "b",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "a": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ]
+      },
+      "unsupported_cases": {
+        "a": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ],
+        "b": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "a: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "a: depends on 6 explicit model assumptions",
+        "b: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "b: depends on 6 explicit model assumptions"
+      ],
+      "domain": {
+        "constraints": [
+          "a:range:target_month",
+          "a:range:target_month",
+          "a:enum:claimant_role",
+          "a:enum:child_reason",
+          "a:range:n_children",
+          "a:range:n_children",
+          "a:range:child_birth_year",
+          "a:range:child_birth_year",
+          "a:range:child_birth_month",
+          "a:range:child_birth_month",
+          "a:range:child_birth_day",
+          "a:range:child_birth_day",
+          "a:range:claimant_total_income_2019",
+          "a:range:claimant_total_income_2019",
+          "a:range:support_received_2019",
+          "a:range:support_received_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:n_disabled_deduction",
+          "a:range:n_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_dependents",
+          "a:range:n_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_n_dependents",
+          "a:range:obligor_n_dependents",
+          "a:enum:dbp_grade",
+          "a:range:claim_date",
+          "a:range:claim_date",
+          "a:range:eligibility_start_date",
+          "a:range:eligibility_start_date",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_day",
+          "a:range:child2_birth_day",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_day",
+          "a:range:child3_birth_day",
+          "a:dc.valid-target-month",
+          "a:dc.valid-birth-date",
+          "a:dc.valid-birth-date-2",
+          "a:dc.valid-birth-date-3",
+          "a:dc.absent-children-normalized",
+          "a:dc.child-born",
+          "a:dc.valid-claim-date",
+          "a:dc.valid-eligibility-date",
+          "a:dc.claim-after-eligibility",
+          "a:dc.reason-consistent",
+          "a:dc.dependents-breakdown",
+          "a:dc.no-obligor-income-when-absent",
+          "a:dc.no-4-2-adjustment",
+          "a:dc.no-dbp-partial-suspension",
+          "a:dc.no-nontaxable-without-dbp",
+          "b:range:target_month",
+          "b:range:target_month",
+          "b:enum:claimant_role",
+          "b:enum:child_reason",
+          "b:range:n_children",
+          "b:range:n_children",
+          "b:range:child_birth_year",
+          "b:range:child_birth_year",
+          "b:range:child_birth_month",
+          "b:range:child_birth_month",
+          "b:range:child_birth_day",
+          "b:range:child_birth_day",
+          "b:range:claimant_total_income_2019",
+          "b:range:claimant_total_income_2019",
+          "b:range:support_received_2019",
+          "b:range:support_received_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:n_disabled_deduction",
+          "b:range:n_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_dependents",
+          "b:range:n_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_n_dependents",
+          "b:range:obligor_n_dependents",
+          "b:enum:dbp_grade",
+          "b:range:claim_date",
+          "b:range:claim_date",
+          "b:range:eligibility_start_date",
+          "b:range:eligibility_start_date",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_day",
+          "b:range:child2_birth_day",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_day",
+          "b:range:child3_birth_day",
+          "b:dc.valid-target-month",
+          "b:dc.valid-birth-date",
+          "b:dc.valid-birth-date-2",
+          "b:dc.valid-birth-date-3",
+          "b:dc.absent-children-normalized",
+          "b:dc.child-born",
+          "b:dc.valid-claim-date",
+          "b:dc.valid-eligibility-date",
+          "b:dc.claim-after-eligibility",
+          "b:dc.reason-consistent",
+          "b:dc.dependents-breakdown",
+          "b:dc.no-obligor-income-when-absent",
+          "b:dc.no-4-2-adjustment",
+          "b:dc.no-dbp-partial-suspension",
+          "b:dc.no-nontaxable-without-dbp"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 453.74,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "vary": [
+        "child2_birth_day",
+        "child2_birth_month",
+        "child2_birth_year",
+        "child2_maintained_by_claimant",
+        "child2_pension_disability_grade",
+        "child3_birth_day",
+        "child3_birth_month",
+        "child3_birth_year",
+        "child3_maintained_by_claimant",
+        "child3_pension_disability_grade",
+        "n_children"
+      ],
+      "fixed_inputs": [
+        "child_birth_day",
+        "child_birth_month",
+        "child_birth_year",
+        "child_disabled_state",
+        "child_in_foster_care",
+        "child_maintained_by_claimant",
+        "child_pension_disability_grade",
+        "child_raised_by_claimant_spouse",
+        "child_reason",
+        "child_resides_in_japan",
+        "child_shares_livelihood_with_other_parent",
+        "claim_date",
+        "claimant_cares_for_child",
+        "claimant_resides_in_japan",
+        "claimant_role",
+        "claimant_shares_livelihood_with_child",
+        "claimant_spouse_is_other_parent",
+        "claimant_total_income_2019",
+        "dbp_fully_suspended",
+        "dbp_grade",
+        "dbp_partially_suspended",
+        "dbp_receivable",
+        "deduction_misc_2019",
+        "eligibility_start_date",
+        "has_obligor",
+        "n_dependents",
+        "n_disabled_deduction",
+        "n_elderly_dependents",
+        "n_special_disabled_deduction",
+        "n_specific_dependents",
+        "nontaxable_pension_misc_income_2019",
+        "obligor_income_2019",
+        "obligor_n_dependents",
+        "other_parent_disabled",
+        "other_parent_eligible_same_child",
+        "support_received_2019",
+        "target_month"
+      ],
+      "suite": {
+        "suite_id": "child-support-multi-child",
+        "path": "checks/child-support/multi-child.json",
+        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "multi.more-children",
+      "check_type": "monotonic",
+      "kind": "exploratory",
+      "hypothesis": "監護等児童が1人増えたとき、手当月額は減らないか（法律はこの性質を求めていない。扶養親族等の数は同じ）",
+      "rationale": "増える前の児童の事実は増えた後と同じにする。",
+      "check_sources": [],
+      "model_versions": [
+        "before-2021-03",
+        "before-2021-03"
+      ],
+      "models": [
+        {
+          "alias": "a",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        },
+        {
+          "alias": "b",
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "a": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ]
+      },
+      "unsupported_cases": {
+        "a": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ],
+        "b": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "a: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "a: depends on 6 explicit model assumptions",
+        "b: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "b: depends on 6 explicit model assumptions"
+      ],
+      "domain": {
+        "constraints": [
+          "a:range:target_month",
+          "a:range:target_month",
+          "a:enum:claimant_role",
+          "a:enum:child_reason",
+          "a:range:n_children",
+          "a:range:n_children",
+          "a:range:child_birth_year",
+          "a:range:child_birth_year",
+          "a:range:child_birth_month",
+          "a:range:child_birth_month",
+          "a:range:child_birth_day",
+          "a:range:child_birth_day",
+          "a:range:claimant_total_income_2019",
+          "a:range:claimant_total_income_2019",
+          "a:range:support_received_2019",
+          "a:range:support_received_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:nontaxable_pension_misc_income_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:deduction_misc_2019",
+          "a:range:n_disabled_deduction",
+          "a:range:n_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_special_disabled_deduction",
+          "a:range:n_dependents",
+          "a:range:n_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_elderly_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:n_specific_dependents",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_income_2019",
+          "a:range:obligor_n_dependents",
+          "a:range:obligor_n_dependents",
+          "a:enum:dbp_grade",
+          "a:range:claim_date",
+          "a:range:claim_date",
+          "a:range:eligibility_start_date",
+          "a:range:eligibility_start_date",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_year",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_month",
+          "a:range:child2_birth_day",
+          "a:range:child2_birth_day",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_year",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_month",
+          "a:range:child3_birth_day",
+          "a:range:child3_birth_day",
+          "a:dc.valid-target-month",
+          "a:dc.valid-birth-date",
+          "a:dc.valid-birth-date-2",
+          "a:dc.valid-birth-date-3",
+          "a:dc.absent-children-normalized",
+          "a:dc.child-born",
+          "a:dc.valid-claim-date",
+          "a:dc.valid-eligibility-date",
+          "a:dc.claim-after-eligibility",
+          "a:dc.reason-consistent",
+          "a:dc.dependents-breakdown",
+          "a:dc.no-obligor-income-when-absent",
+          "a:dc.no-4-2-adjustment",
+          "a:dc.no-dbp-partial-suspension",
+          "a:dc.no-nontaxable-without-dbp",
+          "b:range:target_month",
+          "b:range:target_month",
+          "b:enum:claimant_role",
+          "b:enum:child_reason",
+          "b:range:n_children",
+          "b:range:n_children",
+          "b:range:child_birth_year",
+          "b:range:child_birth_year",
+          "b:range:child_birth_month",
+          "b:range:child_birth_month",
+          "b:range:child_birth_day",
+          "b:range:child_birth_day",
+          "b:range:claimant_total_income_2019",
+          "b:range:claimant_total_income_2019",
+          "b:range:support_received_2019",
+          "b:range:support_received_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:nontaxable_pension_misc_income_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:deduction_misc_2019",
+          "b:range:n_disabled_deduction",
+          "b:range:n_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_special_disabled_deduction",
+          "b:range:n_dependents",
+          "b:range:n_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_elderly_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:n_specific_dependents",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_income_2019",
+          "b:range:obligor_n_dependents",
+          "b:range:obligor_n_dependents",
+          "b:enum:dbp_grade",
+          "b:range:claim_date",
+          "b:range:claim_date",
+          "b:range:eligibility_start_date",
+          "b:range:eligibility_start_date",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_year",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_month",
+          "b:range:child2_birth_day",
+          "b:range:child2_birth_day",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_year",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_month",
+          "b:range:child3_birth_day",
+          "b:range:child3_birth_day",
+          "b:dc.valid-target-month",
+          "b:dc.valid-birth-date",
+          "b:dc.valid-birth-date-2",
+          "b:dc.valid-birth-date-3",
+          "b:dc.absent-children-normalized",
+          "b:dc.child-born",
+          "b:dc.valid-claim-date",
+          "b:dc.valid-eligibility-date",
+          "b:dc.claim-after-eligibility",
+          "b:dc.reason-consistent",
+          "b:dc.dependents-breakdown",
+          "b:dc.no-obligor-income-when-absent",
+          "b:dc.no-4-2-adjustment",
+          "b:dc.no-dbp-partial-suspension",
+          "b:dc.no-nontaxable-without-dbp"
+        ],
+        "assumption": true,
+        "nonempty": true
+      },
+      "solver_result": "unsat",
+      "elapsed_ms": 110.73,
+      "smt2_path": null,
+      "status": "PROPERTY_HOLDS",
+      "note": "Holds only for the stated model, domain and assumptions; this is not a proof about the statute itself.",
+      "vary": [
+        "child2_birth_day",
+        "child2_birth_month",
+        "child2_birth_year",
+        "child2_maintained_by_claimant",
+        "child2_pension_disability_grade",
+        "child3_birth_day",
+        "child3_birth_month",
+        "child3_birth_year",
+        "child3_maintained_by_claimant",
+        "child3_pension_disability_grade",
+        "n_children"
+      ],
+      "fixed_inputs": [
+        "child_birth_day",
+        "child_birth_month",
+        "child_birth_year",
+        "child_disabled_state",
+        "child_in_foster_care",
+        "child_maintained_by_claimant",
+        "child_pension_disability_grade",
+        "child_raised_by_claimant_spouse",
+        "child_reason",
+        "child_resides_in_japan",
+        "child_shares_livelihood_with_other_parent",
+        "claim_date",
+        "claimant_cares_for_child",
+        "claimant_resides_in_japan",
+        "claimant_role",
+        "claimant_shares_livelihood_with_child",
+        "claimant_spouse_is_other_parent",
+        "claimant_total_income_2019",
+        "dbp_fully_suspended",
+        "dbp_grade",
+        "dbp_partially_suspended",
+        "dbp_receivable",
+        "deduction_misc_2019",
+        "eligibility_start_date",
+        "has_obligor",
+        "n_dependents",
+        "n_disabled_deduction",
+        "n_elderly_dependents",
+        "n_special_disabled_deduction",
+        "n_specific_dependents",
+        "nontaxable_pension_misc_income_2019",
+        "obligor_income_2019",
+        "obligor_n_dependents",
+        "other_parent_disabled",
+        "other_parent_eligible_same_child",
+        "support_received_2019",
+        "target_month"
+      ],
+      "suite": {
+        "suite_id": "child-support-multi-child",
+        "path": "checks/child-support/multi-child.json",
+        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+      },
+      "expected_status": "PROPERTY_HOLDS",
+      "expectation_met": true
+    },
+    {
+      "schema_version": 1,
+      "check_id": "multi.third-child-smaller-reduction",
+      "check_type": "existential",
+      "kind": "exploratory",
+      "hypothesis": "監護等児童3人のいずれにも子の加算が付いているとき、子の加算による減額が1人の場合（18,740円）より小さくなる事例はあるか",
+      "rationale": "施行令第6条の6第2項第3号は児童別の額が最も低い児童に上限をかけない。3人目の加算（75,000円）が最も低くなるため。",
+      "check_sources": [],
+      "model_versions": [
+        "before-2021-03"
+      ],
+      "models": [
+        {
+          "alias": null,
+          "model_id": "child-rearing-allowance",
+          "version_id": "before-2021-03",
+          "kind": "statute",
+          "path": "models/child-support/before-2021-03.json",
+          "sha256": "ec913522cad6d3af7af41405d6327e140b6d4884c8e4a035b63bf129c829fb91",
+          "effective_period": {
+            "from": "2021-01-01",
+            "to": "2021-02-28"
+          }
+        }
+      ],
+      "comparison_mode": null,
+      "solver": {
+        "name": "z3",
+        "version": "4.13.4",
+        "timeout_ms": 30000,
+        "random_seed": 0
+      },
+      "assumptions": {
+        "model": [
+          {
+            "id": "A-1",
+            "text": "監護等児童は3人まで。支給要件は1人目の児童について判定し、監護等児童の数は外部の認定済み事実とする。",
+            "sources": [
+              "asm-scope",
+              "asm-multi-child"
+            ]
+          },
+          {
+            "id": "A-2",
+            "text": "支給要件は対象月の初日の事実で判定する。対象月は令和2年11月〜令和3年3月。",
+            "sources": [
+              "asm-month"
+            ]
+          },
+          {
+            "id": "A-3",
+            "text": "総所得金額等合計額・控除額・扶養親族数・扶養義務者の所得の額は外部の課税資料から算定済みの値を入力する。",
+            "sources": [
+              "asm-external"
+            ]
+          },
+          {
+            "id": "A-4",
+            "text": "受給資格者本人の公的年金給付は障害基礎年金のみ（他の年金・遺族補償等はない）。児童側の公的年金（第13条の2第1項）もない。",
+            "sources": [
+              "asm-scope"
+            ]
+          },
+          {
+            "id": "pension.A-pension-1",
+            "text": "子は3人まで。224,700円×改定率の加算を、加算対象の子に番号順で2人まで割り当てる。",
+            "sources": [
+              "npa-33-2-1",
+              "asm-addition-order"
+            ]
+          },
+          {
+            "id": "pension.A-pension-2",
+            "text": "子の加算用の改定率を1.001とする（数値の公式明記なし）。",
+            "sources": [
+              "mhlw-2020-press"
+            ]
+          }
+        ]
+      },
+      "unsupported_cases": {
+        "model": [
+          {
+            "id": "U-1",
+            "text": "第4条の2（父母双方が要件該当）",
+            "excluded_by": "dc.no-4-2-adjustment"
+          },
+          {
+            "id": "U-2",
+            "text": "障害基礎年金の一部支給停止",
+            "excluded_by": "dc.no-dbp-partial-suspension"
+          },
+          {
+            "id": "U-3",
+            "text": "障害基礎年金以外の公的年金給付・遺族補償等",
+            "excluded_by": "dc.no-nontaxable-without-dbp"
+          },
+          {
+            "id": "U-4",
+            "text": "養育者、4人以上の監護等児童、第12条（災害）、第13条の3（5年経過）、第7条第2項（災害による請求遅延）、扶養義務者の老人扶養親族加算",
+            "excluded_by": null
+          }
+        ]
+      },
+      "review_required": true,
+      "review_reasons": [
+        "before-2021-03: sources not expert reviewed (['interpretation_review_needed', 'source_checked'])",
+        "before-2021-03: depends on 6 explicit model assumptions"
+      ],
+      "domain": {
+        "constraints": [
+          "range:target_month",
+          "range:target_month",
+          "enum:claimant_role",
+          "enum:child_reason",
+          "range:n_children",
+          "range:n_children",
+          "range:child_birth_year",
+          "range:child_birth_year",
+          "range:child_birth_month",
+          "range:child_birth_month",
+          "range:child_birth_day",
+          "range:child_birth_day",
+          "range:claimant_total_income_2019",
+          "range:claimant_total_income_2019",
+          "range:support_received_2019",
+          "range:support_received_2019",
+          "range:nontaxable_pension_misc_income_2019",
+          "range:nontaxable_pension_misc_income_2019",
+          "range:deduction_misc_2019",
+          "range:deduction_misc_2019",
+          "range:n_disabled_deduction",
+          "range:n_disabled_deduction",
+          "range:n_special_disabled_deduction",
+          "range:n_special_disabled_deduction",
+          "range:n_dependents",
+          "range:n_dependents",
+          "range:n_elderly_dependents",
+          "range:n_elderly_dependents",
+          "range:n_specific_dependents",
+          "range:n_specific_dependents",
+          "range:obligor_income_2019",
+          "range:obligor_income_2019",
+          "range:obligor_n_dependents",
+          "range:obligor_n_dependents",
+          "enum:dbp_grade",
+          "range:claim_date",
+          "range:claim_date",
+          "range:eligibility_start_date",
+          "range:eligibility_start_date",
+          "range:child2_birth_year",
+          "range:child2_birth_year",
+          "range:child2_birth_month",
+          "range:child2_birth_month",
+          "range:child2_birth_day",
+          "range:child2_birth_day",
+          "range:child3_birth_year",
+          "range:child3_birth_year",
+          "range:child3_birth_month",
+          "range:child3_birth_month",
+          "range:child3_birth_day",
+          "range:child3_birth_day",
+          "dc.valid-target-month",
+          "dc.valid-birth-date",
+          "dc.valid-birth-date-2",
+          "dc.valid-birth-date-3",
+          "dc.absent-children-normalized",
+          "dc.child-born",
+          "dc.valid-claim-date",
+          "dc.valid-eligibility-date",
+          "dc.claim-after-eligibility",
+          "dc.reason-consistent",
+          "dc.dependents-breakdown",
+          "dc.no-obligor-income-when-absent",
+          "dc.no-4-2-adjustment",
+          "dc.no-dbp-partial-suspension",
+          "dc.no-nontaxable-without-dbp"
+        ],
+        "assumption": true,
+        "nonempty": false
+      },
+      "status": "VACUOUS",
+      "solver_result": "unsat",
+      "elapsed_ms": 4.62,
+      "note": "The domain together with the check assumptions is empty.",
+      "suite": {
+        "suite_id": "child-support-multi-child",
+        "path": "checks/child-support/multi-child.json",
+        "sha256": "af79cd428a414aef3ea7059f164d00c7b0572c1ce7ed23b134a306034e2ef625"
+      },
+      "expected_status": "VACUOUS",
+      "expectation_met": true
+    }
+  ]
+}
