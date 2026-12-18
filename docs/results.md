@@ -6,7 +6,7 @@
 
 | 項目 | 結果 |
 |---|---|
-| `uv run pytest -q` | 99 passed（unit / integration / differential / regression / mutation） |
+| `uv run pytest -q` | 100 passed（unit / integration / differential / regression / mutation） |
 | `uv run ruff check src tests tools` | 違反なし |
 | `uv run mypy src`（strict） | 違反なし |
 | `lmc validate --check-quotes`（4モデル） | 条文の引用はすべて固定原文と一致 |
@@ -81,6 +81,6 @@
 
 以下は「済」としたが、結論の確定に制限がある。
 
-- **専門家レビュー:** 受けていない（OI-15）。すべての実法の結果は `review_required: true`。
-- **子の加算の改定率:** 推論に依存する（OI-1）。公式額との一致で検算した。
-- **所得計算:** 外部入力に依存する（OI-6、OI-7）。所得税法の公的年金等控除は未形式化。
+- 専門家レビューは受けていない（OI-15）。すべての実法の結果は `review_required: true` である。
+- 子の加算の改定率は推論に依存する（OI-1）。公式額との一致で検算した。
+- 所得計算は外部入力に依存する（OI-6、OI-7）。所得税法の公的年金等控除は未形式化である。

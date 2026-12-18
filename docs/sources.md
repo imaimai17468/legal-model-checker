@@ -2,16 +2,16 @@
 
 ## 法令本文（e-Gov 法令API v2）
 
-- **固定ファイル:** `sources/child-support/<snapshot>/<law_revision_id>.xml`
-- **メタデータ:** `sources/manifest.json`（法令履歴ID・施行日・取得日時・SHA-256）
-- **取得:** `lmc fetch --law-id ... --as-of YYYY-MM-DD --snapshot ... --group child-support`。これだけがネットワークを使うコマンドである。
-- **照合:** `lmc sources` は、固定ファイルとマニフェストのハッシュをオフラインで照合する。`lmc validate --check-quotes` は、モデルが引用した条文が固定ファイルの本文に含まれることを確かめる。
+- 固定ファイル: `sources/child-support/<snapshot>/<law_revision_id>.xml`
+- メタデータ: `sources/manifest.json`（法令履歴ID・施行日・取得日時・SHA-256）
+- 取得: `lmc fetch --law-id ... --as-of YYYY-MM-DD --snapshot ... --group child-support`。これだけがネットワークを使うコマンドである。
+- 照合: `lmc sources` は固定ファイルとマニフェストのハッシュをオフラインで照合する。`lmc validate --check-quotes` はモデルが引用した条文が固定ファイルの本文に含まれることを確かめる。
 
-**利用条件:** 法令の本文は著作権の目的とならない（著作権法第13条）。e-Gov 法令データの利用は e-Gov の利用規約に従う。再配布にあたっては出典（e-Gov 法令検索）を表示する。
+法令の本文は著作権の目的とならない（著作権法第13条）。e-Gov 法令データの利用は、e-Gov の利用規約が定める利用条件に従う。再配布にあたっては出典（e-Gov 法令検索）を表示する。
 
 ## 公式資料（法令本文ではない）
 
-公式資料のファイルは、再配布条件を確認していないためリポジトリに含めない。URL・取得日・SHA-256 だけを記録する（取得日 2026-12-18）。
+公式資料のファイルは再配布条件を確認していないためリポジトリに含めない。URL・取得日・SHA-256 だけを記録する（取得日 2026-12-18）。
 
 | 資料 | URL | SHA-256 | 用途 |
 |---|---|---|---|
@@ -22,7 +22,7 @@
 | こども家庭庁 リーフレット | https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/71de338f-5ed2-4c95-9848-3fd387d0b4d7/6ef3718a/20230401_policies_hitori-oya_fuyou-teate_02.pdf | 42c5dfc699d4d1e4a04c806af8a5c0ebf1f7eb332863c2998271e8a2583af7e7 | 改正前後の説明図 |
 | こども家庭庁 児童扶養手当のページ | https://www.cfa.go.jp/policies/hitori-oya/fuyou-teate/ | fc482085fc5f12c15fb889c19672f7aa1c1f53cd2e617cdeef9033a2c759adae | 改正の案内 |
 
-**公式資料に計算例がない点:** Q&A には年金額を使った具体的な計算例がない。そのためテストの期待値は2種類に分けて書いている。Q&A の記述そのもの（「差額を受給できる」「3月分までさかのぼる」）は `official` とした。条文から手計算した値は `derived`（二次的な法令解釈）とした（`tests/regression/test_child_support_cases.py`）。
+公式資料の Q&A には年金額を使った具体的な計算例がない。そのためテストの期待値は2種類に分けて書いている。Q&A の記述そのもの（「差額を受給できる」「3月分までさかのぼる」）は `official` とした。条文から手計算した値は `derived`（二次的な法令解釈）とした（`tests/regression/test_child_support_cases.py`）。
 
 ## 参考
 
